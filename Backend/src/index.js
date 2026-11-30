@@ -1,6 +1,6 @@
 import { connectDB } from "./database/db.js";
 import mongoose from 'mongoose';
-import { signIn, getMyprofile,changeUserData} from "./controllers/authController.js";
+import { signIn, getMyprofile,changeUserData,CardInfo} from "./controllers/authController.js";
 import { User } from "./models/User.model.js";
 import { app } from "./app.js";
 import "dotenv/config"
@@ -34,6 +34,8 @@ connectDB()
     app.get("/Profile", getMyprofile);
 
     app.post("/changeData",changeUserData);
+
+    app.post("/getcard",CardInfo);
 
     app.listen(process.env.PORT,()=>{
         console.log("App is listening at localhost:",process.env.PORT);

@@ -4,18 +4,21 @@ import { BrowserRouter } from 'react-router-dom'
 import Navbar from './Componants/Navbar'
 import { useEffect, useState } from 'react'
 
+interface userData {
+  name: string,
+  avtar: string
+}
 function App() {
-  const [islogin, setlogin] = useState<boolean>(false);
   const [isloader, setIsLoader] = useState(false);
-  const [navUserData, setuserData] = useState({
-    name: "",
-    avtar: "",
-  })
+  const [navUserData, setuserData] = useState<userData | null>(null);
+  const [islogin, setlogin] = useState<boolean>(false);
+
+
 
   useEffect(() => {
     async function userLogin() {
+      setIsLoader(true);
       try {
-        setIsLoader(true);
         const response = await fetch("http://localhost:3000/Profile", {
           method: "GET",
           credentials: "include"
@@ -34,19 +37,21 @@ function App() {
           }
         }
         setIsLoader(false);
+
       } catch (err: unknown) {
-        console.log("We are in error block");
+
         if (err instanceof Error) {
-          setIsLoader(false);
+          console.log(err.message);
         } else {
           console.log(err)
-          setIsLoader(false);
         }
+        setIsLoader(false);
       }
 
     }
     userLogin();
   }, [islogin])
+
 
   const loader = (
     <>
@@ -60,7 +65,7 @@ function App() {
     <>
       {isloader ? loader : ""}
       <BrowserRouter>
-        <Navbar islogin={islogin} name={navUserData.name} avtar={navUserData.avtar} />
+        <Navbar islogin={islogin} name={navUserData !== null ? navUserData.name : null} avtar={navUserData !== null ? navUserData.avtar : null} />
         <Routing />
       </BrowserRouter>
     </>

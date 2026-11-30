@@ -1,6 +1,7 @@
 import { User } from "../models/User.model.js";
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { Customcard } from "../models/CustomArtCard.model.js";
 
 const SECRET_KEY = "KeyisHaha";
 
@@ -68,4 +69,26 @@ export const changeUserData = async(req,res)=>{
     if(updateUser===null){
         return "No user Found";
     }
+}
+
+export const CardInfo = async(req,res)=>{
+    console.log(req.body);
+    const token  = req.cookie.User_Token;
+    if(!token)return req.status(401).json({message:"Please login first"});
+
+    const newDecoded = jwt.compare(token,SECRET_KEY);
+    if(!newDecoded) return res.status(401).json({message:"Token is invalid / unotherized token"});
+    
+    
+    const cardDetail = Customcard.create({
+        id:newDecoded.id,
+        username:"",
+        title:"",
+        PageSize:"",
+        currency:"IND",
+        DelivaryDays:0,
+        price:100,
+        similar:"",
+    })
+    const savedcard = await cardDetail.save();
 }

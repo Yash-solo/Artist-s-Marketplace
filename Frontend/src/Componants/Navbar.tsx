@@ -1,16 +1,14 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 interface propsData {
     islogin: boolean,
-    name: string,
-    avtar: string,
+    name: string | null,
+    avtar: string | null,
 }
 const Navbar = (props: propsData) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
     const navigate = useNavigate();
-    useEffect(() => {
-        console.log("Hello world:-  islogin:- ", props.islogin);
-    }, [props.islogin])
+
     const loginBtn = (
         <>
             <button onClick={() => navigate("/signup")}
@@ -55,8 +53,8 @@ const Navbar = (props: propsData) => {
             </ul>
             <div onClick={() => {
                 navigate("/Profile")
-            }} title={props.name} className="w-9 border-2 border-red-800 h-9 bg-gray-100 rounded-[50%]">
-                <img className="h-full cursor-pointer rounded-[50%] w-full" src={props.avtar || "#"} alt={props.name} />
+            }} title={props.name !== null ? props.name : ""} className="w-9 border-2 border-red-800 h-9 bg-gray-100 rounded-[50%]">
+                <img className="h-full cursor-pointer rounded-[50%] w-full" src={props.avtar || "#"} alt={props.name !== null ? props.name : ""} />
             </div>
         </>
     )
@@ -78,11 +76,11 @@ const Navbar = (props: propsData) => {
                         </span>
                     </div>
 
-                    {props.islogin ? showSections : ""}
+                    {props.name ? showSections : ""}
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:flex gap-4 items-center">
-                        {props.islogin ? "" : loginBtn}
+                        {props.avtar ? "" : loginBtn}
                     </div>
 
                     {/* Mobile Hamburger */}
