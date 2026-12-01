@@ -7,6 +7,7 @@ interface propsData {
 }
 const Navbar = (props: propsData) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+    const [ispost, setpost] = useState<boolean>(false);
     const navigate = useNavigate();
 
     const loginBtn = (
@@ -42,13 +43,41 @@ const Navbar = (props: propsData) => {
             </button>
         </>
     )
+    const postArtwork = (
+        <>
+            <h1 className="w-full flex items-center justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.5)]">
+                <span onClick={() => {
+                    setpost(!ispost);
+                }}>
+                    <img className="h-9 rounded-lg cursor-pointer shadow-[0px_0px_10px_#ddd] w-9 fixed top-15 md:top-5 left-6 md:right-6" src="/src/assets/cross-svgrepo-com.svg" alt="cross" />
+                </span>``
+                <div className="w-auto overflow-hidden relative z-1000 bg-white rounded-2xl">
+                    <div className="text-center px-2 flex justify-between text-lg p-1 w-full bg-[#ddd]">
+                        <span>    </span>
+                        <h1>Post</h1>
+                        <span>Next</span>
+                    </div>
+                    <div className="p-8 px-8 md:p-25 flex flex-col gap-2 md:gap-9 items-center justify-center">
+                        <img className="h-32 w-35" src="/src/assets/picture.png" alt="post image" />
+                        <button className="p-2 bg-amber-500 cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from your Computer</button>
+                    </div>
+
+                </div>
+            </h1>
+        </>
+    )
     const showSections = (
         <>
             <ul className="px-2 md:flex hidden lg:text-lg items-center justify-around gap-15">
                 <li className="cursor-pointer" onClick={() => {
                     navigate("/")
                 }}>Home</li>
-                <li className="cursor-pointer">Settings</li>
+                <li onClick={() => {
+                    setpost(!ispost);
+                }} className="cursor-pointer flex items-center justify-around gap-1">
+                    <img className="h-8 w-8" src="/src/assets/plus-svgrepo-com.svg" alt="" />
+                    <span>Post</span>
+                </li>
                 <li className="cursor-pointer">Contact us</li>
             </ul>
             <div onClick={() => {
@@ -95,6 +124,8 @@ const Navbar = (props: propsData) => {
 
                 </div>
 
+                {ispost ? postArtwork : ""}
+
                 {/* Mobile Navigation */}
                 {isMenuOpen && (
                     <div className="md:hidden flex flex-col gap-3 pt-4">
@@ -103,7 +134,12 @@ const Navbar = (props: propsData) => {
                                 <li className="cursor-pointer" onClick={() => {
                                     navigate("/");
                                 }}>Home</li>
-                                <li className="cursor-pointer">Settings</li>
+                                <li onClick={() => {
+                                    setpost(!ispost);
+                                }} className="cursor-pointer flex items-center justify-around gap-1">
+                                    <img className="h-8 w-8" src="/src/assets/plus-svgrepo-com.svg" alt="" />
+                                    <span>Post</span>
+                                </li>
                                 <li className="cursor-pointer">Contact us</li>
                             </ul></> : ""};
                         {props.islogin ? <>
