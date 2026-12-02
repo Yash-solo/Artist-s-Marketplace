@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type Ref } from "react";
 import { useNavigate } from "react-router-dom";
 interface propsData {
     islogin: boolean,
@@ -9,12 +9,16 @@ const Navbar = (props: propsData) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
     const [ispost, setpost] = useState<boolean>(false);
     const navigate = useNavigate();
-    const ref = useRef<HTMLInputElement | null>(null);
+    const fileref = useRef<HTMLInputElement>(null);
+    const ref2 = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState<string>("");
+    const [current, setCurrent] = useState<number>(0);
 
-    const handleBtnClick = () => {
-        if (ref.current !== null) {
-            ref.current.click();
+    const handleBtnClick = (ref: React.RefObject<HTMLInputElement>) => {
+        if (ref === null) return;
+
+        if (ref.current) {
+            ref?.current.click();
         }
     }
 
@@ -57,28 +61,49 @@ const Navbar = (props: propsData) => {
             </button>
         </>
     )
+    const forPOST = (
+        <>
+            <div className="p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
+                <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview !== "" ? preview : "/src/assets/picture.png"} alt="post image" />
+                <input ref={fileref} multiple onChange={handleFileChanges} type="file" id="fileInput" style={{ display: "none" }} />
+                <button onClick={() => handleBtnClick(fileref)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
+            </div>
+        </>
+    )
+    const forNot = (
+        <>
+            <div className="p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
+                <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview !== "" ? preview : "/src/assets/evidence.png"} alt="post image" />
+                <input ref={ref2} multiple onChange={handleFileChanges} type="file" id="fileInput" style={{ display: "none" }} />
+                <button onClick={() => handleBtnClick(ref2)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
+            </div>
+        </>
+    )
+    const newList = [forPOST, forNot];
+
     const postArtwork = (
         <>
-            <h1 className="w-full flex items-center justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.5)]">
+            <h1 className="w-full flex items-center justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
                 <span onClick={() => {
                     setpost(!ispost);
                 }}>
-                    <img className="h-9 rounded-lg cursor-pointer shadow-[0px_0px_10px_#ddd] w-9 fixed top-15 md:top-5 left-6 md:right-6" src="/src/assets/cross-svgrepo-com.svg" alt="cross" />
-                </span>``
-                <div className="w-auto overflow-hidden relative z-1000 bg-white rounded-2xl">
+                    <img className="h-5 rounded-lg cursor-pointer  w-5 fixed top-15 md:top-5 right-5 md:right-6" src="/src/assets/close.png" alt="cross" />
+                </span>
+                <div className="overflow-hidden relative z-1000 bg-white rounded-2xl">
                     <div className="text-center px-2 flex justify-between text-lg p-1 w-full bg-[rgba(0,0,0,0.3)]">
-                        <span>    </span>
+                        <span className="cursor-pointer" onClick={() => {
+                            setCurrent(current - 1);
+                        }}>{current !== 0 ? "previous" : ""}</span>
                         <h1>Post</h1>
-                        <span className="cursor-pointer">Next</span>
+                        <span onClick={() => {
+                            setCurrent(current + 1);
+                        }} className="cursor-pointer">Next</span>
                     </div>
-                    <div className="p-8 px-8 md:px-15 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
-                        <img className="max-h-60 w-auto" src={preview !== "" ? preview : "/src/assets/picture.png"} alt="post image" />
-                        <input ref={ref} onChange={handleFileChanges} type="file" id="fileInput" style={{ display: "none" }} />
-                        <button onClick={handleBtnClick} className="p-2 bg-amber-500 cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from your Computer</button>
-                    </div>
+                    {newList[current]}
 
                 </div>
             </h1>
+
         </>
     )
     const showSections = (
