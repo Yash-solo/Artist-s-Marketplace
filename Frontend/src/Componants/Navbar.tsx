@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 interface propsData {
     islogin: boolean,
@@ -9,7 +9,21 @@ const Navbar = (props: propsData) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
     const [ispost, setpost] = useState<boolean>(false);
     const navigate = useNavigate();
+    const ref = useRef<HTMLInputElement | null>(null);
+    const [preview, setPreview] = useState<string>("");
 
+    const handleBtnClick = () => {
+        if (ref.current !== null) {
+            ref.current.click();
+        }
+    }
+
+    const handleFileChanges = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            setPreview(URL.createObjectURL(file));
+        }
+    }
     const loginBtn = (
         <>
             <button onClick={() => navigate("/signup")}
@@ -52,14 +66,15 @@ const Navbar = (props: propsData) => {
                     <img className="h-9 rounded-lg cursor-pointer shadow-[0px_0px_10px_#ddd] w-9 fixed top-15 md:top-5 left-6 md:right-6" src="/src/assets/cross-svgrepo-com.svg" alt="cross" />
                 </span>``
                 <div className="w-auto overflow-hidden relative z-1000 bg-white rounded-2xl">
-                    <div className="text-center px-2 flex justify-between text-lg p-1 w-full bg-[#ddd]">
+                    <div className="text-center px-2 flex justify-between text-lg p-1 w-full bg-[rgba(0,0,0,0.3)]">
                         <span>    </span>
                         <h1>Post</h1>
-                        <span>Next</span>
+                        <span className="cursor-pointer">Next</span>
                     </div>
-                    <div className="p-8 px-8 md:p-25 flex flex-col gap-2 md:gap-9 items-center justify-center">
-                        <img className="h-32 w-35" src="/src/assets/picture.png" alt="post image" />
-                        <button className="p-2 bg-amber-500 cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from your Computer</button>
+                    <div className="p-8 px-8 md:px-15 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
+                        <img className="max-h-60 w-auto" src={preview !== "" ? preview : "/src/assets/picture.png"} alt="post image" />
+                        <input ref={ref} onChange={handleFileChanges} type="file" id="fileInput" style={{ display: "none" }} />
+                        <button onClick={handleBtnClick} className="p-2 bg-amber-500 cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from your Computer</button>
                     </div>
 
                 </div>
