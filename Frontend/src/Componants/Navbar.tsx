@@ -1,5 +1,6 @@
-import { useRef, useState, type Ref } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ArtDetails from "./ArtDetails";
 interface propsData {
     islogin: boolean,
     name: string | null,
@@ -9,25 +10,38 @@ const Navbar = (props: propsData) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
     const [ispost, setpost] = useState<boolean>(false);
     const navigate = useNavigate();
-    const fileref = useRef<HTMLInputElement>(null);
-    const ref2 = useRef<HTMLInputElement>(null);
-    const [preview, setPreview] = useState<string>("");
     const [current, setCurrent] = useState<number>(0);
 
-    const handleBtnClick = (ref: React.RefObject<HTMLInputElement>) => {
+    //input file element for both 
+    const ref = useRef<HTMLInputElement>(null);
+    const ref2 = useRef<HTMLInputElement>(null);
+
+    //show preview image
+    const [preview1, setpreview1] = useState<string | null>(null);
+    const [preview2, setpreview2] = useState<string | null>(null);
+
+    //handle click
+    const handleBtnClick = (ref: React.RefObject<HTMLInputElement | null>) => {
         if (ref === null) return;
 
+        //click on the actuall input form
         if (ref.current) {
-            ref?.current.click();
+            ref.current.click();
         }
     }
 
-    const handleFileChanges = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileChanges = (e: React.ChangeEvent<HTMLInputElement | null>, setpreview: React.Dispatch<React.SetStateAction<string | null>>) => {
+        //access browser's FileList special object that stores file info
         const file = e.target.files?.[0];
         if (file) {
-            setPreview(URL.createObjectURL(file));
+            //create local preview
+            const preview = URL.createObjectURL(file);
+            //if image is not null
+            setpreview(preview);
+
         }
     }
+
     const loginBtn = (
         <>
             <button onClick={() => navigate("/signup")}
@@ -64,23 +78,24 @@ const Navbar = (props: propsData) => {
     const forPOST = (
         <>
             <div className="p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
-                <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview !== "" ? preview : "/src/assets/picture.png"} alt="post image" />
-                <input ref={fileref} multiple onChange={handleFileChanges} type="file" id="fileInput" style={{ display: "none" }} />
-                <button onClick={() => handleBtnClick(fileref)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
+                <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview1 !== null ? preview1 : "/src/assets/picture.png"} alt="post image" />
+                <input ref={ref} multiple onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleFileChanges(e, setpreview1)} type="file" id="fileInput" style={{ display: "none" }} />
+                <button onClick={() => handleBtnClick(ref)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
             </div>
         </>
     )
-    const forNot = (
+    const forevidence = (
         <>
             <div className="p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
-                <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview !== "" ? preview : "/src/assets/evidence.png"} alt="post image" />
-                <input ref={ref2} multiple onChange={handleFileChanges} type="file" id="fileInput" style={{ display: "none" }} />
+                <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview2 !== null ? preview2 : "/src/assets/evidence.png"} alt="post image" />
+                <input ref={ref2} multiple onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleFileChanges(e, setpreview2)} type="file" id="fileInput" style={{ display: "none" }} />
                 <button onClick={() => handleBtnClick(ref2)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
             </div>
         </>
     )
-    const newList = [forPOST, forNot];
 
+
+    const newList = [forPOST, forevidence, <ArtDetails />];
     const postArtwork = (
         <>
             <h1 className="w-full flex items-center justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
@@ -97,7 +112,9 @@ const Navbar = (props: propsData) => {
                         <h1>Post</h1>
                         <span onClick={() => {
                             setCurrent(current + 1);
-                        }} className="cursor-pointer">Next</span>
+                        }} className="cursor-pointer">
+                            {current !== 2 ? "Next" : ""}
+                        </span>
                     </div>
                     {newList[current]}
 
