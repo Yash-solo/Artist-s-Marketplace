@@ -56,6 +56,7 @@ const ArtDetails = () => {
                         <option value="A1">A1</option>
                     </select>
                 </label>
+
                 <label htmlFor="listing" className="flex flex-col gap-1 p-2">
                     <span className="font-semibold">Listing Type</span>
                     <select defaultValue={"Portfolio sample"} className="cursor-pointer border border-[#ddd] rounded-2xl p-1" name="listing" id="listing">

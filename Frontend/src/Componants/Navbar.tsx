@@ -16,6 +16,8 @@ const Navbar = (props: propsData) => {
     const ref = useRef<HTMLInputElement>(null);
     const ref2 = useRef<HTMLInputElement>(null);
 
+    //file list for both previews
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
     //show preview image
     const [preview1, setpreview1] = useState<string | null>(null);
     const [preview2, setpreview2] = useState<string | null>(null);
@@ -34,6 +36,7 @@ const Navbar = (props: propsData) => {
         //access browser's FileList special object that stores file info
         const file = e.target.files?.[0];
         if (file) {
+            setSelectedFile(file);
             //create local preview
             const preview = URL.createObjectURL(file);
             //if image is not null
@@ -96,6 +99,48 @@ const Navbar = (props: propsData) => {
 
 
     const newList = [forPOST, forevidence, <ArtDetails />];
+    async function uploadImage() {
+        try {
+            const response = await fetch("http://localhost:3000/userVerify", {
+                method: "POST",
+                headers: { "Content-type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify([{ message: "checkUser" }])
+            })
+            if (response) {
+                const data = await response.json();
+
+                const uploadFile = () => {
+                    if (selectedFile === null) return;
+
+                    const formData = new FormData();
+
+                    formData.append("file", selectedFile);
+                    formData.append("upload_preset", "Artwork_Preset");
+
+                    fetch(
+                        `https://api.cloudinary.com/v1_1/${data.data.cloudinary_name}/image/upload`,
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    )
+                        .then(response => response.json())
+                        .then(data => console.log(data.url));
+                };
+
+                uploadFile();
+            }
+
+        } catch (error: unknown) {
+
+            if (error instanceof Error) {
+                console.log("Error came:- ", error.message);
+            } else {
+                console.log("error came:- ", error);
+            }
+        }
+    }
     const postArtwork = (
         <>
             <h1 className="w-full flex items-center justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
@@ -112,6 +157,7 @@ const Navbar = (props: propsData) => {
                         <h1>Post</h1>
                         <span onClick={() => {
                             setCurrent(current + 1);
+                            uploadImage();
                         }} className="cursor-pointer">
                             {current !== 2 ? "Next" : ""}
                         </span>
@@ -144,6 +190,8 @@ const Navbar = (props: propsData) => {
             </div>
         </>
     )
+
+
 
     return (
         <>

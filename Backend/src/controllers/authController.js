@@ -38,7 +38,6 @@ export const getMyprofile = async(req,res)=>{
 
         //browser ki cookie's me se token nikalo
         const token = req.cookies.User_Token;
-        console.log("token:- ",token);
 
         if(!token){
             return res.status(401).json({
@@ -48,7 +47,6 @@ export const getMyprofile = async(req,res)=>{
 
         // Token khol kar user ki ID nikalo
         const decoded = jwt.verify(token,SECRET_KEY);
-        console.log("Decoded:- ",decoded);
 
         // Database se us ID ka poora data lao (password chhod kar)
         const user = await User.findById(decoded.id).select('-password');
@@ -62,7 +60,7 @@ export const getMyprofile = async(req,res)=>{
 }
 
 export const changeUserData = async(req,res)=>{
-    console.log(req.body);
+
     const updateUser = await User.updateOne({name:req.body.name},{
         $set:req.body
     });
@@ -91,4 +89,26 @@ export const CardInfo = async(req,res)=>{
         similar:"",
     })
     const savedcard = await cardDetail.save();
+}
+
+export const userVerify = async(req,res)=>{
+    try{
+        const token = req.cookies.User_Token;//see cookies and verify the user ! 
+        console.log("Haha herre is the token:- ",token)
+        if (!token) {
+            return res.status(401).json({ message: "Unauthorizzed Token" }); // <-- Yahan 'return' add karein
+        }
+
+        const decoded = jwt.verify(token, SECRET_KEY);
+        if (!decoded) return res.status(401).json({ message: "Token is not valid" });
+
+        return res.status(200).json({
+            success: true,
+            data: { cloudinary_name: process.env.CLOUDINARY_CLOUD_NAME },
+            message: "User is verified!"
+        });
+    }catch(err){
+        res.status(500).json({message:err.message});
+    }
+    
 }
