@@ -104,6 +104,7 @@ const Navbar = (props: propsData) => {
 
 
     const newList = [forPOST, forevidence, <ArtDetails setPost={setpost} imgList={ImgList} />];
+
     async function uploadImage() {
         try {
             //first verify the user
@@ -124,7 +125,7 @@ const Navbar = (props: propsData) => {
                     formData.append("file", selectedFile);
                     formData.append("upload_preset", "Artwork_Preset");
 
-                    await fetch(
+                    return fetch(
                         `https://api.cloudinary.com/v1_1/${data.data.cloudinary_name}/image/upload`,
                         {
                             method: "POST",
@@ -133,22 +134,20 @@ const Navbar = (props: propsData) => {
                     )
                         .then(response => response.json())
                         .then((data) => {
-                            if (ImgList.length === 2) {
-                                setImgList([]);
-                            }
-                            setImgList([
-                                ...ImgList,
-                                data.url
-                            ])
+                            setImgList((prev) => {
+                                if (prev.length === 2) {
+                                    return [data.url]
+                                }
+                                return [...prev, data.url]
+                            })
                         });
 
                 };
 
                 //only upload to cloudinary if the user verified! 
                 if (data.success) {
-                    console.log(ImgList);
+                    await uploadFile();
                     console.log(data.message);
-                    uploadFile();
                 }
             }
 
@@ -161,6 +160,8 @@ const Navbar = (props: propsData) => {
             }
         }
     }
+
+
     const postArtwork = (
         <>
             <h1 className="w-full flex items-center justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
@@ -175,15 +176,14 @@ const Navbar = (props: propsData) => {
                             setCurrent(current - 1);
                         }}>{current !== 0 ? "previous" : ""}</span>
                         <h1>Post</h1>
-                        <span onClick={() => {
-                            setCurrent(current + 1);
+                        <span onClick={async () => {
                             uploadImage();
+                            setCurrent(current + 1);
                         }} className="cursor-pointer">
                             {current !== 2 ? "Next" : ""}
                         </span>
                     </div>
                     {newList[current]}
-
                 </div>
             </h1>
 
