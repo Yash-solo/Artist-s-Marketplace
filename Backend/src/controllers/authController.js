@@ -2,6 +2,7 @@ import { User } from "../models/User.model.js";
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { Customcard } from "../models/CustomArtCard.model.js";
+import {Artwork} from "../models/Artwork.model.js";
 
 const SECRET_KEY = "KeyisHaha";
 
@@ -111,4 +112,39 @@ export const userVerify = async(req,res)=>{
         res.status(500).json({message:err.message});
     }
     
+}
+
+export const ArtworkSave = async(req,res)=>{
+    const data = req.body[0];
+    const token = req.cookies.User_Token;
+    
+    const decoded = jwt.verify(token,SECRET_KEY);
+
+    try {
+        //create artwork
+        const artwork = new Artwork({
+            artist : decoded.id,//ref of user
+            title : data.Title,
+            description : data.description,
+            imageUrl : data.imgURL,
+            proofUrl : data.provURL,
+            category : data.category,
+            size : data.size,
+            listingType : data.listingType,
+            price : data.isSold? data.price:0,
+            Currency : data.Currency,
+            isSold:(data.isSold!=="Yes"?false:true),
+        })
+
+        const savedArtwork = await artwork.save();//save artwork's data in collections.
+        //send successfull message after saving artwork
+        console.log(savedArtwork);
+        res.status(200).json({
+            success:true,
+            message:"Posted Successfully!"
+        })
+    } catch (error) {
+        console.log(error.message);
+        res.status(500).json({message:"Server side error!"})
+    }
 }

@@ -1,42 +1,123 @@
 import { useState } from "react";
+import "./style.css";
 
-const ArtDetails = () => {
+interface ArtDetail {
+    Title: string,
+    description: string,
+    imgURL: string,
+    provURL: string,
+    category: string,
+    size: string,
+    listingType: string,
+    price: number,
+    Currency: "INR" | "USD",
+    isSold: boolean
+}
+interface propsType {
+    setPost: (val: boolean) => void,
+    imgList: string[],
+}
+
+const ArtDetails = (props: propsType) => {
     const [isSold, setSold] = useState<boolean>(false);
+
     const handleSOld = (e: React.ChangeEvent<HTMLSelectElement>) => {
         setSold(e.target.value !== "No" ? true : false);//agar yes select ho to true varna false
     };
+
+    const [artDetails, setartDetails] = useState<ArtDetail>({
+        Title: "",
+        description: "",
+        imgURL: props.imgList[0],
+        provURL: props.imgList[1],
+        category: "Pencil Sketch",
+        size: "A4",
+        listingType: "portfolio_sample",
+        price: 0,
+        Currency: "INR",
+        isSold: false
+    })
+    const handleAddDetail = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+
+        if (name === "price") {
+            if (!isSold) {
+                return
+            }
+        }
+
+        //if name exists in art details please set it's name property with it's new value
+        if (name in artDetails) {
+            setartDetails((prev) => ({
+                ...prev,
+                [name]: value
+            }))
+        }
+    }
+
     const priceDetails = (
         <>
             <label htmlFor="pricetag" className="flex flex-col gap-1 p-2">
                 <span className="font-semibold">Price</span>
-                <input type="number" className="border p-1 focus:outline-0 rounded-lg border-[#ddd]" placeholder="enter price" name="pricetag" id="pricetag" />
-                <select className="cursor-pointer" name="priceMed" id="priceMed">
+                <input type="number" onChange={handleAddDetail} className="border p-1 focus:outline-0 rounded-lg border-[#ddd]" placeholder="enter price" name="price" id="pricetag" />
+                <select onChange={handleAddDetail} defaultValue={"INR"} className="cursor-pointer" name="Currency" id="priceMed">
                     <option value="INR">INR</option>
                     <option value="USD">USD</option>
                 </select>
             </label>
         </>
     )
+
+
+    const handleShare = async (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        try {
+            //send artdetails via api
+            const response = await fetch("http://localhost:3000/ArtworkSave", {
+                method: "POST",
+                headers: { "Content-type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify([artDetails])
+            })
+            if (response) {
+                //if success alert with response
+                const data = await response.json();
+                if (data.success) {
+                    alert(data.message);
+                    props.setPost(false);
+                }
+            }
+            //handle error while fetching 
+        } catch (error) {
+            if (error instanceof Error) {
+                console.log("Error message:- ", error.message);
+            } else {
+                console.log(error);
+            }
+        }
+    }
+
+
     return (
         <>
-            <form className="p-2 flex md:grid md:grid-cols-2 flex-col gap-2 h-100 overflow-y-auto [&::-webkit-scrollbar]:hidden items-start justify-start">
+            <form className="animationSize p-2 flex md:grid md:grid-cols-2 flex-col gap-2 h-100 overflow-y-auto [&::-webkit-scrollbar]:hidden items-start justify-start">
                 {/* title */}
                 <h1 className="shrink-0 font-bold">Details</h1>
                 <label htmlFor="title" className="flex flex-col gap-1 p-2">
                     <span className="font-semibold">Title</span>
-                    <input type="text" spellCheck={false} className="border p-1 focus:outline-0 rounded-lg border-[#ddd]" id="title" placeholder="Enter Title" />
+                    <input type="text" onChange={handleAddDetail} spellCheck={false} className="border p-1 focus:outline-0 rounded-lg border-[#ddd]" id="Title" name="Title" placeholder="Enter Title" />
                 </label>
 
                 {/* description */}
                 <label htmlFor="description" className="shrink-0 flex flex-col gap-1 p-2">
                     <span className="font-semibold">Description</span>
-                    <textarea spellCheck={false} className="resize-none border p-1 focus:outline-0 rounded-lg border-[#ddd]" id="description" placeholder="Enter Description" />
+                    <textarea spellCheck={false} onChange={handleAddDetail} name="description" className="resize-none border p-1 focus:outline-0 rounded-lg border-[#ddd]" id="description" placeholder="Enter Description" />
                 </label>
 
                 {/* category */}
                 <label htmlFor="category" className="flex flex-col gap-1 p-2">
                     <span className="font-semibold">Category</span>
-                    <select name="category" className="cursor-pointer border border-[#ddd] rounded-2xl p-1" id="category">
+                    <select name="category" defaultValue={"Pencil Sketch"} onChange={handleAddDetail} className="cursor-pointer border border-[#ddd] rounded-2xl p-1" id="category">
                         <option value="Pencil Sketch">Pencil Sketch</option>
                         <option value="Charcoal">Charcoal</option>
                         <option value="Water color">Water color</option>
@@ -48,7 +129,7 @@ const ArtDetails = () => {
                 {/* Size */}
                 <label htmlFor="size" className="flex flex-col gap-1 p-2">
                     <span className="font-semibold">Size</span>
-                    <select className="cursor-pointer border border-[#ddd] rounded-2xl p-1" name="size" id="size">
+                    <select onChange={handleAddDetail} defaultValue={"A4"} className="cursor-pointer border border-[#ddd] rounded-2xl p-1" name="size" id="size">
                         <option value="A5">A5</option>
                         <option value="A4">A4</option>
                         <option value="A3">A3</option>
@@ -59,15 +140,18 @@ const ArtDetails = () => {
 
                 <label htmlFor="listing" className="flex flex-col gap-1 p-2">
                     <span className="font-semibold">Listing Type</span>
-                    <select defaultValue={"Portfolio sample"} className="cursor-pointer border border-[#ddd] rounded-2xl p-1" name="listing" id="listing">
-                        <option value="Ready to ship">Ready to ship</option>
-                        <option value="Portfolio sample">Portfolio smaple</option>
+                    <select onChange={handleAddDetail} defaultValue={"portfolio_sample"} className="cursor-pointer border border-[#ddd] rounded-2xl p-1" name="listingType" id="listing">
+                        <option value="ready_to_ship">Ready to ship</option>
+                        <option value="portfolio_sample">Portfolio smaple</option>
                     </select>
                 </label>
 
                 <label htmlFor="sold or not" className="flex flex-col gap-1 p-2">
                     <span className="font-semibold">Is for Sold?</span>
-                    <select defaultValue={"No"} onChange={handleSOld} className="border rounded-lg border-[#ddd] p-1 cursor-pointer" name="sold or not" id="sold or not">
+                    <select defaultValue={"No"} onChange={(e) => {
+                        handleAddDetail(e);
+                        handleSOld(e);
+                    }} className="border rounded-lg border-[#ddd] p-1 cursor-pointer" name="isSold" id="sold or not">
                         <option value={"No"}>No</option>
                         <option value={"Yes"}>Yes</option>
                     </select>
@@ -76,7 +160,7 @@ const ArtDetails = () => {
                 {/* show price details only when user wants to sell artwork */}
                 {isSold ? priceDetails : ""}
 
-                <button className="w-full p-2 hover:-translate-y-0.5 transform transition-all duration-150 ease-in rounded-lg bg-[#c10000] cursor-pointer font-bold text-white">Share</button>
+                <button onClick={(e) => handleShare(e)} className="w-full p-2 hover:-translate-y-0.5 transform transition-all duration-150 ease-in rounded-lg bg-[#c10000] cursor-pointer font-bold text-white">Share</button>
             </form >
         </>
     )

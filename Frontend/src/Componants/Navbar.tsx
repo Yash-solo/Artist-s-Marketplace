@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ArtDetails from "./ArtDetails";
+import "./style.css"
 interface propsData {
     islogin: boolean,
     name: string | null,
@@ -21,6 +22,9 @@ const Navbar = (props: propsData) => {
     //show preview image
     const [preview1, setpreview1] = useState<string | null>(null);
     const [preview2, setpreview2] = useState<string | null>(null);
+
+    //sendingPhoto
+    const [ImgList, setImgList] = useState<string[]>([]);
 
     //handle click
     const handleBtnClick = (ref: React.RefObject<HTMLInputElement | null>) => {
@@ -80,16 +84,17 @@ const Navbar = (props: propsData) => {
     )
     const forPOST = (
         <>
-            <div className="p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
+            <div className="animationSize p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
                 <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview1 !== null ? preview1 : "/src/assets/picture.png"} alt="post image" />
                 <input ref={ref} multiple onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleFileChanges(e, setpreview1)} type="file" id="fileInput" style={{ display: "none" }} />
                 <button onClick={() => handleBtnClick(ref)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
             </div>
         </>
     )
+
     const forevidence = (
         <>
-            <div className="p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
+            <div className="animationSize p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
                 <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview2 !== null ? preview2 : "/src/assets/evidence.png"} alt="post image" />
                 <input ref={ref2} multiple onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleFileChanges(e, setpreview2)} type="file" id="fileInput" style={{ display: "none" }} />
                 <button onClick={() => handleBtnClick(ref2)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
@@ -98,9 +103,10 @@ const Navbar = (props: propsData) => {
     )
 
 
-    const newList = [forPOST, forevidence, <ArtDetails />];
+    const newList = [forPOST, forevidence, <ArtDetails setPost={setpost} imgList={ImgList} />];
     async function uploadImage() {
         try {
+            //first verify the user
             const response = await fetch("http://localhost:3000/userVerify", {
                 method: "POST",
                 headers: { "Content-type": "application/json" },
@@ -110,7 +116,7 @@ const Navbar = (props: propsData) => {
             if (response) {
                 const data = await response.json();
 
-                const uploadFile = () => {
+                const uploadFile = async () => {
                     if (selectedFile === null) return;
 
                     const formData = new FormData();
@@ -118,7 +124,7 @@ const Navbar = (props: propsData) => {
                     formData.append("file", selectedFile);
                     formData.append("upload_preset", "Artwork_Preset");
 
-                    fetch(
+                    await fetch(
                         `https://api.cloudinary.com/v1_1/${data.data.cloudinary_name}/image/upload`,
                         {
                             method: "POST",
@@ -126,14 +132,28 @@ const Navbar = (props: propsData) => {
                         }
                     )
                         .then(response => response.json())
-                        .then(data => console.log(data.url));
+                        .then((data) => {
+                            if (ImgList.length === 2) {
+                                setImgList([]);
+                            }
+                            setImgList([
+                                ...ImgList,
+                                data.url
+                            ])
+                        });
+
                 };
 
-                uploadFile();
+                //only upload to cloudinary if the user verified! 
+                if (data.success) {
+                    console.log(ImgList);
+                    console.log(data.message);
+                    uploadFile();
+                }
             }
 
         } catch (error: unknown) {
-
+            //handle error 
             if (error instanceof Error) {
                 console.log("Error came:- ", error.message);
             } else {
@@ -147,9 +167,9 @@ const Navbar = (props: propsData) => {
                 <span onClick={() => {
                     setpost(!ispost);
                 }}>
-                    <img className="h-5 rounded-lg cursor-pointer  w-5 fixed top-15 md:top-5 right-5 md:right-6" src="/src/assets/close.png" alt="cross" />
+                    <img className="h-5 rounded-lg cursor-pointer w-5 fixed top-15 md:top-5 right-5 md:right-6" src="/src/assets/close.png" alt="cross" />
                 </span>
-                <div className="overflow-hidden relative z-1000 bg-white rounded-2xl">
+                <div className="overflow-hidden animationSize relative z-1000 bg-white rounded-2xl">
                     <div className="text-center px-2 flex justify-between text-lg p-1 w-full bg-[rgba(0,0,0,0.3)]">
                         <span className="cursor-pointer" onClick={() => {
                             setCurrent(current - 1);

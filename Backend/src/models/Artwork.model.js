@@ -12,7 +12,7 @@ const artworkSchema = new mongoose.Schema({
   // Categorization & Filters (No algorithm bias)
   category: { 
     type: String, 
-    enum: ['Pencil Sketch', 'Charcoal', 'Watercolor', 'Oil Painting', 'Digital Art', 'Mandala'],
+    enum: ['Pencil Sketch', 'Charcoal', 'Water color', 'Oil Painting', 'Digital Art', 'Mandala'],
     required: true 
   },
   size: { type: String, required: true }, // e.g., "A4", "A3", "12x16 inches"
@@ -22,6 +22,11 @@ const artworkSchema = new mongoose.Schema({
     type: String, 
     enum: ['portfolio_sample', 'ready_to_ship'], 
     default: 'portfolio_sample' 
+  },
+  Currency:{
+    type:String,
+    enum:["INR","USD"],
+    required:true,
   },
   price: { type: Number, required: true }, // Agar sample hai toh "Starting at ₹X"
   isSold: { type: Boolean, default: false }
