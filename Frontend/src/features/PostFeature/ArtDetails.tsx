@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./style.css";
+import "../../Componants/style.css";
 
 interface ArtDetail {
     Title: string,
