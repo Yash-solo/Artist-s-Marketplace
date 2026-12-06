@@ -18,6 +18,7 @@ const POST = (props: propsdata) => {
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     //show preview image
     const [preview1, setpreview1] = useState<string | null>(null);
+    const [preview2, setpreview2] = useState<string | null>(null);
 
 
     //sendingPhoto
@@ -59,7 +60,7 @@ const POST = (props: propsdata) => {
 
 
 
-    const newList = [forPOST, <Evidence handleBtnClick={handleBtnClick} handleFileChanges={handleFileChanges} />, <ArtDetails setPost={props.setpost} imgList={ImgList} />];
+    const newList = [forPOST, <Evidence handleBtnClick={handleBtnClick} setpreview={setpreview2} preview={preview2} handleFileChanges={handleFileChanges} />, <ArtDetails setPost={props.setpost} imgList={ImgList} />];
 
     async function uploadImage() {
         try {
