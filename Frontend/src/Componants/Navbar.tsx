@@ -2,11 +2,13 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./style.css"
 import POST from "../features/PostFeature/POST";
+
 interface propsData {
     islogin: boolean,
     name: string | null,
     avtar: string | null,
 }
+
 const Navbar = (props: propsData) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
     const navigate = useNavigate();
