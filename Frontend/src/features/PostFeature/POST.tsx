@@ -135,6 +135,7 @@ const POST = (props: propsdata) => {
                         <span onClick={async () => {
                             uploadImage();
                             setCurrent(current + 1);
+                            console.log("there is current image link:- ", ImgList);
                         }} className="cursor-pointer">
                             {current !== 2 ? "Next" : ""}
                         </span>
