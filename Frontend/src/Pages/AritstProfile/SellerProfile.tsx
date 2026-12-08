@@ -16,20 +16,32 @@ interface userData {
     __v?: number,
     _id?: string,
 }
+interface artdata {
+    title: string,
+    description: string,
+    imageUrl: string,
+    proofUrl: string,
+    category: string,
+    size: string,
+    listingType: string,
+    Currency: string,
+    price: number,
+    isSold: boolean,
+
+}
 interface sellerProps {
     user: userData,
+    artworks: artdata[],
     handleEdit: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void,
 }
 
 const SellerProfile = (props: sellerProps) => {
     const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
-    const [showProofMap, setShowProofMap] = useState({});
+
+    const [showproof, setShowProof] = useState<boolean>(false);
     const [isEdit, setEdit] = useState(false);
 
-    const toggleProof = (id) => {
-        setShowProofMap((prev) => ({ ...prev, [id]: !prev[id] }));
-    };
-    const displayedArtworks = ARTIST_DATA.artworks.filter((art) => {
+    const displayedArtworks = props.artworks.filter((art: artdata) => {
         if (activeTab === "ready_to_ship") return art.listingType === "ready_to_ship";
         return true;
     });
@@ -60,7 +72,7 @@ const SellerProfile = (props: sellerProps) => {
                         </label>
                         <label className="shrink-0 flex flex-col gap-2" htmlFor="bio">
                             Bio
-                            <textarea onChange={props.handleEdit} name="bio" value={props.user.bio} placeholder="Enter your Bio here" className="border resize-none rounded-lg p-2 h-20 border-[#ddd]" name="bio" id="bio"></textarea>
+                            <textarea onChange={props.handleEdit} name="bio" value={props.user.bio} placeholder="Enter your Bio here" className="border resize-none rounded-lg p-2 h-20 border-[#ddd]" id="bio"></textarea>
                         </label>
                         <label htmlFor="shrink-0 interested  fields">
                             Select your interests
@@ -182,13 +194,15 @@ const SellerProfile = (props: sellerProps) => {
                     <section className="mt-10">
                         <div className="flex gap-6 border-b border-stone-200 mb-6">
                             <button
-                                onClick={() => setActiveTab("all")}
+                                onClick={() => {
+                                    setActiveTab("all")
+                                }}
                                 className={`pb-3 text-sm font-semibold border-b-2 transition ${activeTab === "all"
                                     ? "border-amber-700 text-amber-700"
                                     : "border-transparent text-stone-500 hover:text-stone-800"
                                     }`}
                             >
-                                All Artworks ({ARTIST_DATA.artworks.length})
+                                All Artworks ({props.artworks.length});
                             </button>
                             <button
                                 onClick={() => setActiveTab("ready_to_ship")}
@@ -197,7 +211,7 @@ const SellerProfile = (props: sellerProps) => {
                                     : "border-transparent text-stone-500 hover:text-stone-800"
                                     }`}
                             >
-                                Ready to Buy ({ARTIST_DATA.artworks.filter(a => a.listingType === 'ready_to_ship').length})
+                                Ready to Buy ()
                             </button>
                             <button
                                 onClick={() => setActiveTab("reviews")}
@@ -206,7 +220,7 @@ const SellerProfile = (props: sellerProps) => {
                                     : "border-transparent text-stone-500 hover:text-stone-800"
                                     }`}
                             >
-                                Buyer Reviews ({ARTIST_DATA.reviews.length})
+                                Buyer Reviews ({props.artworks.length})
                             </button>
                         </div>
 
@@ -214,15 +228,16 @@ const SellerProfile = (props: sellerProps) => {
                         {activeTab !== "reviews" ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {displayedArtworks.map((art) => {
-                                    const isShowingProof = showProofMap[art.id];
+
+
                                     return (
                                         <div
-                                            key={art.id}
+
                                             className="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm"
                                         >
                                             <div className="relative h-64 bg-stone-200">
                                                 <img
-                                                    src={isShowingProof ? art.proofUrl : art.imageUrl}
+                                                    src={showproof ? art.proofUrl : art.imageUrl}
                                                     alt={art.title}
                                                     className="w-full h-full object-cover"
                                                 />
@@ -230,10 +245,10 @@ const SellerProfile = (props: sellerProps) => {
                                                     {art.size} • {art.category}
                                                 </span>
                                                 <button
-                                                    onClick={() => toggleProof(art.id)}
+                                                    onClick={() => setShowProof(!showproof)}
                                                     className="absolute bottom-2.5 right-2.5 bg-white/95 text-stone-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow"
                                                 >
-                                                    {isShowingProof ? "🎨 Final Art" : "✏️ Real Proof"}
+                                                    {showproof ? "🎨 Final Art" : "✏️ Real Proof"}
                                                 </button>
                                             </div>
                                             <div className="p-4 flex justify-between items-center">

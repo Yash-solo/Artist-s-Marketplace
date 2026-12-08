@@ -1,5 +1,4 @@
 import { User } from "../models/User.model.js";
-import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { Customcard } from "../models/CustomArtCard.model.js";
 import {Artwork} from "../models/Artwork.model.js";
@@ -19,7 +18,7 @@ export const signIn = async(req,res)=>{
     
         //Token banao (jisme user ki _id chhupi hogi)
         const token = jwt.sign({id: user._id},SECRET_KEY,{expiresIn:'7d'});
-        //Browser mein httpOnly Cookie SET karo
+        //Browser mein httpOnly Cookie SET karna
         res.cookie("User_Token",token,{
             httpOnly:true,//not any js can touch it.
             sameSite:'lax',//localhost pr ports ke liye
@@ -51,9 +50,10 @@ export const getMyprofile = async(req,res)=>{
 
         // Database se us ID ka poora data lao (password chhod kar)
         const user = await User.findById(decoded.id).select('-password');
-
+        const artworkdata = await Artwork.find({artist:decoded.id}).select(['-artist','-__v','-updatedAt','-createdAt','-_id']);
+        
         //frontend ko databhejna
-        res.status(200).json({success:true,user})
+        res.status(200).json({success:true,user,artworkdata})
     }catch(err){
         console.log(err.message);
         res.status(401).json({ message:"Invalid Token" })

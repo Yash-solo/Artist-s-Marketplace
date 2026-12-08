@@ -19,9 +19,34 @@ interface UserData {
     __v?: number,
     _id?: string,
 }
+interface artdata {
+    title: string,
+    description: string,
+    imageUrl: string,
+    proofUrl: string,
+    category: string,
+    size: string,
+    listingType: string,
+    Currency: string,
+    price: number,
+    isSold: boolean,
+
+}
 
 export default function ArtistProfile() {
     //set user data
+    const [artworks, setartworks] = useState<artdata[]>([{
+        title: "",
+        description: "",
+        imageUrl: '',
+        proofUrl: '',
+        category: '',
+        size: '',
+        listingType: '',
+        Currency: '',
+        price: 0,
+        isSold: false,
+    }]);
     const [user, setuser] = useState<UserData>({
         avatar: "",
         avgDeliveryDays: 0,
@@ -43,6 +68,7 @@ export default function ArtistProfile() {
             if (response) {
                 const data = await response.json();
                 setuser(data.user);
+                setartworks(data.artworkdata);
             }
         }
         getData();
@@ -100,7 +126,7 @@ export default function ArtistProfile() {
     const renderProfile = (role: string, user: UserData, handleEdit: (id: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void) => {
         //render if artist or buyer or guest
         if (role === "artist") {
-            return <SellerProfile user={user} handleEdit={handleEdit} />
+            return <SellerProfile user={user} artworks={artworks} handleEdit={handleEdit} />
         } else if (role === "buyer") {
             return <BuyerProfile />
         } else {
