@@ -126,7 +126,7 @@ const Navbar = (props: propsData) => {
                                     <span>Post</span>
                                 </li>
                                 <li className="cursor-pointer">Contact us</li>
-                            </ul></> : ""};
+                            </ul></> : ""}
                         {props.islogin ? <>
                         </> : loginforMObile}
                     </div>

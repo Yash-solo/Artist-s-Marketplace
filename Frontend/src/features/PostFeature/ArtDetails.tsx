@@ -100,7 +100,7 @@ const ArtDetails = (props: propsType) => {
 
     return (
         <>
-            <form className="animationSize p-2 flex md:grid md:grid-cols-2 flex-col gap-2 h-100 overflow-y-auto [&::-webkit-scrollbar]:hidden items-start justify-start">
+            <form className="animationSize text-white p-2 flex md:grid md:grid-cols-2 flex-col gap-2 h-100 overflow-y-auto [&::-webkit-scrollbar]:hidden items-start justify-start">
                 {/* title */}
                 <h1 className="shrink-0 font-bold">Details</h1>
                 <label htmlFor="title" className="flex flex-col gap-1 p-2">

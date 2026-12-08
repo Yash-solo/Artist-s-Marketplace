@@ -53,7 +53,7 @@ const POST = (props: propsdata) => {
             <div className="animationSize p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
                 <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview1 !== null ? preview1 : "/src/assets/picture.png"} alt="post image" />
                 <input ref={ref} multiple onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleFileChanges(e, setpreview1)} type="file" id="fileInput" style={{ display: "none" }} />
-                <button onClick={() => handleBtnClick(ref)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
+                <button onClick={() => handleBtnClick(ref)} className="p-2 transition-all duration-100 transform bg-amber-700 cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
             </div>
         </>
     )
@@ -120,17 +120,26 @@ const POST = (props: propsdata) => {
 
     return (
         <>
-            <h1 className="w-full flex items-center justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
-                <span onClick={() => {
-                    props.setpost(!props.ispost);
-                }}>
-                    <img className="h-5 rounded-lg cursor-pointer w-5 fixed top-15 md:top-5 right-5 md:right-6" src="/src/assets/close.png" alt="cross" />
-                </span>
-                <div className="overflow-hidden animationSize relative z-1000 bg-white rounded-2xl">
+            <div className="w-full  flex items-center p-3 justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
+                <div className="relative md:max-w-120 w-full rounded-2xl flex items-center justify-center p-2 h-full bg-[rgba(0,0,0,0.5)]">
+                    <span onClick={() => {
+                        props.setpost(!props.ispost);
+                    }}>
+                        <img className="h-5 rounded-lg cursor-pointer w-5 fixed top-5 md:top-5 right-5 md:right-6" src="/src/assets/close.png" alt="cross" />
+                    </span>
+                    <button onClick={() => {
+                        setCurrent(current - 1);
+                    }} className={`p-2  px-3 bg-amber-700  font-semibold absolute bottom-5 left-5 hover:-translate-y-0.5  transform transition-all duration-150 cursor-pointer rounded-lg text-white ${current !== 0 ? "flex" : "hidden"}`}>Previous</button>
+                    <button onClick={() => {
+                        setCurrent(current + 1);
+                        uploadImage();
+                    }} className={`p-2  px-3 bg-amber-700 font-semibold absolute bottom-5 right-5 hover:-translate-y-0.5  transform transition-all duration-150 cursor-pointer rounded-lg text-white ${current !== 2 ? "flex" : "hidden"}`}>Next</button>
+
+                    {newList[current]}
+                </div>
+                {/* <div className="overflow-hidden animationSize relative z-1000 bg-white rounded-2xl">
                     <div className="text-center px-2 flex justify-between text-lg p-1 w-full bg-[rgba(0,0,0,0.3)]">
-                        <span className="cursor-pointer" onClick={() => {
-                            setCurrent(current - 1);
-                        }}>{current !== 0 ? "previous" : ""}</span>
+                        <span className="cursor-pointer" >{current !== 0 ? "previous" : ""}</span>
                         <h1>Post</h1>
                         <span onClick={async () => {
                             uploadImage();
@@ -141,8 +150,8 @@ const POST = (props: propsdata) => {
                         </span>
                     </div>
                     {newList[current]}
-                </div>
-            </h1>
+                </div> */}
+            </div>
         </>
     )
 }

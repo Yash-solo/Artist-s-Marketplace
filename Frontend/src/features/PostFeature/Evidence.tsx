@@ -14,7 +14,7 @@ const Evidence = (props: evidenceFile) => {
             <div className="animationSize p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
                 <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={props.preview !== null ? props.preview : "/src/assets/evidence.png"} alt="post image" />
                 <input ref={ref2} multiple onChange={(e: React.ChangeEvent<HTMLInputElement>) => props.handleFileChanges(e, props.setpreview)} type="file" id="fileInput" style={{ display: "none" }} />
-                <button onClick={() => props.handleBtnClick(ref2)} className="p-2 transition-all duration-100 transform bg-[#8f1e1e] cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
+                <button onClick={() => props.handleBtnClick(ref2)} className="p-2 transition-all duration-100 transform bg-amber-700 cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
             </div>
         </>
     )
