@@ -121,7 +121,7 @@ const POST = (props: propsdata) => {
     return (
         <>
             <div className="w-full  flex items-center p-3 justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
-                <div className="relative md:max-w-120 w-full rounded-2xl flex items-center justify-center p-2 h-full bg-[rgba(0,0,0,0.5)]">
+                <div className="relative md:max-w-120 w-full rounded-2xl flex items-center justify-center p-2 h-full border border-[#7a7a7a] bg-[rgba(0,0,0,0.5)]">
                     <span onClick={() => {
                         props.setpost(!props.ispost);
                     }}>
