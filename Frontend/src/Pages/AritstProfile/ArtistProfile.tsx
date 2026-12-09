@@ -94,12 +94,14 @@ export default function ArtistProfile() {
     const updateData = async (udata: typeof user) => {
 
         try {
+            console.log(udata);
             const response = await fetch("http://localhost:3000/changeData", {
                 method: "POST",
                 headers: { "Content-type": "application/json" },
                 body: JSON.stringify(udata)
             })
             if (response) {
+                console.log("got response");
                 return
             }
         } catch (err) {
@@ -140,7 +142,7 @@ export default function ArtistProfile() {
                     formdata.append("file", file);
                     formdata.append("upload_preset", "Artwork_Preset");
                     //upload to cloudinary and get url & set it . 
-                    await fetch(`https://api.cloudinary.com/v1_1/${data.data.cloudinary_name}/image/upload`, {
+                    fetch(`https://api.cloudinary.com/v1_1/${data.data.cloudinary_name}/image/upload`, {
                         method: "POST",
                         body: formdata,
                     }).then(response => response.json()).then((data) => {
@@ -149,6 +151,7 @@ export default function ArtistProfile() {
                             [e.target.name]: data.url
                         })
                         //update the user . 
+                        console.log(data.url);
                         newData(user);
                     });
 
