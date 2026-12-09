@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ARTIST_DATA } from "./dummydata.ts";
+import photoCamera from "/src/assets/photo-camera.png";
 interface userData {
     avatar?: string,
     avgDeliveryDays?: number,
@@ -32,6 +33,7 @@ interface artdata {
 interface sellerProps {
     user: userData,
     artworks: artdata[],
+    handleDPEdit: (e: React.ChangeEvent<HTMLInputElement>, file: string | Blob) => void,
     handleEdit: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void,
 }
 
@@ -40,22 +42,48 @@ const SellerProfile = (props: sellerProps) => {
 
     const [showproof, setShowProof] = useState<boolean>(false);
     const [isEdit, setEdit] = useState(false);
-
+    const ref = useRef<HTMLInputElement>(null);
+    const [previewDp, setPreviewDP] = useState<string | null>(null);
     const displayedArtworks = props.artworks.filter((art: artdata) => {
         if (activeTab === "ready_to_ship") return art.listingType === "ready_to_ship";
         return true;
     });
+
+    const handleDPChanges = () => {
+        if (ref.current) {
+            ref.current.click();
+        }
+    }
+
+    const handleDPInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            //generate preview;
+            const preview = URL.createObjectURL(file);
+            setPreviewDP(preview);
+            props.handleDPEdit(e, file);
+        }
+    }
 
     const editProfile = (
         <>
             <div className="w-full p-5 fixed z-1000 flex items-center justify-start flex-col gap-5 top-17 left-0 h-full bg-[rgba(255,255,255,0.3)] backdrop-blur-[5px]">
                 <div className="w-full overflow-y-auto [&::-webkit-scrollbar]:hidden h-[85%] border border-[#ddd] shadow-[0px_0px_10px_#ddd] p-6 bg-white rounded-2xl">
                     <form className="grid grid-cols-1 md:grid-cols-1 gap-2">
+
                         <label className="w-full flex items-center justify-between">
                             <h1 className="text-lg">Edit Profile</h1>
                             <button onClick={() => {
                                 setEdit(!isEdit);
                             }} type="button" className="px-3 p-1 text-[#1d1d1d] rounded-2xl cursor-pointer text-lg bg-[#e0e0e0]">Done</button>
+                        </label>
+
+                        <input name="avatar" onChange={(e) => handleDPInput(e)} ref={ref} type="file" className="hidden" />
+                        <label htmlFor="imgChange">
+                            <button onClick={handleDPChanges} type="button" className="relative overflow-hidden flex items-center justify-center bg-[url('/src/assets/photo-camera.png')] h-30 border border-[#ddd] cursor-pointer w-30 rounded-full bg-gray-100">
+                                <img className="h-full w-full absolute opacity-25" src={previewDp ? previewDp : props.user.avatar} alt="profile photo" />
+                                <img className="h-10 w-10" src={photoCamera} alt="profile photo" />
+                            </button>
                         </label>
                         <br />
                         <label className="shrink-0 flex flex-col gap-2" htmlFor="name">

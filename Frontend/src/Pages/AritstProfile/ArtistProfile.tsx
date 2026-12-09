@@ -33,6 +33,7 @@ interface artdata {
 
 }
 
+
 export default function ArtistProfile() {
     //set user data
     const [artworks, setartworks] = useState<artdata[]>([{
@@ -122,11 +123,53 @@ export default function ArtistProfile() {
         newData(user);
     }
 
+    const handleDPEdit = async (e: React.ChangeEvent<HTMLInputElement>, file: string | Blob) => {
+        try {
+            //verify the user first
+            const response = await fetch("http://localhost:3000/userVerify", {
+                method: "POST",
+                credentials: "include",//add token to verify 
+            })
+            if (response) {
+                const data = await response.json();
+
+                //run code if response is success
+                if (data.success) {
+                    //create formdata to upload to cloudinary with giving it's preset
+                    const formdata = new FormData();
+                    formdata.append("file", file);
+                    formdata.append("upload_preset", "Artwork_Preset");
+                    //upload to cloudinary and get url & set it . 
+                    await fetch(`https://api.cloudinary.com/v1_1/${data.data.cloudinary_name}/image/upload`, {
+                        method: "POST",
+                        body: formdata,
+                    }).then(response => response.json()).then((data) => {
+                        setuser({
+                            ...user,
+                            [e.target.name]: data.url
+                        })
+                        //update the user . 
+                        newData(user);
+                    });
+
+                }
+            }
+
+        } catch (err) {
+            if (err instanceof Error) {
+                console.log("Error Came:- ", err.message);
+            } else {
+                console.log("Error Came:- ", err);
+            }
+        }
+    }
+
+
     //deside what should I render according role ? 
     const renderProfile = (role: string, user: UserData, handleEdit: (id: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void) => {
         //render if artist or buyer or guest
         if (role === "artist") {
-            return <SellerProfile user={user} artworks={artworks} handleEdit={handleEdit} />
+            return <SellerProfile user={user} handleDPEdit={handleDPEdit} artworks={artworks} handleEdit={handleEdit} />
         } else if (role === "buyer") {
             return <BuyerProfile />
         } else {
