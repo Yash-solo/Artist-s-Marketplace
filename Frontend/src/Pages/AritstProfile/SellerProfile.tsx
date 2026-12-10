@@ -52,6 +52,16 @@ const SellerProfile = (props: sellerProps) => {
     const [isEdit, setEdit] = useState(false);
     const ref = useRef<HTMLInputElement>(null);
     const [previewDp, setPreviewDP] = useState<string | null>(null);
+    const [isRateCard, setRateCard] = useState<boolean>(false);
+    const [card, setcard] = useState<rateCard>({
+        title: "",
+        pageSize: "",
+        delivaryDays: 0,
+        face: "single face",
+        price: 0,
+        currency: "INR",
+    })
+
     const displayedArtworks = props.artworks.filter((art: artdata) => {
         if (activeTab === "ready_to_ship") return art.listingType === "ready_to_ship";
         return true;
@@ -138,15 +148,7 @@ const SellerProfile = (props: sellerProps) => {
             </div>
         </>
     )
-    const [isRateCard, setRateCard] = useState<boolean>(false);
-    const [card, setcard] = useState<rateCard>({
-        title: "",
-        pageSize: "",
-        delivaryDays: 0,
-        face: "single face",
-        price: 0,
-        currency: "INR",
-    })
+
     const handleCreateRateCard = async () => {
         setRateCard(!isRateCard);
         try {
