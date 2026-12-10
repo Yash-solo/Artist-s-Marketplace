@@ -81,15 +81,18 @@ export const CardInfo = async(req,res)=>{
     
     const cardDetail = Customcard.create({
         id:newDecoded.id,
-        username:"",
         title:"",
         PageSize:"",
         currency:"IND",
         DelivaryDays:0,
         price:100,
-        similar:"",
     })
     const savedcard = await cardDetail.save();
+    //save in db 
+    res.status(200).json({
+        success:true,
+        message:"Card created successfully!",
+    })
 }
 
 export const userVerify = async(req,res)=>{

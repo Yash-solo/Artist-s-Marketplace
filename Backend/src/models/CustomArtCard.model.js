@@ -2,11 +2,8 @@ import mongoose from 'mongoose';
 
 const cardSchema = new mongoose.Schema({
     id:{
-        type:String,
-        required:true,
-    },
-    username:{
-        type:String,
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
         required:true,
     },
     title:{
@@ -20,10 +17,6 @@ const cardSchema = new mongoose.Schema({
     DelivaryDays:{
         type:Number,
         required:true,
-    },
-    similar:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Artwork",
     },
     price:{
         type:Number,
