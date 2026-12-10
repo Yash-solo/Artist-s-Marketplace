@@ -29,17 +29,25 @@ connectDB()
 
     })
 
+    //for signin
     app.post("/signin",signIn);
 
+    //for getting profile 
     app.get("/Profile", getMyprofile);
 
+    //for changing user data
     app.post("/changeData",changeUserData);
 
+    //for saving artwork 
     app.post("/ArtworkSave",ArtworkSave);
 
+    //for creating custom card;
+    app.post("/RateCard",CardInfo);
+
+    //verify the user
     app.post("/userVerify",userVerify);
 
-
+    //listen to port
     app.listen(process.env.PORT,()=>{
         console.log("App is listening at localhost:",process.env.PORT);
     })
