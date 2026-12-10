@@ -72,20 +72,21 @@ export const changeUserData = async(req,res)=>{
 
 export const CardInfo = async(req,res)=>{
     console.log(req.body);
-    const token  = req.cookie.User_Token;
+
+    const token  = req.cookies.User_Token;
     if(!token)return req.status(401).json({message:"Please login first"});
 
-    const newDecoded = jwt.compare(token,SECRET_KEY);
+    const newDecoded = jwt.verify(token,SECRET_KEY);
     if(!newDecoded) return res.status(401).json({message:"Token is invalid / unotherized token"});
     
     
-    const cardDetail = Customcard.create({
+    const cardDetail = new Customcard({
         id:newDecoded.id,
-        title:"",
-        PageSize:"",
-        currency:"IND",
-        DelivaryDays:0,
-        price:100,
+        title: req.body[0].title,
+        PageSize: req.body[0].pageSize,
+        currency: req.body[0].currency,
+        DelivaryDays: req.body[0].delivaryDays,
+        price: req.body[0].price,
     })
     const savedcard = await cardDetail.save();
     //save in db 

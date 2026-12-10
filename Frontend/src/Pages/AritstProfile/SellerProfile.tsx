@@ -36,6 +36,14 @@ interface sellerProps {
     handleDPEdit: (e: React.ChangeEvent<HTMLInputElement>, file: string | Blob) => void,
     handleEdit: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void,
 }
+interface rateCard {
+    title: string,
+    pageSize: string,
+    delivaryDays: number,
+    face: string,
+    price: number,
+    currency: string,
+}
 
 const SellerProfile = (props: sellerProps) => {
     const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
@@ -131,14 +139,48 @@ const SellerProfile = (props: sellerProps) => {
         </>
     )
     const [isRateCard, setRateCard] = useState<boolean>(false);
-    const handleCreateRateCard = () => {
-        alert("card created");
+    const [card, setcard] = useState<rateCard>({
+        title: "",
+        pageSize: "",
+        delivaryDays: 0,
+        face: "single face",
+        price: 0,
+        currency: "INR",
+    })
+    const handleCreateRateCard = async () => {
         setRateCard(!isRateCard);
+        try {
+            const response = await fetch("http://localhost:3000/RateCard", {
+                headers: { "Content-Type": "application/json" },
+                method: "POST",
+                body: JSON.stringify([{
+                    ...card
+                }]),
+                credentials: "include",
+            })
+            if (response) {
+                const data = await response.json();
+                if (data.success) {
+                    alert("Card successfully created!");
+                }
+            }
+
+        } catch (err) {
+            console.log(err);
+        }
+    }
+    const handleCardDetailsChanges = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        const newCard = {
+            ...card,
+            [e.target.name]: e.target.value,
+        }
+
+        setcard(newCard)
     }
     const rateCardDiv = (
         <>
             <div className="fixed top-0 left-0 h-full w-full flex  items-center justify-center bg-[rgba(0,0,0,0.5)] z-10">
-                <div className="relative pt-12 pb-12 p-3 bg-[#f5f5f5] flex flex-col gap-2 md:grid md:grid-cols-2 rounded-2xl">
+                <div className="relative pt-12 pb-12 p-3 md:max-w-120 w-[90%] bg-[#f5f5f5] flex flex-col gap-2 md:grid md:grid-cols-2 rounded-2xl">
                     <button onClick={() => {
                         setRateCard(!isRateCard);
                     }} className="cursor-pointer z-11 absolute top-2 left-2">
@@ -147,11 +189,11 @@ const SellerProfile = (props: sellerProps) => {
                     <h1 className="text-center absolute w-full mb-5 font-bold">Create Your Rate Card</h1>
                     <label htmlFor="Title" className="flex flex-col gap-2 mb-2">
                         <span className="font-semibold">Title</span>
-                        <input required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="text" placeholder="Add Title" />
+                        <input name="title" onChange={handleCardDetailsChanges} required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="text" placeholder="Add Title" />
                     </label>
                     <label htmlFor="Pagesize" className="flex flex-col gap-2 mb-2">
                         <span className="font-semibold">PageSize</span>
-                        <select required className="p-1 border border-[#ddd] rounded-lg cursor-pointer" name="pagesize" id="pagesize">
+                        <select name="pageSize" defaultValue={"A4 (8.3 x 11.7 in)"} onChange={handleCardDetailsChanges} required className="p-1 border border-[#ddd] rounded-lg cursor-pointer" id="pagesize">
                             <option className="cursor-pointer" value="A4 (8.3 x 11.7 in)">A4 (8.3 x 11.7 in)</option>
                             <option className="cursor-pointer" value="A3 (11.7 x 16.5 in)">A3 (11.7 x 16.5 in)</option>
                             <option className="cursor-pointer" value="A4">A4</option>
@@ -161,19 +203,19 @@ const SellerProfile = (props: sellerProps) => {
                     </label>
                     <label htmlFor="Delivary days" className="flex flex-col gap-2 mb-2">
                         <span className="font-semibold">Delivary days</span>
-                        <input required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="number" placeholder="Add Delivary Days" />
+                        <input name="delivaryDays" onChange={handleCardDetailsChanges} required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="number" placeholder="Add Delivary Days" />
                     </label>
                     <label htmlFor="face" className="flex flex-col gap-2 mb-2">
                         <span className="font-semibold">Face</span>
-                        <input required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="text" placeholder="ex:- signle face" />
+                        <input name="face" onChange={handleCardDetailsChanges} required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="text" placeholder="ex:- signle face" />
                     </label>
                     <label htmlFor="Price" className="flex flex-col gap-2 mb-2">
                         <span className="font-semibold">Price</span>
-                        <input required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="number" placeholder="Add price" />
+                        <input name="price" onChange={handleCardDetailsChanges} required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="number" placeholder="Add price" />
                     </label>
                     <label htmlFor="currency" className="flex flex-col gap-2 mb-2">
                         <span className="font-semibold">Currency</span>
-                        <select required className="p-1 border border-[#ddd] rounded-lg cursor-pointer" name="currency" id="currency">
+                        <select name="currency" onChange={handleCardDetailsChanges} required className="p-1 border border-[#ddd] rounded-lg cursor-pointer" id="currency">
                             <option className="cursor-pointer" value="INR">INR</option>
                             <option className="cursor-pointer" value="USD">USD</option>
                         </select>
