@@ -95,7 +95,28 @@ export const CardInfo = async(req,res)=>{
         message:"Card created successfully!",
     })
 }
+export const getRateCards=async(req,res)=>{
+    try{
+        const token = req.cookies.User_Token;
+        if(!token){
+            res.status(401).json({message:"Unauthorized Token"});
+        }
+        const decoded = jwt.verify(token,SECRET_KEY);
+        if(!decoded){
+            res.status(401).json({message:"Unauthorized Token"});
+        }
 
+        const getData = await Customcard.find({id:decoded.id}).select("-id");
+        //send data
+        res.status(200).json({
+            success:true,
+            cardData:getData,
+        })
+
+    }catch(err){
+        res.status(500).json({message:err.message});
+    }
+}
 export const userVerify = async(req,res)=>{
     try{
         const token = req.cookies.User_Token;//see cookies and verify the user ! 
