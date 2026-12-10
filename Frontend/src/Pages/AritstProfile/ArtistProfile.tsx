@@ -137,6 +137,7 @@ export default function ArtistProfile() {
 
                 //run code if response is success
                 if (data.success) {
+
                     //create formdata to upload to cloudinary with giving it's preset
                     const formdata = new FormData();
                     formdata.append("file", file);
@@ -146,13 +147,14 @@ export default function ArtistProfile() {
                         method: "POST",
                         body: formdata,
                     }).then(response => response.json()).then((data) => {
-                        setuser({
+                        const newUser: UserData = {
                             ...user,
                             [e.target.name]: data.url
-                        })
+                        }
+                        setuser(newUser)
                         //update the user . 
                         console.log(data.url);
-                        newData(user);
+                        newData(newUser);
                     });
 
                 }

@@ -131,9 +131,9 @@ const POST = (props: propsdata) => {
                     <button onClick={() => {
                         setCurrent(current - 1);
                     }} className={`p-2  px-3 bg-amber-700  font-semibold absolute bottom-5 left-5 hover:-translate-y-0.5  transform transition-all duration-150 cursor-pointer rounded-lg text-white ${current !== 0 ? "flex" : "hidden"}`}>Previous</button>
-                    <button onClick={() => {
-                        setCurrent(current + 1);
-                        uploadImage();
+                    <button onClick={async () => {
+                        await uploadImage();
+                        setCurrent((prev) => prev + 1);
                     }} className={`p-2  px-3 bg-amber-700 font-semibold absolute bottom-5 right-5 hover:-translate-y-0.5  transform transition-all duration-150 cursor-pointer rounded-lg text-white ${current !== 2 ? "flex" : "hidden"}`}>Next</button>
 
                     {newList[current]}
