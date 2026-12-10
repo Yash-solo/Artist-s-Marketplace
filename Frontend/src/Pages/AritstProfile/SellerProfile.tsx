@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ARTIST_DATA } from "./dummydata.ts";
 import photoCamera from "/src/assets/photo-camera.png";
-import RateCard from "../../features/RatingCard/RateCard.tsx";
+import AddRateCard from "../../features/RatingCard/AddRateCard.tsx";
 interface userData {
     avatar?: string,
     avgDeliveryDays?: number,
@@ -181,7 +181,7 @@ const SellerProfile = (props: sellerProps) => {
     }
     const rateCardDiv = (
         <>
-            <RateCard isRateCard={isRateCard} setRateCard={setRateCard} handleCreateRateCard={handleCreateRateCard} handleCardDetailsChanges={handleCardDetailsChanges} />
+            <AddRateCard isRateCard={isRateCard} setRateCard={setRateCard} handleCreateRateCard={handleCreateRateCard} handleCardDetailsChanges={handleCardDetailsChanges} />
         </>
     )
     const EditRateCard = () => {

@@ -5,7 +5,7 @@ interface propsData {
     handleCreateRateCard: () => void,
     handleCardDetailsChanges: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void,
 }
-const RateCard = (props: propsData) => {
+const AddRateCard = (props: propsData) => {
     return (
         <>
             <div className="fixed top-0 left-0 h-full w-full flex  items-center justify-center bg-[rgba(0,0,0,0.5)] z-10">
@@ -57,4 +57,4 @@ const RateCard = (props: propsData) => {
     )
 }
 
-export default RateCard
+export default AddRateCard
