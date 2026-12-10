@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ARTIST_DATA } from "./dummydata.ts";
 import photoCamera from "/src/assets/photo-camera.png";
-import AddRateCard from "../../features/RatingCard/AddRateCard.tsx";
+import RateCard from "../../features/RatingCard/RateCard.tsx";
 interface userData {
     avatar?: string,
     avgDeliveryDays?: number,
@@ -37,14 +37,6 @@ interface sellerProps {
     handleDPEdit: (e: React.ChangeEvent<HTMLInputElement>, file: string | Blob) => void,
     handleEdit: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void,
 }
-interface rateCard {
-    title: string,
-    pageSize: string,
-    delivaryDays: number,
-    face: string,
-    price: number,
-    currency: string,
-}
 
 const SellerProfile = (props: sellerProps) => {
     const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
@@ -53,15 +45,6 @@ const SellerProfile = (props: sellerProps) => {
     const [isEdit, setEdit] = useState(false);
     const ref = useRef<HTMLInputElement>(null);//for input element of file dp 
     const [previewDp, setPreviewDP] = useState<string | null>(null);//for preview dp
-    const [isRateCard, setRateCard] = useState<boolean>(false);//for rate card
-    const [card, setcard] = useState<rateCard>({//card details
-        title: "",
-        pageSize: "A4 (8.3 x 11.7 in)",
-        delivaryDays: 0,
-        face: "single face",
-        price: 0,
-        currency: "INR",
-    })
     const displayedArtworks = props.artworks.filter((art: artdata) => {
         if (activeTab === "ready_to_ship") return art.listingType === "ready_to_ship";
         return true;
@@ -149,44 +132,8 @@ const SellerProfile = (props: sellerProps) => {
         </>
     )
 
-    const handleCreateRateCard = async () => {
-        setRateCard(!isRateCard);
-        try {
-            const response = await fetch("http://localhost:3000/RateCard", {
-                headers: { "Content-Type": "application/json" },
-                method: "POST",
-                body: JSON.stringify([{
-                    ...card
-                }]),
-                credentials: "include",
-            })
-            if (response) {
-                const data = await response.json();
-                if (data.success) {
-                    alert("Card successfully created!");
-                }
-            }
 
-        } catch (err) {
-            console.log(err);
-        }
-    }
-    const handleCardDetailsChanges = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const newCard = {
-            ...card,
-            [e.target.name]: e.target.value,
-        }
 
-        setcard(newCard)
-    }
-    const rateCardDiv = (
-        <>
-            <AddRateCard isRateCard={isRateCard} setRateCard={setRateCard} handleCreateRateCard={handleCreateRateCard} handleCardDetailsChanges={handleCardDetailsChanges} />
-        </>
-    )
-    const EditRateCard = () => {
-        setRateCard(!isRateCard);
-    }
     return (
         <>
             <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
@@ -247,37 +194,7 @@ const SellerProfile = (props: sellerProps) => {
                     </div>
 
                     {/* 2. Custom Sketch Rate Card (Transparent Pricing) */}
-                    <section className="mt-8 relative">
-                        <h2 className="text-lg font-bold text-stone-900 mb-3">
-                            📋 Custom Artworks Available in size.
-                        </h2>
-                        <button onClick={EditRateCard} className="absolute cursor-pointer top-0 right-0">
-                            <img className="h-5 w-5" src="/src/assets/edit.png" alt="" />
-                        </button>
-                        {isRateCard ? rateCardDiv : ""}
-                        <div className="grid grid-cols-1 overflow-x-auto sm:grid-cols-3 gap-4">
-                            {ARTIST_DATA.rateCard.map((tier, index) => (
-                                <div
-                                    key={index}
-                                    className="bg-white shrink-0 p-4 rounded-xl border border-stone-200 flex flex-col justify-between hover:border-amber-500 transition"
-                                >
-                                    <div>
-                                        <div className="flex justify-between items-center">
-                                            <span className="font-bold text-stone-900">{tier.size}</span>
-                                            <span className="font-bold text-amber-700 text-lg">₹{tier.price}</span>
-                                        </div>
-                                        <p className="text-xs text-stone-600 mt-1">{tier.faces}</p>
-                                    </div>
-                                    <div className="mt-4 pt-2 border-t border-stone-100 flex justify-between items-center">
-                                        <span className="text-xs text-stone-500">⏱️ {tier.days} Days</span>
-                                        <button className="text-xs font-semibold text-amber-700 hover:underline">
-                                            Select & Book →
-                                        </button>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
+                    <RateCard />
 
                     {/* 3. Tabs: Portfolio & Reviews */}
                     <section className="mt-10">
