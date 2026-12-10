@@ -24,7 +24,7 @@ const cardSchema = new mongoose.Schema({
     },
     currency:{
         type:String,
-        enum:"IND" || "USD",
+        enum:"INR" || "USD",
         required:true,
     }
 })
