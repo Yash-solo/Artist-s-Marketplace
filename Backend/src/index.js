@@ -1,6 +1,6 @@
 import { connectDB } from "./database/db.js";
 import mongoose from 'mongoose';
-import { signIn, getMyprofile,changeUserData,CardInfo,userVerify, ArtworkSave, getRateCards} from "./controllers/authController.js";
+import { signIn, getMyprofile,changeUserData,CardInfo,userVerify, ArtworkSave, getRateCards, DeleteCard} from "./controllers/authController.js";
 import { User } from "./models/User.model.js";
 import { app } from "./app.js";
 import "dotenv/config"
@@ -49,6 +49,9 @@ connectDB()
     
     //get ratecard information
     app.post("/RateCardDetails",getRateCards);
+
+    //delete the rate card
+    app.post("/DeleteRateCard",DeleteCard);
 
     //listen to port
     app.listen(process.env.PORT,()=>{
