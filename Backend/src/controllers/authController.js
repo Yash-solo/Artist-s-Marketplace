@@ -59,7 +59,7 @@ export const getMyprofile = async(req,res)=>{
         res.status(401).json({ message:"Invalid Token" })
     }
 }
-
+//change userData
 export const changeUserData = async(req,res)=>{
 
     const updateUser = await User.updateOne({name:req.body.name},{
@@ -69,7 +69,7 @@ export const changeUserData = async(req,res)=>{
         return "No user Found";
     }
 }
-
+//save card info via form
 export const CardInfo = async(req,res)=>{
     console.log(req.body);
 
@@ -95,6 +95,7 @@ export const CardInfo = async(req,res)=>{
         message:"Card created successfully!",
     })
 }
+//create rate card
 export const getRateCards=async(req,res)=>{
     try{
         const token = req.cookies.User_Token;
@@ -117,6 +118,7 @@ export const getRateCards=async(req,res)=>{
         res.status(500).json({message:err.message});
     }
 }
+//verify the user
 export const userVerify = async(req,res)=>{
     try{
         const token = req.cookies.User_Token;//see cookies and verify the user ! 
@@ -139,6 +141,7 @@ export const userVerify = async(req,res)=>{
     
 }
 
+//for posting a new artwork
 export const ArtworkSave = async(req,res)=>{
     const data = req.body[0];
     const token = req.cookies.User_Token;
@@ -171,5 +174,28 @@ export const ArtworkSave = async(req,res)=>{
     } catch (error) {
         console.log(error.message);
         res.status(500).json({message:"Server side error!"})
+    }
+}
+
+//for deleting the rate card;
+export const DeleteCard = async(req,res)=>{
+    try{
+        console.log(req.body);
+        const token = req.cookies.User_Token;
+        if(!token){
+            res.status(401).json({message:"Unauthorized token"});
+        }
+        const decoded = jwt.verify(token,SECRET_KEY);
+
+        const rateCardDel = await Customcard.deleteOne({title:req.body.title});
+        
+        res.status(200).json({
+            success:true,
+            message:"Your Rate card Deleted Successfully",
+        })
+    }catch(err){
+        res.status(500).json({
+            message:"Server Side Error",
+        })
     }
 }
