@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ARTIST_DATA } from "./dummydata.ts";
 import EditProfile from "./EditProfile.tsx";
 import RateCard from "../../features/RatingCard/RateCard.tsx";
+import ShowArtwork from "../../features/ShowArtwork/ShowArtwork.tsx";
 interface userData {
     avatar?: string,
     avgDeliveryDays?: number,
@@ -41,7 +42,6 @@ interface sellerProps {
 const SellerProfile = (props: sellerProps) => {
     const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
 
-    const [showproof, setShowProof] = useState<boolean>(false);
     const [isEdit, setEdit] = useState(false);
     const displayedArtworks = props.artworks.filter((art: artdata) => {
         if (activeTab === "ready_to_ship") return art.listingType === "ready_to_ship";
@@ -156,40 +156,7 @@ const SellerProfile = (props: sellerProps) => {
                         {activeTab !== "reviews" ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {displayedArtworks.map((art) => {
-
-
-                                    return (
-                                        <div
-
-                                            className="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm"
-                                        >
-                                            <div className="relative h-64 bg-stone-200">
-                                                <img
-                                                    src={showproof ? art.proofUrl : art.imageUrl}
-                                                    alt={art.title}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                                <span className="absolute top-2.5 left-2.5 bg-black/70 text-white text-xs px-2 py-0.5 rounded">
-                                                    {art.size} • {art.category}
-                                                </span>
-                                                <button
-                                                    onClick={() => setShowProof(!showproof)}
-                                                    className="absolute bottom-2.5 right-2.5 bg-white/95 text-stone-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow"
-                                                >
-                                                    {showproof ? "🎨 Final Art" : "✏️ Real Proof"}
-                                                </button>
-                                            </div>
-                                            <div className="p-4 flex justify-between items-center">
-                                                <div>
-                                                    <h3 className="font-semibold text-sm text-stone-900">{art.title}</h3>
-                                                    <span className="text-xs text-stone-500">
-                                                        {art.listingType === "ready_to_ship" ? "Original Available" : "Portfolio Sample"}
-                                                    </span>
-                                                </div>
-                                                <span className="font-bold text-amber-700">₹{art.price}</span>
-                                            </div>
-                                        </div>
-                                    );
+                                    return <ShowArtwork art={art} />
                                 })}
                             </div>
                         ) : (
