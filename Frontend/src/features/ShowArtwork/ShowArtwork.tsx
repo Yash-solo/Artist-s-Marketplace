@@ -22,12 +22,11 @@ const ShowArtwork = (props: ARTprops) => {
     const [showArt, setShowArt] = useState<boolean>(false);
 
     const handleShowArt = () => {
-        alert("show art");
         setShowArt(!showArt);
     }
     return (
         <>
-            {showArt ? <ArtShowcase /> : ""}
+            {showArt ? <ArtShowcase setShowArt={setShowArt} setShowProof={setShowProof} showproof={showproof} art={props.art} /> : ""}
             <div
 
                 className="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm"
