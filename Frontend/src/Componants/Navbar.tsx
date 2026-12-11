@@ -61,7 +61,7 @@ const Navbar = (props: propsData) => {
                     <img className="h-8 w-8" src="/src/assets/plus-svgrepo-com.svg" alt="" />
                     <span>Post</span>
                 </li>
-                <li className="cursor-pointer">Contact us</li>
+                <li className="cursor-pointer">Discover</li>
             </ul>
             <div onClick={() => {
                 navigate("/Profile")
