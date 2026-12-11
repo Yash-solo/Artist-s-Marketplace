@@ -61,12 +61,28 @@ export const getMyprofile = async(req,res)=>{
 }
 //change userData
 export const changeUserData = async(req,res)=>{
+    try{
+        //update the user first
+        console.log(req.body);
+        const updateUser = await User.updateOne(
+            { email: req.body.email },
+            { $set: req.body },
+            { runValidators: true } // Ensures schema rules are still checked
+        );
 
-    const updateUser = await User.updateOne({name:req.body.name},{
-        $set:req.body
-    });
-    if(updateUser===null){
-        return "No user Found";
+        //send status if not found
+        if (updateUser.matchedCount === 0) {
+            return res.status(404).json({ message: "No user found" });
+        }
+
+        //send success response 
+        return res.status(200).json({ 
+            success:true,
+            message: "User updated successfully" 
+        });
+
+    }catch(err){
+        res.status(500).json({message:"Server side Error"});
     }
 }
 //save card info via form

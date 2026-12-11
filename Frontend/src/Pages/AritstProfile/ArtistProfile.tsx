@@ -94,14 +94,18 @@ export default function ArtistProfile() {
     const updateData = async (udata: typeof user) => {
 
         try {
-            console.log(udata);
+            //send new user data to server for changing 
             const response = await fetch("http://localhost:3000/changeData", {
                 method: "POST",
                 headers: { "Content-type": "application/json" },
                 body: JSON.stringify(udata)
             })
             if (response) {
-                console.log("got response");
+                //get response after changing
+                const data = await response.json();
+                if (data.success) {
+                    console.log(data.message);
+                }
                 return
             }
         } catch (err) {
@@ -117,12 +121,13 @@ export default function ArtistProfile() {
 
     //handle only input element and text area element and change the user first
     const handleEdit = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
-        setuser({
+        const newUser = {
             ...user,
             [e.target.name]: e.target.value
-        })
+        }
+        setuser(newUser)
         console.log("Debouncing checking right now");
-        newData(user);
+        newData(newUser);
     }
 
     const handleDPEdit = async (e: React.ChangeEvent<HTMLInputElement>, file: string | Blob) => {

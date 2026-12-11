@@ -1,6 +1,7 @@
 import AddRateCard from "./AddRateCard";
 import { useState, useEffect } from "react";
 import InnerRateCard from "./InnerRateCard";
+import { nanoid } from "nanoid";
 
 interface rateCard {
     title: string,
@@ -94,7 +95,7 @@ const RateCard = () => {
     }, [card])
 
     const showCards = newcardData.map((card: singleRateCard) => {
-        return <InnerRateCard title={card.title} DelivaryDays={card.DelivaryDays} PageSize={card.PageSize} currency={card.currency} price={card.price} />
+        return <InnerRateCard key={nanoid()} title={card.title} DelivaryDays={card.DelivaryDays} PageSize={card.PageSize} currency={card.currency} price={card.price} />
     })
 
     return (

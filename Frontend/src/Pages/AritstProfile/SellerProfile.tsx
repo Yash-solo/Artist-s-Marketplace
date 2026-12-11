@@ -3,6 +3,7 @@ import { ARTIST_DATA } from "./dummydata.ts";
 import EditProfile from "./EditProfile.tsx";
 import RateCard from "../../features/RatingCard/RateCard.tsx";
 import ShowArtwork from "../../features/ShowArtwork/ShowArtwork.tsx";
+import { nanoid } from "nanoid";
 interface userData {
     avatar?: string,
     avgDeliveryDays?: number,
@@ -139,7 +140,7 @@ const SellerProfile = (props: sellerProps) => {
                                     : "border-transparent text-stone-500 hover:text-stone-800"
                                     }`}
                             >
-                                Ready to Buy ()
+                                Ready to Buy ({1})
                             </button>
                             <button
                                 onClick={() => setActiveTab("reviews")}
@@ -156,13 +157,13 @@ const SellerProfile = (props: sellerProps) => {
                         {activeTab !== "reviews" ? (
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {displayedArtworks.map((art) => {
-                                    return <ShowArtwork art={art} />
+                                    return <ShowArtwork key={nanoid()} art={art} />
                                 })}
                             </div>
                         ) : (
                             <div className="space-y-4">
                                 {ARTIST_DATA.reviews.map((rev) => (
-                                    <div key={rev.id} className="bg-white p-5 rounded-xl border border-stone-200">
+                                    <div key={nanoid()} className="bg-white p-5 rounded-xl border border-stone-200">
                                         <div className="flex justify-between items-center">
                                             <span className="font-bold text-sm">{rev.buyerName}</span>
                                             <span className="text-xs text-stone-400">{rev.date}</span>
