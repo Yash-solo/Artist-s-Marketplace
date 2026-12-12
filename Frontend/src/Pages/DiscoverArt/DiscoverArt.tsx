@@ -1,8 +1,24 @@
-
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const DiscoverArt = () => {
+    const [searchparams] = useSearchParams();
+    function debounce<Args extends unknown[], Return>(fn: (...args: Args) => Return, delay: number) {
+        let timer: ReturnType<typeof setTimeout>;
 
+        return (...args: Args): void => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                fn(...args);
+            }, delay)
+        }
+    }
 
+    const newData = useMemo(() => debounce(discoverFn, 1000), []);
+
+    function discoverFn() {
+        return "hello"
+    }
 
     return (
         <>
@@ -18,7 +34,9 @@ const DiscoverArt = () => {
                     </label>
                     <label className="flex flex-col gap-1" htmlFor="Price">
                         <span className="font-semibold">Price</span>
-                        <select className="border rounded-lg p-1 border-[#9e9e9e]" name="Price" id="Price">
+                        <select onChange={() => {
+                            console.log(searchparams.get("isyou"));
+                        }} className="border rounded-lg p-1 border-[#9e9e9e]" name="Price" id="Price">
                             <option value="Any">Any</option>
                             <option value="Under 1000">Under 1000</option>
                             <option value="Under 2000">Under 2000</option>
@@ -29,7 +47,9 @@ const DiscoverArt = () => {
 
                     <label className="flex flex-col gap-1" htmlFor="Listing Type">
                         <span className="font-semibold">Listing Type</span>
-                        <select className="border rounded-lg p-1 border-[#9e9e9e]" name="Listing Type" id="Listing Type">
+                        <select onChange={() => {
+                            searchparams.set("key", "34");
+                        }} className="border rounded-lg p-1 border-[#9e9e9e]" name="Listing Type" id="Listing Type">
                             <option value="All">All</option>
                             <option value="portfolio_sample">portfolio_sample</option>
                             <option value="ready_to_ship">ready_to_ship</option>
@@ -38,7 +58,9 @@ const DiscoverArt = () => {
 
                     <label className="flex flex-col gap-1" htmlFor="Location/City">
                         <span className="font-semibold">Location/City</span>
-                        <select className="border rounded-lg p-1 border-[#9e9e9e]" name="Location/City" id="Location/City">
+                        <select onChange={() => {
+                            searchparams.set("isyou", "true")
+                        }} className="border rounded-lg p-1 border-[#9e9e9e]" name="Location/City" id="Location/City">
                             <option value="All">Any</option>
                             <option value="portfolio_sample">Ratangarh</option>
                             <option value="ready_to_ship">Near Jaipur</option>
