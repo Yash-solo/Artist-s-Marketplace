@@ -6,6 +6,7 @@ import ArtistProfile from "../Pages/AritstProfile/ArtistProfile.tsx"
 import ArtistDashboard from "../Pages/Deshboard/ArtistDesh.tsx"
 import SignIn from "../Pages/Signin.tsx"
 import Signup from "../Pages/Signup.tsx"
+import DiscoverArt from "../Pages/DiscoverArt/DiscoverArt.tsx"
 
 const Routing = () => {
 
@@ -18,6 +19,7 @@ const Routing = () => {
             <Route path="/Deshboard" element={<ArtistDashboard />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/ArtDiscover" element={<DiscoverArt />} />
         </Routes>
     )
 }
