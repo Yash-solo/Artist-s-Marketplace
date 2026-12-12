@@ -1,5 +1,9 @@
 
+
 const DiscoverArt = () => {
+
+
+
     return (
         <>
             <div className="p-3 flex flex-col  font-['Mozilla_Headline',sans-serif] bg-[#ffffff] gap-4 items-center md:px-25 ">
