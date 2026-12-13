@@ -93,6 +93,17 @@ const DiscoverArt = () => {
                             <option value="notOpen">Not open to commision</option>
                         </select>
                     </label>
+                    <label className="flex flex-col gap-1" htmlFor="Category">
+                        <span className="font-semibold">Category</span>
+                        <select name="Category" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Availability">
+                            <option value="All">All</option>
+                            <option value="Pencil Sketch">Pencil Sketch</option>
+                            <option value="Water color">Water color</option>
+                            <option value="Charcoal">Charcoal</option>
+                            <option value="Oil Painting">Oil Painting</option>
+                            <option value="Digital Art">Digital Art</option>
+                        </select>
+                    </label>
                 </div>
                 <label className="w-full bg-[#f5f5f5] md:max-w-120 border border-[#ddd] px-5 items-center rounded-2xl flex gap-2" htmlFor="artInput">
                     <span>🔍</span>
