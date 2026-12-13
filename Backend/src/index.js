@@ -5,6 +5,7 @@ import { User } from "./models/User.model.js";
 import { app } from "./app.js";
 import "dotenv/config"
 import { DB_Name } from "./constant.js";
+import { sendQueryResponse } from "./controllers/authController2.js";
 
 connectDB()
 .then((res)=>{
@@ -53,6 +54,8 @@ connectDB()
     //delete the rate card
     app.post("/DeleteRateCard",DeleteCard);
 
+    //Send response to query 
+    app.get("/QueryRes",sendQueryResponse);
     //listen to port
     app.listen(process.env.PORT,()=>{
         console.log("App is listening at localhost:",process.env.PORT);
