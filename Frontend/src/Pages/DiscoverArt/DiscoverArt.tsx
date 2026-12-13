@@ -1,25 +1,49 @@
-import { useMemo } from "react";
+
+import { useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 
 const DiscoverArt = () => {
     const [searchparams] = useSearchParams();
-    function debounce<Args extends unknown[], Return>(fn: (...args: Args) => Return, delay: number) {
-        let timer: ReturnType<typeof setTimeout>;
 
-        return (...args: Args): void => {
+    const debounce = <Args extends unknown[], Return>(fn: (...args: Args) => Return, delay: number) => {
+        let timer: ReturnType<typeof setTimeout>;
+        return (...args: Args) => {
             clearTimeout(timer);
             timer = setTimeout(() => {
-                fn(...args);
+                fn(...args);//exicute the program
             }, delay)
         }
     }
 
-    const newData = useMemo(() => debounce(discoverFn, 1000), []);
 
-    function discoverFn() {
-        return "hello"
+    async function fn() {
+        //make url with given params
+        const url = `http://localhost:3000/QueryRes?${searchparams.toString()}`;
+        const response = await fetch(url);
+
+        if (response) {
+            // const data = await response.json();
+            const txtdata = await response.text();
+            console.log("txt data is here:- ", txtdata);
+            // console.log("Response came:- ", data);
+        }
+
     }
 
+    // understand this code first ;;;;;
+    const fnref = useRef(fn);
+    fnref.current = fn; // 1. हर रेंडर पर बॉक्स में लेटेस्ट fn डालें
+
+    const newReq = useMemo(
+        // 2. सीधे fnref.current पास करने की बजाय, एक arrow function के अंदर से कॉल करें
+        () => debounce((...args: Parameters<typeof fn>) => fnref.current(...args), 2000),
+        [] // अब यहां [fnref] या [] कुछ भी लिखें, warning नहीं आएगी और हमेशा नया fn ही चलेगा
+    );
+
+    const handleRequest = (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => {
+        searchparams.set(e.target.name, e.target.value);
+        newReq();
+    };
     return (
         <>
             <div className="p-3 flex flex-col  font-['Mozilla_Headline',sans-serif] bg-[#ffffff] gap-4 items-center md:px-25 ">
@@ -27,16 +51,14 @@ const DiscoverArt = () => {
                 <div className="grid rounded-2xl text-[#5a0010] md:p-3 md:grid-cols-5 grid-cols-2 gap-3  border border-[#ddd] bg-[#f5f5f5] p-2 list-none">
                     <label className="flex  flex-col gap-1" htmlFor="Currency">
                         <span className="font-semibold">Currency</span>
-                        <select className="border rounded-lg p-1 border-[#9e9e9e]" name="Currency" id="Currency">
+                        <select name="Currency" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Currency">
                             <option value="INR">INR</option>
                             <option value="USD">USD</option>
                         </select>
                     </label>
                     <label className="flex flex-col gap-1" htmlFor="Price">
                         <span className="font-semibold">Price</span>
-                        <select onChange={() => {
-                            console.log(searchparams.get("isyou"));
-                        }} className="border rounded-lg p-1 border-[#9e9e9e]" name="Price" id="Price">
+                        <select name="Price" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Price">
                             <option value="Any">Any</option>
                             <option value="Under 1000">Under 1000</option>
                             <option value="Under 2000">Under 2000</option>
@@ -47,9 +69,7 @@ const DiscoverArt = () => {
 
                     <label className="flex flex-col gap-1" htmlFor="Listing Type">
                         <span className="font-semibold">Listing Type</span>
-                        <select onChange={() => {
-                            searchparams.set("key", "34");
-                        }} className="border rounded-lg p-1 border-[#9e9e9e]" name="Listing Type" id="Listing Type">
+                        <select name="ListingType" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Listing Type">
                             <option value="All">All</option>
                             <option value="portfolio_sample">portfolio_sample</option>
                             <option value="ready_to_ship">ready_to_ship</option>
@@ -58,18 +78,16 @@ const DiscoverArt = () => {
 
                     <label className="flex flex-col gap-1" htmlFor="Location/City">
                         <span className="font-semibold">Location/City</span>
-                        <select onChange={() => {
-                            searchparams.set("isyou", "true")
-                        }} className="border rounded-lg p-1 border-[#9e9e9e]" name="Location/City" id="Location/City">
+                        <select name="Location" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Location/City">
                             <option value="All">Any</option>
-                            <option value="portfolio_sample">Ratangarh</option>
-                            <option value="ready_to_ship">Near Jaipur</option>
+                            <option value="Ratangarh">Ratangarh</option>
+                            <option value="Near jaipur">Near Jaipur</option>
                         </select>
                     </label>
 
                     <label className="flex flex-col gap-1" htmlFor="Availability">
                         <span className="font-semibold">Availability</span>
-                        <select className="border rounded-lg p-1 border-[#9e9e9e]" name="Availability" id="Availability">
+                        <select name="Availability" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Availability">
                             <option value="All">All</option>
                             <option value="openToCom">Open to commision</option>
                             <option value="notOpen">Not open to commision</option>
@@ -78,7 +96,7 @@ const DiscoverArt = () => {
                 </div>
                 <label className="w-full bg-[#f5f5f5] md:max-w-120 border border-[#ddd] px-5 items-center rounded-2xl flex gap-2" htmlFor="artInput">
                     <span>🔍</span>
-                    <input className="p-2 w-full focus:outline-0" placeholder="Search artist,artwork..." type="text" name="artInput" id="artInput" />
+                    <input name="query" onChange={handleRequest} className="p-2 w-full focus:outline-0" placeholder="Search artist,artwork..." type="text" id="artInput" />
                 </label>
                 <h1 className="text-2xl text-[#710014] font-['Mozilla_Headline',sans-serif] font-semibold w-full text-center">Discover Artworks,artists by Filters & search.</h1>
             </div>
