@@ -5,7 +5,7 @@ import { User } from "./models/User.model.js";
 import { app } from "./app.js";
 import "dotenv/config"
 import { DB_Name } from "./constant.js";
-import { sendQueryResponse ,ArtDataByName} from "./controllers/authController2.js";
+import { sendQueryResponse ,ArtDataByName, ArtistDataByName} from "./controllers/authController2.js";
 
 connectDB()
 .then((res)=>{
@@ -59,6 +59,9 @@ connectDB()
 
     //Send Artworks by name 
     app.get("/ArtDataByName",ArtDataByName);
+
+    //send artist data by name;
+    app.get("/ArtistDataByName",ArtistDataByName);
 
     //listen to port
     app.listen(process.env.PORT,()=>{

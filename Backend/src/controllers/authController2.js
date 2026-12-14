@@ -1,4 +1,5 @@
 import { Artwork } from "../models/Artwork.model.js";
+import { Customcard } from "../models/CustomArtCard.model.js";
 import { User } from "../models/User.model.js";
 
 export const sendQueryResponse = async(req,res)=>{
@@ -33,9 +34,8 @@ export const sendQueryResponse = async(req,res)=>{
                     {username:{$regex:query}},
                 ]
             });
-    
-            console.log(filtrdArtists);
 
+            //filter artist just send essancial info
             if(filtrdArtists.length!==0){
                 filtrdArtists.forEach((artist)=>{
                     filteredArtist.push({name:artist.name,username:artist.username,avatar:artist.avatar});
@@ -56,10 +56,10 @@ export const sendQueryResponse = async(req,res)=>{
             null
         }
 
-        console.log(filter);
-
+        //filter artwork
         const filtrdArt = await Artwork.find(filter)//filter artwork
 
+        //returned array which will show just name of artwork and will render on screen
         const returnedArr = [];
 
         if(filtrdArt.length!==0){
@@ -67,7 +67,8 @@ export const sendQueryResponse = async(req,res)=>{
                 returnedArr.push(art.title);
             })   
         }
-
+        
+        //render response 
         res.status(200).json({
             success:true,
             Artworks:returnedArr,
@@ -86,6 +87,7 @@ export const ArtDataByName = async(req,res)=>{
     console.log(ArtName);
     if(ArtName){
 
+        //give artwork details
         const newART = await Artwork.find({
             $or:[
                 {title:{$regex:ArtName}},
@@ -104,4 +106,37 @@ export const ArtDataByName = async(req,res)=>{
             message:"No Artworks Found"
         })
     }
+}
+
+export const ArtistDataByName = async(req,res)=>{
+    try {
+        const {name,username} = req.query;
+
+        if(name!==undefined && username!==undefined){
+            // Get exect user data from the asking data
+            const filterArtist = await User.findOne({
+                $and:[
+                    {name:{$regex:name}},
+                    {username:{$regex:username}}
+                ]
+            })
+            
+            const rateCard = await Customcard.find({id:filterArtist._id});
+
+            //send safe response
+            res.status(200).json({
+                success:true,
+                UserProfile:filterArtist,
+                RateCardData:rateCard,
+            });
+
+        }else{
+            res.status(401).json({
+                message:"Don't have much information"
+            })
+        }
+    } catch (error) {
+        res.status(500).json({message:"Server Side Error"});
+    }
+    
 }

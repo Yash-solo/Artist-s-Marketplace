@@ -1,4 +1,5 @@
-
+import { useState } from "react"
+import ShowProfile from "./ShowProfile.tsx"
 
 interface propsData {
     name: string,
@@ -6,9 +7,13 @@ interface propsData {
     avatar: string
 }
 const ShowArtist = (props: propsData) => {
+    const [isProfileShow, setProfileshow] = useState<boolean>(false);
+
     const handleSearchClick = () => {
-        alert("helo");
+        setProfileshow(!isProfileShow);
     }
+
+
     return (
         <>
             <label onClick={handleSearchClick} className="flex border-b border-b-[#ddd] p-1 items-center" htmlFor="openSearch">
@@ -20,6 +25,7 @@ const ShowArtist = (props: propsData) => {
                     <h3 className="text-[12px] text-gray-700">{props.username}</h3>
                 </div>
             </label>
+            {isProfileShow ? <ShowProfile setProfileshow={setProfileshow} name={props.name} username={props.username} /> : ""}
         </>
     )
 }
