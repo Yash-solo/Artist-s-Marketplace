@@ -1,3 +1,5 @@
+
+
 interface propsData {
     name: string,
     username: string,
@@ -5,7 +7,7 @@ interface propsData {
 }
 const ShowArtist = (props: propsData) => {
     const handleSearchClick = () => {
-        alert(`open ${props.name}'s Profile`);
+        alert("helo");
     }
     return (
         <>

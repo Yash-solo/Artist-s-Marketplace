@@ -36,8 +36,14 @@ const DiscoverArt = () => {
             const data = await response.json();
             //if you find data then assign else say no user found
             if (data.success) {
-                setArtNameList(data.Artworks);
-                setUserList(data.Artists)
+                const ArtworksData = data.Artworks;
+                const artistData = data.Artists;
+                //set values 
+                setArtNameList(ArtworksData);
+                setUserList(artistData);
+
+                console.log(SearchArtName);
+                console.log(SearchUserList)
                 console.log("txt data is here:- ", data);
             }
 
@@ -55,25 +61,30 @@ const DiscoverArt = () => {
         [] // अब यहां [fnref] या [] कुछ भी लिखें, warning नहीं आएगी और हमेशा नया fn ही चलेगा
     );
 
+    //Set params if user request...
     const handleRequest = (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) => {
         searchparams.set(e.target.name, e.target.value);
         newReq();
     };
 
     //for handling art name so user can search
+
     const renderArtOptions = SearchArtName.map((title: string) => {
         return <ShowOption key={nanoid()} SearchArtName={title} />
     })
+
     //for handling userAccount for render;
     const renderArtists = SearchUserList.map((user) => {
         return <ShowArtist key={nanoid()} name={user.name} username={user.username} avatar={user.avatar} />
     })
 
+    //show only if we have data
     const showSearch = (
         <>
-            <div className="bg-gray-50 flex flex-col gap-3 p-3 px-5 rounded-2xl w-full border border-[#ddd]">
+            <div className="bg-gray-50 flex flex-col md:max-w-120 gap-3 p-3 px-5 rounded-2xl w-full border border-[#ddd]">
                 {renderArtOptions}
                 {renderArtists}
+
             </div>
         </>
     )
@@ -145,9 +156,11 @@ const DiscoverArt = () => {
                 </label>
             </div>
 
+            {/* Show Search */}
             <div className="w-full h-full md:px-25 px-3 flex items-center justify-around">
-                {SearchUserList.length !== 0 && SearchArtName.length !== 0 ? showSearch : ""}
+                {SearchUserList.length !== 0 || SearchArtName.length !== 0 ? showSearch : ""}
             </div>
+
         </>
     )
 }

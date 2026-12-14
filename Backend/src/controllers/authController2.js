@@ -77,4 +77,30 @@ export const sendQueryResponse = async(req,res)=>{
         console.log(error);
         res.status(500).json({maessage:"Server side error"});
     }
+};
+
+export const ArtDataByName = async(req,res)=>{
+    const {ArtName} = req.query;
+    
+    console.log(ArtName);
+    if(ArtName){
+
+        const newART = await Artwork.find({
+            $or:[
+                {title:{$regex:ArtName}},
+                {description:{$regex:ArtName}},
+            ]
+        });
+    
+        console.log(newART);
+
+        res.status(200).json({
+            success:true,
+            artworks:newART,
+        })
+    }else{
+        res.status(401).json({
+            message:"No Artworks Found"
+        })
+    }
 }
