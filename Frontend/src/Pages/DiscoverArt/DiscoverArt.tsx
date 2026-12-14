@@ -1,9 +1,19 @@
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import ShowOption from "./ShowOption";
+import { nanoid } from "nanoid";
+import ShowArtist from "./ShowArtist";
 
+interface userDataType {
+    name: string,
+    username: string,
+    avatar: string,
+}
 const DiscoverArt = () => {
     const [searchparams] = useSearchParams();
+    const [SearchArtName, setArtNameList] = useState<string[]>([""]);
+    const [SearchUserList, setUserList] = useState<userDataType[]>([]);
 
     const debounce = <Args extends unknown[], Return>(fn: (...args: Args) => Return, delay: number) => {
         let timer: ReturnType<typeof setTimeout>;
@@ -24,13 +34,18 @@ const DiscoverArt = () => {
         if (response) {
             // const data = await response.json();
             const data = await response.json();
-            console.log("txt data is here:- ", data);
-            // console.log("Response came:- ", data);
+            //if you find data then assign else say no user found
+            if (data.success) {
+                setArtNameList(data.Artworks);
+                setUserList(data.Artists)
+                console.log("txt data is here:- ", data);
+            }
+
         }
 
     }
 
-    // understand this code first ;;;;;
+    // understand this code first ;
     const fnref = useRef(fn);
     fnref.current = fn; // 1. हर रेंडर पर बॉक्स में लेटेस्ट fn डालें
 
@@ -44,6 +59,25 @@ const DiscoverArt = () => {
         searchparams.set(e.target.name, e.target.value);
         newReq();
     };
+
+    //for handling art name so user can search
+    const renderArtOptions = SearchArtName.map((title: string) => {
+        return <ShowOption key={nanoid()} SearchArtName={title} />
+    })
+    //for handling userAccount for render;
+    const renderArtists = SearchUserList.map((user) => {
+        return <ShowArtist key={nanoid()} name={user.name} username={user.username} avatar={user.avatar} />
+    })
+
+    const showSearch = (
+        <>
+            <div className="bg-gray-50 flex flex-col gap-3 p-3 px-5 rounded-2xl w-full border border-[#ddd]">
+                {renderArtOptions}
+                {renderArtists}
+            </div>
+        </>
+    )
+
     return (
         <>
             <div className="p-3 flex flex-col  font-['Mozilla_Headline',sans-serif] bg-[#ffffff] gap-4 items-center md:px-25 ">
@@ -109,6 +143,10 @@ const DiscoverArt = () => {
                     <span>🔍</span>
                     <input name="query" onChange={handleRequest} className="p-2 w-full focus:outline-0" placeholder="Search artist,artwork..." type="text" id="artInput" />
                 </label>
+            </div>
+
+            <div className="w-full h-full md:px-25 px-3 flex items-center justify-around">
+                {SearchUserList.length !== 0 && SearchArtName.length !== 0 ? showSearch : ""}
             </div>
         </>
     )
