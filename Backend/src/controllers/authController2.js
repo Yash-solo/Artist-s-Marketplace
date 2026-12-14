@@ -120,14 +120,18 @@ export const ArtistDataByName = async(req,res)=>{
                     {username:{$regex:username}}
                 ]
             })
-            
+            //send rate card
             const rateCard = await Customcard.find({id:filterArtist._id});
+
+            //send artworks 
+            const artworks = await Artwork.find({id:filterArtist._id});
 
             //send safe response
             res.status(200).json({
                 success:true,
                 UserProfile:filterArtist,
                 RateCardData:rateCard,
+                Artworks:artworks,
             });
 
         }else{

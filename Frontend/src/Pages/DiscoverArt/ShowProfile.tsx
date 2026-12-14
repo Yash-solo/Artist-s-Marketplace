@@ -32,11 +32,26 @@ interface singleRateCard {
     __v?: number,
     _id?: string,
 }
+interface artdata {
+    title: string,
+    description: string,
+    imageUrl: string,
+    proofUrl: string,
+    category: string,
+    size: string,
+    listingType: string,
+    Currency: string,
+    price: number,
+    isSold: boolean,
+
+}
 const ShowProfile = (props: propsData) => {
     const [userSearchParams] = useSearchParams();
+    const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
 
     const [user, setuser] = useState<userData>({});
     const [rateCard, setRateCard] = useState<singleRateCard[]>([]);
+    const [artworks, setArtworks] = useState<artdata[]>([]);
 
     useEffect(() => {
         userSearchParams.set("name", props.name);
@@ -52,7 +67,9 @@ const ShowProfile = (props: propsData) => {
                     if (data.success) {
                         const newUserData = data.UserProfile;
                         const rateCardData = data.RateCardData;
+                        const userArtworks = data.Artworks;
 
+                        setArtworks(userArtworks);
                         setRateCard(rateCardData);
                         setuser(newUserData);
                     }
@@ -77,6 +94,8 @@ const ShowProfile = (props: propsData) => {
     const handleClick = () => {
         props.setProfileshow(false);
     }
+
+
     return (
         <div className="w-full md:px-25 h-full p-3 font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 bg-white fixed z-1000 top-0 left-0">
             <div className="flex gap-2 p-2 border-b border-b-[#ddd]">
@@ -87,7 +106,7 @@ const ShowProfile = (props: propsData) => {
                 <h2>{user.role}</h2>
             </div>
 
-            <div className="py-2 flex flex-col gap-4">
+            <div className="py-2 overflow-y-auto [&::-webkit-scrollbar]:hidden flex flex-col gap-4">
                 {/* Image and Small detail */}
                 <div className="grid grid-cols-2 gap-5">
                     <img className="rounded-[50%] h-35 w-35 border-2 border-[#ff0842] object-cover" src={user.avatar} alt="Profile picture" />
@@ -119,6 +138,44 @@ const ShowProfile = (props: propsData) => {
                     {RateCards}
                 </div>
 
+                <section className="mt-10">
+                    <div className="flex gap-6 border-b border-stone-200 mb-6">
+                        <button
+                            onClick={() => {
+                                setActiveTab("all")
+                            }}
+                            className={`pb-3 text-sm font-semibold border-b-2 transition ${activeTab === "all"
+                                ? "border-amber-700 text-amber-700"
+                                : "border-transparent text-stone-500 hover:text-stone-800"
+                                }`}
+                        >
+                            All Artworks ({artworks.length});
+                        </button>
+                        <button
+                            onClick={() => setActiveTab("ready_to_ship")}
+                            className={`pb-3 text-sm font-semibold border-b-2 transition ${activeTab === "ready_to_ship"
+                                ? "border-amber-700 text-amber-700"
+                                : "border-transparent text-stone-500 hover:text-stone-800"
+                                }`}
+                        >
+                            Ready to Buy ({1})
+                        </button>
+                        <button
+                            onClick={() => setActiveTab("reviews")}
+                            className={`pb-3 text-sm font-semibold border-b-2 transition ${activeTab === "reviews"
+                                ? "border-amber-700 text-amber-700"
+                                : "border-transparent text-stone-500 hover:text-stone-800"
+                                }`}
+                        >
+                            Buyer Reviews ({artworks.length})
+                        </button>
+                    </div>
+
+                    {/* Tab Content */}
+                    {activeTab === "reviews" ? <>reviews</> : ""}
+                    {activeTab === "ready_to_ship" ? <>ready_to_ship</> : ""}
+                    {activeTab === "all" ? <>All Artworks</> : ""}
+                </section>
             </div>
         </div>
     )
