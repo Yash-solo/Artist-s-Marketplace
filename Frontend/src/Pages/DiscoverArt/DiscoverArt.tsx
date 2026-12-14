@@ -23,8 +23,8 @@ const DiscoverArt = () => {
 
         if (response) {
             // const data = await response.json();
-            const txtdata = await response.text();
-            console.log("txt data is here:- ", txtdata);
+            const data = await response.json();
+            console.log("txt data is here:- ", data);
             // console.log("Response came:- ", data);
         }
 
@@ -109,7 +109,6 @@ const DiscoverArt = () => {
                     <span>🔍</span>
                     <input name="query" onChange={handleRequest} className="p-2 w-full focus:outline-0" placeholder="Search artist,artwork..." type="text" id="artInput" />
                 </label>
-                <h1 className="text-2xl text-[#710014] font-['Mozilla_Headline',sans-serif] font-semibold w-full text-center">Discover Artworks,artists by Filters & search.</h1>
             </div>
         </>
     )

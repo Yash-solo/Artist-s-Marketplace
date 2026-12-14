@@ -4,22 +4,43 @@ import { User } from "../models/User.model.js";
 export const sendQueryResponse = async(req,res)=>{
     try {
         const {Currency,Price,ListingType,Location,Availability,Category,query} = req.query;
+        //artist filter by query
+        let filtrdArtists = [];
         console.log("Here is the data:- ",Currency," ",Category," ",Price," ",ListingType," ",Location," ",Availability);
 
         //for Artwork filter
         const filter = {};
-
+        const filteredArtist = [];
+        //filter according currency
         if(Currency){
             filter.currency = {$regex:Currency};
         }
+        //filter according listing Type
         if(ListingType){
             filter.listingType = {$regex:ListingType};
         }
+        //filter according category
         if(Category){
             filter.category = {$regex:Category};
         }
+        //filter according query /search
         if(query){
-            filter.title = {$regex:query}
+            filter.title = {$regex:query};
+
+            filtrdArtists = await User.find({//filter user 
+                $or:[
+                    {name:{$regex:query}},
+                    {username:{$regex:query}},
+                ]
+            });
+    
+            console.log(filtrdArtists);
+
+            if(filtrdArtists.length!==0){
+                filtrdArtists.forEach((artist)=>{
+                    filteredArtist.push({name:artist.name,username:artist.username,avatar:artist.avatar});
+                })
+            }
         }
 
         //handling price 
@@ -36,28 +57,20 @@ export const sendQueryResponse = async(req,res)=>{
         }
 
 
-        const filtrdArt = await Artwork.find(filter)
-        
-        const userFilter = {};
-        
-        if(query){
-            userFilter.name = {$regex:query};
-            userFilter.username={$regex:query}
-        }
-        //For Artists 
-        const filtrdArtists = await User.find({
-            $or:[
-                {name:{$regex:query,$options:"i"}},
-                {username:{$regex:query,$options:"i"}},
-            ]
-        });
+        const filtrdArt = await Artwork.find(filter);//filter artwork
 
-        console.log(filtrdArtists);
+        const returnedArr = [];
+
+        if(filtrdArt.length!==0){
+            filtrdArt.forEach((art)=>{
+                returnedArr.push(art.title);
+            })   
+        }
 
         res.status(200).json({
             success:true,
-            Artworks:filtrdArt,
-            Artists:filtrdArtists
+            Artworks:returnedArr,
+            Artists:filteredArtist
         });
         
     } catch (error) {
