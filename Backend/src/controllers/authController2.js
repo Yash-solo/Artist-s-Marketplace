@@ -7,7 +7,7 @@ export const sendQueryResponse = async(req,res)=>{
         //artist filter by query
         let filtrdArtists = [];
         console.log("Here is the data:- ",Currency," ",Category," ",Price," ",ListingType," ",Location," ",Availability);
-
+        
         //for Artwork filter
         const filter = {};
         const filteredArtist = [];
@@ -53,11 +53,12 @@ export const sendQueryResponse = async(req,res)=>{
         }else if(Price==="Greater 4000"){
             filter.price = {$gt:3999}
         }else{
-            filter.price = 0;
+            null
         }
 
+        console.log(filter);
 
-        const filtrdArt = await Artwork.find(filter);//filter artwork
+        const filtrdArt = await Artwork.find(filter)//filter artwork
 
         const returnedArr = [];
 
