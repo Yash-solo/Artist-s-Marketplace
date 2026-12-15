@@ -102,6 +102,15 @@ const ShowProfile = (props: propsData) => {
         return <ArtCard key={nanoid()} art={art} />
     })
 
+    //for rendering ready_to_ship artworks
+    const filterShipArtwork = artworks.filter((art) => {
+        return art.listingType === "ready_to_ship";
+    })
+
+    const renderShipArtwork = filterShipArtwork.map((art) => {
+        return <ArtCard key={nanoid()} art={art} />
+    })
+
     return (
         <div className="w-full md:px-25 h-full p-3 font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 bg-white fixed z-1000 top-0 left-0">
             <div className="flex gap-2 p-2 border-b border-b-[#ddd]">
@@ -179,7 +188,13 @@ const ShowProfile = (props: propsData) => {
 
                     {/* Tab Content */}
                     {activeTab === "reviews" ? <>reviews</> : ""}
-                    {activeTab === "ready_to_ship" ? <>ready_to_ship</> : ""}
+
+                    {activeTab === "ready_to_ship" ?
+                        <div className="w-full h-auto grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
+                            {renderShipArtwork}
+                        </div>
+                        : ""}
+
                     {activeTab === "all" ? <>
                         <div className="w-full h-auto grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
                             {renderArtworks}
