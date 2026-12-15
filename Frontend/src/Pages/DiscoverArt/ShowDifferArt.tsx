@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import ArtDiv from "./ArtDiv";
 import { nanoid } from "nanoid";
+import ArtCard from "../../Componants/ArtCard";
 
 interface artdata {
     title: string,
@@ -39,7 +39,6 @@ const ShowDifferArt = (props: propsData) => {
 
             if (response.ok) {
                 const data = await response.json();
-                console.log(data);
                 setArtworks(data.artworks);//set artworks that bring from the database. 
             }
         }
@@ -48,19 +47,20 @@ const ShowDifferArt = (props: propsData) => {
 
 
     const RenderArt = artworks.map((art) => {
-        return <ArtDiv key={nanoid()} artworks={art} />
+        return <ArtCard key={nanoid()} art={art} />
     })
 
     return (
         <>
             <div className="w-full h-full fixed z-1000 top-0 left-0 bg-white py-15 px-1 md:px-25">
-                <button onClick={handleClick} className="bg-white ">
-                    <img className="h-5 cursor-pointer w-5 absolute top-5 left-5 md:top-5 md:left-10" src="/src/assets/back.png" alt="Go back" />
+                <button onClick={handleClick} className="bg-white md:px-25 fixed top-0 left-0 p-3 flex items-center gap-2">
+                    <img className="h-5 w-5 cursor-pointer" src="/src/assets/back.png" alt="Go back" />
+                    <h1 className="text-xl">Available Result</h1>
                 </button>
                 {/* show artworks right now */}
-                <div className="w-full grid grid-cols-3 gap-0">
-                    {RenderArt}
 
+                <div className="w-full h-auto grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
+                    {RenderArt}
                 </div>
             </div>
 

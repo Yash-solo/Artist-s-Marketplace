@@ -28,7 +28,7 @@ const ArtCard = (props: propsData) => {
 
     return (
         <>
-            <div onClick={handleArtClick} className="h-40 md:h-60 w-full bg-amber-300">
+            <div onClick={handleArtClick} className="cursor-pointer transform transition-all duration-150 ease-in-out hover:shadow-[0px_2px_5px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 h-40 md:h-60 w-full bg-amber-300">
                 <img className="object-cover h-full w-full" src={props.art.imageUrl} alt={props.art.title} />
             </div>
             {isArtOpen ? <ArtShowcase setShowProof={setShowProof} showproof={showproof} setShowArt={setArtOpen} art={props.art} /> : ""}

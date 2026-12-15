@@ -42,9 +42,6 @@ const DiscoverArt = () => {
                 setArtNameList(ArtworksData);
                 setUserList(artistData);
 
-                console.log(SearchArtName);
-                console.log(SearchUserList)
-                console.log("txt data is here:- ", data);
             }
 
         }
