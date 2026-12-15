@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom";
 import InnerRateCard from "../../features/RatingCard/InnerRateCard";
+import ArtCard from "../../Componants/ArtCard";
+import { nanoid } from "nanoid";
 
 interface propsData {
     name: string,
@@ -88,13 +90,17 @@ const ShowProfile = (props: propsData) => {
     }, [userSearchParams, props.name, props.username]);
 
     const RateCards = rateCard.map((card) => {
-        return <InnerRateCard DelivaryDays={card.DelivaryDays} title={card.title} price={card.price} currency={card.currency} PageSize={card.PageSize} />
+        return <InnerRateCard key={nanoid()} DelivaryDays={card.DelivaryDays} title={card.title} price={card.price} currency={card.currency} PageSize={card.PageSize} />
     })
 
     const handleClick = () => {
         props.setProfileshow(false);
     }
 
+    //for rendering artworks on profile
+    const renderArtworks = artworks.map((art) => {
+        return <ArtCard key={nanoid()} art={art} />
+    })
 
     return (
         <div className="w-full md:px-25 h-full p-3 font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 bg-white fixed z-1000 top-0 left-0">
@@ -174,7 +180,11 @@ const ShowProfile = (props: propsData) => {
                     {/* Tab Content */}
                     {activeTab === "reviews" ? <>reviews</> : ""}
                     {activeTab === "ready_to_ship" ? <>ready_to_ship</> : ""}
-                    {activeTab === "all" ? <>All Artworks</> : ""}
+                    {activeTab === "all" ? <>
+                        <div className="w-full h-auto grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
+                            {renderArtworks}
+                        </div>
+                    </> : ""}
                 </section>
             </div>
         </div>

@@ -1,0 +1,39 @@
+import { useState } from "react";
+import ArtShowcase from "../features/ShowArtwork/ArtShowcase";
+
+interface artdata {
+    title: string,
+    description: string,
+    imageUrl: string,
+    proofUrl: string,
+    category: string,
+    size: string,
+    listingType: string,
+    Currency: string,
+    price: number,
+    isSold: boolean,
+
+}
+interface propsData {
+    art: artdata
+}
+const ArtCard = (props: propsData) => {
+
+    const [showproof, setShowProof] = useState<boolean>(false);
+    const [isArtOpen, setArtOpen] = useState<boolean>(false);
+
+    const handleArtClick = () => {
+        setArtOpen(!isArtOpen);
+    }
+
+    return (
+        <>
+            <div onClick={handleArtClick} className="h-40 md:h-60 w-full bg-amber-300">
+                <img className="object-cover h-full w-full" src={props.art.imageUrl} alt={props.art.title} />
+            </div>
+            {isArtOpen ? <ArtShowcase setShowProof={setShowProof} showproof={showproof} setShowArt={setArtOpen} art={props.art} /> : ""}
+        </>
+    )
+}
+
+export default ArtCard

@@ -124,7 +124,8 @@ export const ArtistDataByName = async(req,res)=>{
             const rateCard = await Customcard.find({id:filterArtist._id});
 
             //send artworks 
-            const artworks = await Artwork.find({id:filterArtist._id});
+            const artworks = await Artwork.find({artist:filterArtist._id});
+
 
             //send safe response
             res.status(200).json({
