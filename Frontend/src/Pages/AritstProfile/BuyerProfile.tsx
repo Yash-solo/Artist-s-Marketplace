@@ -2,7 +2,7 @@
 const BuyerProfile = () => {
     return (
         <>
-            Hello I am a buyer
+            okey so this is buyers profile
         </>
     )
 }

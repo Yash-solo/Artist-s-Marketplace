@@ -5,6 +5,7 @@ import POST from "../features/PostFeature/POST";
 
 interface propsData {
     islogin: boolean,
+    role: string,
     name: string | null,
     avtar: string | null,
 }
@@ -55,12 +56,15 @@ const Navbar = (props: propsData) => {
                 <li className="cursor-pointer" onClick={() => {
                     navigate("/")
                 }}>Home</li>
-                <li onClick={() => {
+                {props.role === "buyer" ? <>
+                    <li className="cursor-pointer">Orders</li>
+                </> : <li onClick={() => {
                     setpost(!ispost);
                 }} className="cursor-pointer flex items-center justify-around gap-1">
                     <img className="h-8 w-8" src="/src/assets/plus-svgrepo-com.svg" alt="" />
                     <span>Post</span>
-                </li>
+                </li>}
+
                 <li onClick={() => {
                     navigate("/ArtDiscover");
                 }} className="cursor-pointer">Discover</li>
@@ -96,7 +100,7 @@ const Navbar = (props: propsData) => {
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:flex gap-4 items-center">
-                        {props.avtar ? "" : loginBtn}
+                        {props.islogin ? "" : loginBtn}
                     </div>
 
                     {/* Mobile Hamburger */}

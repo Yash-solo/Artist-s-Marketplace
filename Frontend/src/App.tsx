@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 
 interface userData {
   name: string,
+  role: string,
   avtar: string
 }
 function App() {
@@ -28,7 +29,7 @@ function App() {
           const data = await response.json();
           if (data.user.role === "buyer" || data.user.role === "artist") {
             setlogin(true);
-            setuserData({ name: data.user.name, avtar: data.user.avatar });
+            setuserData({ name: data.user.name, role: data.user.role, avtar: data.user.avatar });
 
           }
         } else {
@@ -65,7 +66,7 @@ function App() {
     <>
       {isloader ? loader : ""}
       <BrowserRouter>
-        <Navbar islogin={islogin} name={navUserData !== null ? navUserData.name : null} avtar={navUserData !== null ? navUserData.avtar : null} />
+        <Navbar role={navUserData !== null ? navUserData.role : "guest"} islogin={islogin} name={navUserData !== null ? navUserData.name : null} avtar={navUserData !== null ? navUserData.avtar : null} />
         <Routing />
       </BrowserRouter>
     </>
