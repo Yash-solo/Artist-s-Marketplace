@@ -181,7 +181,7 @@ export default function ArtistProfile() {
         if (role === "artist") {
             return <SellerProfile user={user} handleDPEdit={handleDPEdit} artworks={artworks} handleEdit={handleEdit} />
         } else if (role === "buyer") {
-            return <BuyerProfile />
+            return <BuyerProfile user={user} handleDPEdit={handleDPEdit} handleEdit={handleEdit} />
         } else {
             return <>
                 <div className="w-full h-screen flex items-center justify-center p-4">

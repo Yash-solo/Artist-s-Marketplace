@@ -48,6 +48,23 @@ const EditProfile = (props: propsData) => {
         }
     }
 
+    const onlyForArtists = (
+        <>
+            <hr className="border-[#ddd]" />
+            <label className="shrink-0 flex w-full justify-between " htmlFor="orders">
+                <span className="text-lg font-bold">Taking Custom Orders</span>
+                <select className="p-1 focus:outline-0 shrink-0 " name="orders" id="orders">
+                    <option className="p-1" value="Sketching">Yes</option>
+                    <option className="p-1" value="Painting">No</option>
+                </select>
+            </label>
+            <br />
+            <label className="flex flex-col gap-2 font-bold" htmlFor="DelivaryDays">
+                Average Delivary Days
+                <input onChange={props.handleEdit} name="avgDeliveryDays" value={props.user.avgDeliveryDays} spellCheck={false} type="number" id="DelivaryDays" className="p-2 rounded-[5px] border border-[#ddd]" placeholder="Enter average delivary days" />
+            </label>
+        </>
+    )
     return (
         <>
 
@@ -89,20 +106,7 @@ const EditProfile = (props: propsData) => {
                             <textarea onChange={props.handleEdit} name="bio" value={props.user.bio} placeholder="Enter your Bio here" className="border resize-none rounded-lg p-2 min-h-40 md:min-h-30  max-h-100 border-[#ddd]" id="bio"></textarea>
                         </label>
 
-                        <hr className="border-[#ddd]" />
-                        <label className="shrink-0 flex w-full justify-between " htmlFor="orders">
-                            <span className="text-lg font-bold">Taking Custom Orders</span>
-                            <select className="p-1 focus:outline-0 shrink-0 " name="orders" id="orders">
-                                <option className="p-1" value="Sketching">Yes</option>
-                                <option className="p-1" value="Painting">No</option>
-                            </select>
-                        </label>
-                        <br />
-                        <label className="flex flex-col gap-2 font-bold" htmlFor="DelivaryDays">
-                            Average Delivary Days
-                            <input onChange={props.handleEdit} name="avgDeliveryDays" value={props.user.avgDeliveryDays} spellCheck={false} type="number" id="DelivaryDays" className="p-2 rounded-[5px] border border-[#ddd]" placeholder="Enter average delivary days" />
-                        </label>
-
+                        {props.user.role === "buyer" ? "" : onlyForArtists}
                     </form>
                 </div>
             </div>

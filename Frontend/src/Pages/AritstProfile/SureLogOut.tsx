@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom"
 interface propsData {
     setLogOut: (val: boolean) => void,
     isLogOut: boolean,
+    role: string,
 }
 const SureLogOut = (props: propsData) => {
     const navigate = useNavigate();//use navigate hook for going to home section after log out
@@ -28,7 +29,7 @@ const SureLogOut = (props: propsData) => {
                             <img className="h-5 w-5" src="/src/assets/logout.png" alt="" />
                             <h1 className="text-red-500" >Log out</h1>
                         </div>
-                        <p>Are you sure to log out from your artist account?</p>
+                        <p>Are you sure to log out from your {props.role} account?</p>
                         <div className="flex items-center gap-3 w-full justify-end">
                             <button onClick={() => {
                                 props.setLogOut(!props.isLogOut);

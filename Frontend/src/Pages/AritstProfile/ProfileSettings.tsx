@@ -2,7 +2,10 @@ import { useState } from "react";
 import "./style.css"
 import SureLogOut from "./SureLogOut";
 
-const ProfileSettings = () => {
+interface propsData {
+    role: string,
+}
+const ProfileSettings = (props: propsData) => {
     const [isLogOut, setLogOut] = useState<boolean>(false);
     return (
         <>
@@ -14,7 +17,7 @@ const ProfileSettings = () => {
                     <span>Log out</span>
                 </div>
             </div>
-            {isLogOut ? <SureLogOut setLogOut={setLogOut} isLogOut={isLogOut} /> : ""}
+            {isLogOut ? <SureLogOut role={props.role} setLogOut={setLogOut} isLogOut={isLogOut} /> : ""}
         </>
     )
 }

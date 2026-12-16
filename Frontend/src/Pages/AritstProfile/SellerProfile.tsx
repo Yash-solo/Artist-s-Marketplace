@@ -64,7 +64,7 @@ const SellerProfile = (props: sellerProps) => {
     return (
         <>
             <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
-                {isSettings ? <ProfileSettings /> : ""}
+                {isSettings ? <ProfileSettings role={props.user.role ? props.user.role : "artist"} /> : ""}
                 <div className="w-full absolute text-start lg:px-10 pt-2 px-5">
                     <button onClick={() => {
                         setSettings(!isSettings);
