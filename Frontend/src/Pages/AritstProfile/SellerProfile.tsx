@@ -4,6 +4,9 @@ import EditProfile from "./EditProfile.tsx";
 import RateCard from "../../features/RatingCard/RateCard.tsx";
 import ShowArtwork from "../../features/ShowArtwork/ShowArtwork.tsx";
 import { nanoid } from "nanoid";
+import ProfileSettings from "./ProfileSettings.tsx";
+
+
 interface userData {
     avatar?: string,
     avgDeliveryDays?: number,
@@ -41,6 +44,7 @@ interface sellerProps {
 }
 
 const SellerProfile = (props: sellerProps) => {
+    const [isSettings, setSettings] = useState<boolean>(false);
     const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
 
     const [isEdit, setEdit] = useState(false);
@@ -60,8 +64,16 @@ const SellerProfile = (props: sellerProps) => {
     return (
         <>
             <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
+                {isSettings ? <ProfileSettings /> : ""}
+                <div className="w-full absolute text-start lg:px-10 pt-2 px-5">
+                    <button onClick={() => {
+                        setSettings(!isSettings);
+                    }} className="border-0 cursor-pointer p-2 rounded-lg bg-gray-200">
+                        <img className="h-5 w-5" src="./src/assets/settings.png" alt="settings" />
+                    </button>
+                </div>
                 {isEdit ? editProfile : ""}
-                <div className="w-full text-end lg:px-10 pt-2 px-5">
+                <div className="w-full  text-end lg:px-10 pt-2 px-5">
                     <button onClick={() => {
                         setEdit(!isEdit);
                     }} className="border-0 cursor-pointer p-2 rounded-lg bg-gray-200">edit profile</button>

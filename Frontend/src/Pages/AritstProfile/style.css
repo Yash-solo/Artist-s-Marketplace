@@ -1,0 +1,15 @@
+.popup{
+    animation:popupRender 0.3s ease-in-out;
+}
+
+@keyframes popupRender {
+    0%{
+        transform: scale(0);
+    }
+    80%{
+        transform: scale(1.1);
+    }
+    100%{
+        transform: scale(1);
+    }
+}

@@ -193,7 +193,7 @@ export default function ArtistProfile() {
         <>
             {
                 //run render function and let fn deside what the user profile says
-                renderProfile(user.role, user, handleEdit)
+                user ? renderProfile(user.role, user, handleEdit) : ""
             }
         </>
     );

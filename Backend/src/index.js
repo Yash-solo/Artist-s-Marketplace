@@ -63,6 +63,18 @@ connectDB()
     //send artist data by name;
     app.get("/ArtistDataByName",ArtistDataByName);
 
+    //log out from the account 
+    app.get("/Logout",(req,res)=>{
+        res.clearCookie("User_Token",{
+            httpOnly:true,
+            sameSite:"lax",
+            path:"/"
+        })
+        //send success response 
+        res.status(200).json({message:"Log out successfully"})
+    })
+
+    
     //listen to port
     app.listen(process.env.PORT,()=>{
         console.log("App is listening at localhost:",process.env.PORT);

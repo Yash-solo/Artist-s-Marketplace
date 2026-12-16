@@ -41,7 +41,8 @@ export default function SignIn({ onLogin }: SignInProps) {
         alert("Successfully sign ined");
         const result = await AuthContext({ email, password });
         if (result.success) {
-            navigate("/Profile");
+            navigate("/");// and navigate to the homepage
+            window.location.reload();//reload the page
         } else {
             alert(result.message);
         }
