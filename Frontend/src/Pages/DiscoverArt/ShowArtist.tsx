@@ -25,6 +25,7 @@ const ShowArtist = (props: propsData) => {
                     <h3 className="text-[12px] text-gray-700">{props.username}</h3>
                 </div>
             </label>
+
             {isProfileShow ? <ShowProfile setProfileshow={setProfileshow} name={props.name} username={props.username} /> : ""}
         </>
     )
