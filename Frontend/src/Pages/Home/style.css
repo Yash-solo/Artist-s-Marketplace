@@ -1,3 +1,9 @@
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
+@source "../../../.flowbite-react/class-list.json";
+@source "../.flowbite-react/class-list.json";
+
+
 .rotateloader{
     animation:rotate 0.5s linear infinite;
 }
