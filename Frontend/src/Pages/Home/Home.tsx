@@ -9,7 +9,6 @@ const Home = () => {
                 <img className="absolute top-0 h-full w-full left-0 object-fit" src={mainBg} alt="" />
                 <div className="h-full w-full z-10 flex flex-col gap-5 items-center justify-center">
                     <Badge color="red" className="px-2 rounded-2xl">
-
                         Get custom by verified Artists
                     </Badge>
                     <span className="font-serif font-bold text-3xl text-center text-[#2f0200]">Welcome to APNA Artist</span>
