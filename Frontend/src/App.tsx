@@ -64,11 +64,13 @@ function App() {
 
   return (
     <>
-      {isloader ? loader : ""}
-      <BrowserRouter>
-        <Navbar role={navUserData !== null ? navUserData.role : "guest"} islogin={islogin} name={navUserData !== null ? navUserData.name : null} avtar={navUserData !== null ? navUserData.avtar : null} />
-        <Routing />
-      </BrowserRouter>
+      <div className='flex md:flex-row flex-col'>
+        {isloader ? loader : ""}
+        <BrowserRouter>
+          <Navbar role={navUserData !== null ? navUserData.role : "guest"} islogin={islogin} name={navUserData !== null ? navUserData.name : null} avtar={navUserData !== null ? navUserData.avtar : null} />
+          <Routing />
+        </BrowserRouter>
+      </div>
     </>
   )
 }
