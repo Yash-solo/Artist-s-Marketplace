@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./style.css"
+import { FiLogIn } from "react-icons/fi";
+import { IoPersonAddSharp } from "react-icons/io5";
 import POST from "../features/PostFeature/POST";
 import { FaHome } from "react-icons/fa";
 import { BsLayoutSidebarReverse } from "react-icons/bs";
@@ -25,12 +27,14 @@ const Navbar = (props: propsData) => {
     const loginBtn = (
         <>
             <button onClick={() => navigate("/signup")}
-                className="text-sm md:text-xl font-medium cursor-pointer text-stone-600 hover:text-stone-900">
-                Join as Artist
+                className="text-sm md:text-xl font-medium cursor-pointer flex items-center justify-center hover:text-stone-900">
+                <IoPersonAddSharp className="h-5 w-5 mr-2" />
+                {isLapMenuOpen ? <span className="text-sm">Join as Artist</span> : ""}
             </button>
             <button onClick={() => navigate("/signin")}
-                className="bg-stone-900 md:w-full cursor-pointer text-white text-sm px-4 py-2 rounded-lg hover:bg-stone-800">
-                Login
+                className="bg-stone-900 md:w-full flex items-center justify-center cursor-pointer text-white text-sm px-4 py-2 rounded-lg hover:bg-stone-800">
+                <FiLogIn className="h-5 w-5 mr-2" />
+                {isLapMenuOpen ? <span>Login</span> : ""}
             </button>
         </>
     )
@@ -41,7 +45,8 @@ const Navbar = (props: propsData) => {
                     navigate("/signup");
                     setIsMenuOpen(false);
                 }}
-                className="text-left py-2 text-stone-600">
+                className="text-left py-2 flex items-center justify-center text-stone-600">
+                <IoPersonAddSharp className="h-5 w-5 mr-2" />
                 Join as Artist
             </button>
 
@@ -50,7 +55,8 @@ const Navbar = (props: propsData) => {
                     navigate("/signin");
                     setIsMenuOpen(false);
                 }}
-                className="bg-stone-900 text-white px-4 py-2 rounded-lg">
+                className="bg-stone-900 text-white flex items-center justify-center px-4 py-2 rounded-lg">
+                <FiLogIn className="h-5 w-5 mr-2" />
                 Login
             </button>
         </>
