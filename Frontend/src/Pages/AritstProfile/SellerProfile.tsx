@@ -63,9 +63,9 @@ const SellerProfile = (props: sellerProps) => {
 
     return (
         <>
-            <div className="min-h-screen bg-stone-50 text-stone-900 pb-16">
+            <div className="h-screen relative overflow-y-auto [&::-webkit-scrollbar]:hidden w-full bg-stone-50 text-stone-900 pb-16">
                 {isSettings ? <ProfileSettings role={props.user.role ? props.user.role : "artist"} /> : ""}
-                <div className="w-full absolute text-start lg:px-10 pt-2 px-5">
+                <div className="p-3 absolute">
                     <button onClick={() => {
                         setSettings(!isSettings);
                     }} className="border-0 cursor-pointer p-2 rounded-lg bg-gray-200">
@@ -73,7 +73,7 @@ const SellerProfile = (props: sellerProps) => {
                     </button>
                 </div>
                 {isEdit ? editProfile : ""}
-                <div className="w-full  text-end lg:px-10 pt-2 px-5">
+                <div className="w-full  text-end  z-1000 lg:px-10 pt-2 px-5">
                     <button onClick={() => {
                         setEdit(!isEdit);
                     }} className="border-0 cursor-pointer p-2 rounded-lg bg-gray-200">edit profile</button>
