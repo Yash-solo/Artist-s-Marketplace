@@ -3,6 +3,9 @@
 @source "../../../.flowbite-react/class-list.json";
 @source "../.flowbite-react/class-list.json";
 
+@theme{
+    --color-success-soft:#08fb007f;
+}
 
 .rotateloader{
     animation:rotate 0.5s linear infinite;
