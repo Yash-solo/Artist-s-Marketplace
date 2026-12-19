@@ -8,7 +8,7 @@ interface propsData {
 const AddRateCard = (props: propsData) => {
     return (
         <>
-            <div className="fixed top-0 left-0 h-full w-full flex  items-center justify-center bg-[rgba(0,0,0,0.5)] z-10">
+            <div className="fixed top-0 left-0 h-full w-full flex md:ml-25  items-center justify-center bg-[rgba(0,0,0,0.5)] z-10">
                 <div className="relative pt-12 pb-12 p-3 md:max-w-120 w-[90%] bg-[#f5f5f5] flex flex-col gap-2 md:grid md:grid-cols-2 rounded-2xl">
                     <button onClick={() => {
                         props.setRateCard(!props.isRateCard);
