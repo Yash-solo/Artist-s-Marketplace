@@ -24,11 +24,11 @@ const Navbar = (props: propsData) => {
     const loginBtn = (
         <>
             <button onClick={() => navigate("/signup")}
-                className="text-sm font-medium text-stone-600 hover:text-stone-900">
+                className="text-sm md:text-xl font-medium cursor-pointer text-stone-600 hover:text-stone-900">
                 Join as Artist
             </button>
             <button onClick={() => navigate("/signin")}
-                className="bg-stone-900 text-white text-sm px-4 py-2 rounded-lg hover:bg-stone-800">
+                className="bg-stone-900 md:w-full cursor-pointer text-white text-sm px-4 py-2 rounded-lg hover:bg-stone-800">
                 Login
             </button>
         </>
@@ -70,9 +70,9 @@ const Navbar = (props: propsData) => {
                         <span>Orders</span></li>
                 </> : <li onClick={() => {
                     setpost(!ispost);
-                }} className="cursor-pointer flex items-center justify-around gap-1 hover:bg-orange-100 p-2 rounded-sm w-full">
+                }} className="cursor-pointer flex items-center justify-center gap-2 hover:bg-orange-100 p-2 rounded-sm w-full">
                     <FaSquarePlus />
-                    <span>Post</span>
+                    <span>Post Art</span>
                 </li>}
 
                 <li onClick={() => {
@@ -116,7 +116,7 @@ const Navbar = (props: propsData) => {
                     {props.name ? showSections : ""}
 
                     {/* Desktop Navigation */}
-                    <div className="hidden md:flex gap-4 items-center">
+                    <div className="hidden md:flex md:flex-col py-10 gap-4 items-center">
                         {props.islogin ? "" : loginBtn}
                     </div>
 
