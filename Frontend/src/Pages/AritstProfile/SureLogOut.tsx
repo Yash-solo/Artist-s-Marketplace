@@ -22,7 +22,7 @@ const SureLogOut = (props: propsData) => {
     }
     return (
         <>
-            <div className="w-full h-full z-1000 top-0 flex items-center justify-around fixed bg-[rgba(0,0,0,0.5)] backdrop-blur-[5px]">
+            <div className=" z-1000 h-full w-full absolute top-0 flex items-center justify-around bg-[rgba(0,0,0,0.5)] backdrop-blur-[5px]">
                 <div className="p-3 popup bg-white transform transition-all duration-150 ease-in hover:rounded-2xl hover:border hover:border-[#a0a0a0] lg:max-w-240">
                     <div className="flex flex-col gap-2">
                         <div>

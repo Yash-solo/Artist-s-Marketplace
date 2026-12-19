@@ -88,74 +88,76 @@ const DiscoverArt = () => {
 
     return (
         <>
-            <div className="p-3 flex flex-col  font-['Mozilla_Headline',sans-serif] bg-[#ffffff] gap-4 items-center md:px-25 ">
+            <div className="w-full flex-col">
+                <div className="p-3 flex flex-col  font-['Mozilla_Headline',sans-serif] bg-[#ffffff] gap-4 items-center  ">
 
-                <div className="grid rounded-2xl text-[#5a0010] md:p-3 md:grid-cols-5 grid-cols-2 gap-3  border border-[#ddd] bg-[#f5f5f5] p-2 list-none">
-                    <label className="flex  flex-col gap-1" htmlFor="Currency">
-                        <span className="font-semibold">Currency</span>
-                        <select name="Currency" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Currency">
-                            <option value="INR">INR</option>
-                            <option value="USD">USD</option>
-                        </select>
-                    </label>
-                    <label className="flex flex-col gap-1" htmlFor="Price">
-                        <span className="font-semibold">Price</span>
-                        <select name="Price" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Price">
-                            <option value="Any">Any</option>
-                            <option value="Under 1000">Under 1000</option>
-                            <option value="Under 2000">Under 2000</option>
-                            <option value="Under 4000">Under 4000</option>
-                            <option value="Greater 4000">Greater 4000</option>
-                        </select>
-                    </label>
+                    <div className="grid rounded-2xl text-[#5a0010] md:p-3 md:grid-cols-6 grid-cols-2 gap-3  border border-[#ddd] bg-[#f5f5f5] p-2 list-none">
+                        <label className="flex  flex-col gap-1" htmlFor="Currency">
+                            <span className="font-semibold">Currency</span>
+                            <select name="Currency" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Currency">
+                                <option value="INR">INR</option>
+                                <option value="USD">USD</option>
+                            </select>
+                        </label>
+                        <label className="flex flex-col gap-1" htmlFor="Price">
+                            <span className="font-semibold">Price</span>
+                            <select name="Price" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Price">
+                                <option value="Any">Any</option>
+                                <option value="Under 1000">Under 1000</option>
+                                <option value="Under 2000">Under 2000</option>
+                                <option value="Under 4000">Under 4000</option>
+                                <option value="Greater 4000">Greater 4000</option>
+                            </select>
+                        </label>
 
-                    <label className="flex flex-col gap-1" htmlFor="Listing Type">
-                        <span className="font-semibold">Listing Type</span>
-                        <select name="ListingType" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Listing Type">
-                            <option value="All">All</option>
-                            <option value="portfolio_sample">portfolio_sample</option>
-                            <option value="ready_to_ship">ready_to_ship</option>
-                        </select>
-                    </label>
+                        <label className="flex flex-col gap-1" htmlFor="Listing Type">
+                            <span className="font-semibold">Listing Type</span>
+                            <select name="ListingType" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Listing Type">
+                                <option value="All">All</option>
+                                <option value="portfolio_sample">portfolio_sample</option>
+                                <option value="ready_to_ship">ready_to_ship</option>
+                            </select>
+                        </label>
 
-                    <label className="flex flex-col gap-1" htmlFor="Location/City">
-                        <span className="font-semibold">Location/City</span>
-                        <select name="Location" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Location/City">
-                            <option value="All">Any</option>
-                            <option value="Ratangarh">Ratangarh</option>
-                            <option value="Near jaipur">Near Jaipur</option>
-                        </select>
-                    </label>
+                        <label className="flex flex-col gap-1" htmlFor="Location/City">
+                            <span className="font-semibold">Location/City</span>
+                            <select name="Location" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Location/City">
+                                <option value="All">Any</option>
+                                <option value="Ratangarh">Ratangarh</option>
+                                <option value="Near jaipur">Near Jaipur</option>
+                            </select>
+                        </label>
 
-                    <label className="flex flex-col gap-1" htmlFor="Availability">
-                        <span className="font-semibold">Availability</span>
-                        <select name="Availability" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Availability">
-                            <option value="All">All</option>
-                            <option value="openToCom">Open to commision</option>
-                            <option value="notOpen">Not open to commision</option>
-                        </select>
-                    </label>
-                    <label className="flex flex-col gap-1" htmlFor="Category">
-                        <span className="font-semibold">Category</span>
-                        <select name="Category" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Availability">
-                            <option value="All">All</option>
-                            <option value="Pencil Sketch">Pencil Sketch</option>
-                            <option value="Water color">Water color</option>
-                            <option value="Charcoal">Charcoal</option>
-                            <option value="Oil Painting">Oil Painting</option>
-                            <option value="Digital Art">Digital Art</option>
-                        </select>
+                        <label className="flex flex-col gap-1" htmlFor="Availability">
+                            <span className="font-semibold">Availability</span>
+                            <select name="Availability" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Availability">
+                                <option value="All">All</option>
+                                <option value="openToCom">Open to commision</option>
+                                <option value="notOpen">Not open to commision</option>
+                            </select>
+                        </label>
+                        <label className="flex flex-col gap-1" htmlFor="Category">
+                            <span className="font-semibold">Category</span>
+                            <select name="Category" onChange={handleRequest} className="border rounded-lg p-1 border-[#9e9e9e]" id="Availability">
+                                <option value="All">All</option>
+                                <option value="Pencil Sketch">Pencil Sketch</option>
+                                <option value="Water color">Water color</option>
+                                <option value="Charcoal">Charcoal</option>
+                                <option value="Oil Painting">Oil Painting</option>
+                                <option value="Digital Art">Digital Art</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label className="w-full bg-[#f5f5f5] md:max-w-120 border border-[#ddd] px-5 items-center rounded-2xl flex gap-2" htmlFor="artInput">
+                        <span>🔍</span>
+                        <input name="query" onChange={handleRequest} className="p-2 w-full focus:outline-0" placeholder="Search artist,artwork..." type="text" id="artInput" />
                     </label>
                 </div>
-                <label className="w-full bg-[#f5f5f5] md:max-w-120 border border-[#ddd] px-5 items-center rounded-2xl flex gap-2" htmlFor="artInput">
-                    <span>🔍</span>
-                    <input name="query" onChange={handleRequest} className="p-2 w-full focus:outline-0" placeholder="Search artist,artwork..." type="text" id="artInput" />
-                </label>
-            </div>
 
-            {/* Show Search */}
-            <div className="w-full h-full md:px-25 px-3 flex items-center justify-around">
-                {SearchUserList.length !== 0 || SearchArtName.length !== 0 ? showSearch : ""}
+                {/* Show Search */}
+                <div className="  px-2 flex items-center justify-around">
+                    {SearchUserList.length !== 0 || SearchArtName.length !== 0 ? showSearch : ""}
+                </div>
             </div>
 
         </>

@@ -69,7 +69,7 @@ const EditProfile = (props: propsData) => {
         <>
 
 
-            <div className="w-full font-['Mozilla_Headline',sans-serif] p-5 fixed z-1000 flex items-center justify-start flex-col gap-5 top-17 left-0 h-full bg-[rgba(0,0,0,0.3)] backdrop-blur-[10px]">
+            <div className="w-full font-['Mozilla_Headline',sans-serif] p-5 md:top-0  md:absolute fixed z-1000 flex items-center justify-start flex-col gap-5 top-17 left-0 h-full bg-[rgba(0,0,0,0.3)] backdrop-blur-[10px]">
                 <div className="w-full overflow-y-auto md:w-1/2 [&::-webkit-scrollbar]:hidden h-[90%] border border-[#ddd] shadow-[0px_0px_10px_#ddd] p-6 bg-white rounded-2xl">
                     <form className="grid grid-cols-1 border rounded-2xl border-dashed border-[#b7b7b7] p-2 md:p-5 md:grid-cols-1 text-[#2f1b05] gap-2">
 
