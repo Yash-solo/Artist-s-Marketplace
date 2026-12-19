@@ -17,6 +17,7 @@ interface propsData {
 
 const Navbar = (props: propsData) => {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+    const [isLapMenuOpen, setLapMenu] = useState<boolean>(false);
     const navigate = useNavigate();
     const [ispost, setpost] = useState<boolean>(false);
 
@@ -62,31 +63,31 @@ const Navbar = (props: propsData) => {
                     navigate("/")
                 }}>
                     < FaHome />
-                    {isMenuOpen ? <span>Home</span> : ""}
+                    {isLapMenuOpen ? <span>Home</span> : ""}
                 </li>
                 {props.role === "buyer" ? <>
                     <li className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
                         < BsBoxSeam />
-                        {isMenuOpen ? <span>Orders</span> : ""}</li>
+                        {isLapMenuOpen ? <span>Orders</span> : ""}</li>
                 </> : <li onClick={() => {
                     setpost(!ispost);
                 }} className="cursor-pointer flex items-center justify-center gap-2 hover:bg-orange-100 p-2 rounded-sm w-full">
                     <FaSquarePlus />
-                    {isMenuOpen ? <span>Post Art</span> : ""}
+                    {isLapMenuOpen ? <span>Post Art</span> : ""}
                 </li>}
 
                 <li onClick={() => {
                     navigate("/ArtDiscover");
                 }} className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
                     <RiCompassDiscoverFill className="h-5 w-5" />
-                    {isMenuOpen ? <span>Discover</span> : ""}
+                    {isLapMenuOpen ? <span>Discover</span> : ""}
                 </li>
             </ul>
             <div onClick={() => {
                 navigate("/Profile")
             }} title={props.name !== null ? props.name : ""} className="flex md:absolute md:bottom-15 items-center justify-center w-auto md:w-full gap-2 rounded-sm md:bg-amber-100  md:py-4 md:px-4 cursor-pointer ">
                 <img className="h-10  object-fit rounded-[50%] w-10 md:h-7 md:w-7" src={props.avtar || "#"} alt={props.name !== null ? props.name : ""} />
-                {isMenuOpen ? <span className="text-xl hidden md:flex">Profile</span> : ""}
+                {isLapMenuOpen ? <span className="text-xl hidden md:flex">Profile</span> : ""}
             </div>
         </>
     )
@@ -95,18 +96,18 @@ const Navbar = (props: propsData) => {
 
     return (
         <>
-            <nav className={`bg-white relative md:h-screen ${isMenuOpen ? "w-60" : "w-20"} md:shadow-[0px_0px_5px_rgba(0,0,0,0.1)] md:border-r md:border-r-[#ddd] border-b border-stone-200 px-6 lg:px-0 py-4 transform transition-all duration-150 ease-in-out top-0 z-50`}>
+            <nav className={`bg-white relative md:h-screen ${isLapMenuOpen ? "md:w-60" : "md:w-20"} md:shadow-[0px_0px_5px_rgba(0,0,0,0.1)] md:border-r md:border-r-[#ddd] border-b border-stone-200 px-6 lg:px-0 py-4 transform transition-all duration-150 ease-in-out top-0 z-50`}>
 
                 <div className="flex md:flex-col flex-row justify-around items-center">
 
-                    <div className={`md:flex hidden w-full items-center px-5 mb-5 ${isMenuOpen ? "justify-end" : "justify-center"}`}>
+                    <div className={`md:flex hidden w-full items-center px-5 mb-5 ${isLapMenuOpen ? "justify-end" : "justify-center"}`}>
                         <BsLayoutSidebarReverse onClick={() => {
-                            setIsMenuOpen(!isMenuOpen);
+                            setLapMenu(!isLapMenuOpen);
                         }} className="h-auto w-auto cursor-pointer" />
                     </div>
                     {/* Logo */}
-                    {isMenuOpen === false ? <><h1 className="text-2xl font-bold text-amber-700">A</h1></> : <>
-                        <div className="flex md:flex-col flex-row items-center gap-2">
+                    {isLapMenuOpen === false ? <><h1 className="hidden md:flex text-2xl font-bold text-amber-700">A</h1></> : <>
+                        <div className="md:flex hidden md:flex-col flex-row items-center gap-2">
                             <span className="text-2xl font-bold text-amber-700">
                                 ApnaArt
                             </span>
@@ -116,6 +117,16 @@ const Navbar = (props: propsData) => {
                             </span>
                         </div>
                     </>}
+
+                    <div className="flex md:hidden md:flex-col flex-row items-center gap-2">
+                        <span className="text-2xl font-bold text-amber-700">
+                            ApnaArt
+                        </span>
+
+                        <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-medium">
+                            100% Human Art
+                        </span>
+                    </div>
 
                     {props.name ? showSections : ""}
 
