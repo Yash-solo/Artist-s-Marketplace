@@ -8,6 +8,8 @@ import SignIn from "../Pages/Signin.tsx"
 import Signup from "../Pages/Signup.tsx"
 import DiscoverArt from "../Pages/DiscoverArt/DiscoverArt.tsx"
 import CreateCustom from "../Pages/CreateOrder/CreateCustom.tsx"
+import RefNOption from "../Pages/CreateOrder/RefNOption.tsx"
+import CustomBudget from "../Pages/CreateOrder/CustomBudget.tsx"
 const Routing = () => {
 
     return (
@@ -21,6 +23,8 @@ const Routing = () => {
             <Route path="/signup" element={<Signup />} />
             <Route path="/ArtDiscover" element={<DiscoverArt />} />
             <Route path="/GetCustomArt" element={<CreateCustom />} />
+            <Route path="/GetRefNOption" element={<RefNOption />} />
+            <Route path="/GetCustomBudget" element={<CustomBudget />} />
         </Routes>
     )
 }
