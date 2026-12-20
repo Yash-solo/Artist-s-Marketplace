@@ -1,10 +1,13 @@
 import { Button } from "flowbite-react"
 import { useNavigate } from "react-router-dom"
-
+import { useState } from "react";
 const CreateCustom = () => {
     const navigate = useNavigate();
+    const [style, setstyle] = useState<string>("Pencil Sketch");
+    const [pageSize, setPageSize] = useState<string>("A4");
+
     const handleNextBtn = () => {
-        navigate("/GetRefNOption");
+        navigate(`/GetRefNOption?style=${style}&pagesize=${pageSize}`);
     }
     return (
         <>
@@ -17,7 +20,9 @@ const CreateCustom = () => {
 
                         <label className="p-2 flex flex-col gap-1" htmlFor="style">
                             <span className="font-semibold">Style</span>
-                            <select required className="border rounded-xl border-[#ddd] p-2" name="style" id="style">
+                            <select onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+                                setstyle(e.target.value);
+                            }} required className="border rounded-xl border-[#ddd] p-2" name="style" id="style">
                                 <option value="Pencil sketch">Pencil Sketch</option>
                                 <option value="Water color">Water color</option>
                                 <option value="Digital Art">Digital Art</option>
@@ -27,7 +32,9 @@ const CreateCustom = () => {
                         </label>
                         <label className="p-2 flex flex-col gap-1" htmlFor="Size">
                             <span className="font-semibold">Page-Size</span>
-                            <select required className="border rounded-xl border-[#ddd] p-2" name="pagesize" id="pageSize">
+                            <select onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+                                setPageSize(e.target.value);
+                            }} required className="border rounded-xl border-[#ddd] p-2" name="pagesize" id="pageSize">
                                 <option value="A5">A5</option>
                                 <option value="A4">A4</option>
                                 <option value="A3">A3</option>
