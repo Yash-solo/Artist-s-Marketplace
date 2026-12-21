@@ -1,10 +1,10 @@
 import { useSearchParams } from "react-router-dom"
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const SuggestArtist = () => {
     const [suggestAritstParams] = useSearchParams();
     const params = Object.fromEntries(suggestAritstParams.entries());//convert string in list of key value pares & then convert it into object
-
+    const [StateData, setStateData] = useState<object>({});
     useEffect(() => {
         async function getSuggestion() {
             const response = await fetch("http://localhost:3000/SuggestArtist", {
@@ -15,7 +15,7 @@ const SuggestArtist = () => {
             })
             if (response.ok) {
                 const data = await response.json();
-                console.log(data);
+                setStateData(data);
             }
         }
         getSuggestion();
