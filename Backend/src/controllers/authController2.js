@@ -165,68 +165,44 @@ export const SuggestArtists = async(req,res)=>{
         //get params and start filter artists
         const params = req.body;
 
+        
         //get artists who prevfer making sketches 
-        const getSketchArtists = await Customcard.find({category:params.style});
+        const GetArtistIdByStyle = await Customcard.find({category:params.style}).select("id");
+        const StyleBasedArtist = GetArtistIdByStyle.map((cardId)=>cardId.id);
+        const StyleArtists = await User.find({_id:{$in:StyleBasedArtist}});
+        
+        //get Artists who is Best in Budget
+        const GetArtistInBudget = await Customcard.find({price:{$lt:Number(params.Budget)}}).select("id");
+        const GetBudgetArtist = GetArtistInBudget.map((cardId)=>cardId.id);
+        const BudgetArtists = await User.find({_id:{$in:GetBudgetArtist}});
 
-        const getPageSizeArtist = await Customcard.find({PageSize:params.pagesize});
-        
-        const getDaysArtist = await Customcard.find({DelivaryDays:{$lt:params.PreferDays}});
+        //get Artists who is workable in PageSize
+        const GetArtistAccordingPagesize = await Customcard.find({PageSize:params.pagesize}).select("id");
+        const GetArtistPageSize = GetArtistAccordingPagesize.map((cardId)=>cardId.id);
+        const ArtistAcPage = await User.find({_id:{$in:GetArtistPageSize}});
 
-        let price = 0;
-        
-        if(params.Budget==="Under1000"){
-            price = 1000;
-        }else if(params.Budget==="Under2000"){
-            price = 2000;
-        }else if(params.Budget==="Under3000"){
-            price = 3000;
-        }else if(params.Budget==="Under5000"){
-            price = 5000;
-        }else if(params.Budget==="Under10000"){
-            price = 10000;
-        }else if(params.Budget==="Under500"){
-            price = 500;
-        }else{
-            null
-        }
-        
-        let getBudgetArtists = [];
-        let AllConditionArtist = []; 
-        
-        if(price!==0){
-            getBudgetArtists = await Customcard.find({price:{$lt:price}});
-            AllConditionArtist = await Customcard.find({
-                $and:[
-                    {price:{$lt:price}},
-                    {PageSize:params.pagesize},
-                    {category:params.style},
-                    {DelivaryDays:{$lt:params.PreferDays}},
-                ]
-            })
-            
+        //get Artists who is providing art within preference day
+        const GetArtistAccordingDelivaryDays = await Customcard.find({DelivaryDays:{$lt:params.PreferDays}});
+        const GetArtistDelivaryDays = GetArtistAccordingDelivaryDays.map((cardId)=>cardId.id);
+        const ArtistAcDeliveryDays = await User.find({_id:{$in:GetArtistDelivaryDays}}); 
 
-        }else{
-            getBudgetArtists = await Customcard.find({});
-            AllConditionArtist = await Customcard.find({
-                $and:[
-                    {PageSize:params.pagesize},
-                    {category:params.style},
-                    {DelivaryDays:{$lt:params.PreferDays}},
-                ]
-            })
-        }
-        
-        //ready the response 
+        //get Artists according All conditions
+        const GetArtistAccordingAll = await Customcard.find({DelivaryDays:{$lt:params.PreferDays}});
+        const GetArtistAll = GetArtistAccordingAll.map((cardId)=>cardId.id);
+        const ArtistAcAll = await User.find({_id:{$in:GetArtistAll}}); 
+
+        //send data to frontend;
         res.status(200).json({
             success:true,
-            message:"Found Users",
-            ArtistAcPage:getPageSizeArtist,
-            ArtistAcPrice:getBudgetArtists,
-            ArtistAcStyle:getSketchArtists,
-            ArtistAcPreferDay:getDaysArtist,
-            ArtistAcAll:AllConditionArtist,
+            StyleArtists:StyleArtists,
+            BudgetArtist:BudgetArtists,
+            ArtistAcPage:ArtistAcPage,
+            ArtistAcDeliveryDays:ArtistAcDeliveryDays,
+            ArtistAcAll: ArtistAcAll,
         })
-
+        
+        
+        
     } catch (error) {
         console.log(error.message);
         res.status(500).json({message:"Server Side Error"});

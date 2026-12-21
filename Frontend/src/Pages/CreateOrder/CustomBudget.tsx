@@ -25,12 +25,12 @@ const CustomBudget = () => {
                         <label className="flex flex-col gap-2" htmlFor="getBudget">
                             <span>Budget</span>
                             <select name="Budget" onChange={setParams} className="w-full p-2 border border-[#ddd] rounded-xl" id="getBudget">
-                                <option value="Under2000">Under 2000</option>
-                                <option value="Under3000">Under 3000</option>
-                                <option value="Under5000">Under 5000</option>
-                                <option value="Under10000">Under 10000</option>
-                                <option value="Under1000">Under 1000</option>
-                                <option value="Under500">Under500</option>
+                                <option value="2000">Under 2000</option>
+                                <option value="3000">Under 3000</option>
+                                <option value="5000">Under 5000</option>
+                                <option value="10000">Under 10000</option>
+                                <option value="1000">Under 1000</option>
+                                <option value="500">Under500</option>
                             </select>
                         </label>
                     </div>

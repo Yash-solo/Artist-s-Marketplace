@@ -15,11 +15,13 @@ const SuggestArtist = () => {
             })
             if (response.ok) {
                 const data = await response.json();
+                console.log(data);
                 setStateData(data);
             }
         }
         getSuggestion();
-    }, [params])
+    }, [])
+
     return (
         <div>
             Here we will suggest you all the artist
