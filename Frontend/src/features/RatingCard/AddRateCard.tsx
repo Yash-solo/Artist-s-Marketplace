@@ -20,6 +20,16 @@ const AddRateCard = (props: propsData) => {
                         <span className="font-semibold">Title</span>
                         <input name="title" onChange={props.handleCardDetailsChanges} required className="p-1 focus:outline-0 border border-[#ddd] rounded-[5px]" type="text" placeholder="Add Title" />
                     </label>
+                    <label htmlFor="category" className="flex flex-col gap-2 mb-2">
+                        <span className="font-semibold">category</span>
+                        <select name="category" defaultValue={""} onChange={props.handleCardDetailsChanges} required className="p-1 border border-[#ddd] rounded-lg cursor-pointer" id="category">
+                            <option value="Pencil Sketch">Pencil Sketch</option>
+                            <option value="Water color">Water color</option>
+                            <option value="Digital Art">Digital Art</option>
+                            <option value="Charcoal">Charcoal</option>
+                            <option value="Oil Painting">Oil Painting</option>
+                        </select>
+                    </label>
                     <label htmlFor="Pagesize" className="flex flex-col gap-2 mb-2">
                         <span className="font-semibold">PageSize</span>
                         <select name="pageSize" defaultValue={"A4 (8.3 x 11.7 in)"} onChange={props.handleCardDetailsChanges} required className="p-1 border border-[#ddd] rounded-lg cursor-pointer" id="pagesize">
@@ -49,6 +59,7 @@ const AddRateCard = (props: propsData) => {
                             <option className="cursor-pointer" value="USD">USD</option>
                         </select>
                     </label>
+
                     <button type="button" onClick={props.handleCreateRateCard} className="p-2 cursor-pointer bg-red-500 absolute bottom-2 right-2 text-white rounded-[10px]">Create Card</button>
                 </div>
 

@@ -26,7 +26,12 @@ const cardSchema = new mongoose.Schema({
         type:String,
         enum:"INR" || "USD",
         required:true,
-    }
+    },
+    category: { 
+        type: String, 
+        enum: ['Pencil Sketch', 'Charcoal', 'Water color', 'Oil Painting', 'Digital Art', 'Mandala'],
+        required: true 
+    },
 })
 
 export const Customcard = mongoose.model("CustomArtCard",cardSchema);

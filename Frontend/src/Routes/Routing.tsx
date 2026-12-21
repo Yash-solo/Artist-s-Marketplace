@@ -10,6 +10,7 @@ import DiscoverArt from "../Pages/DiscoverArt/DiscoverArt.tsx"
 import CreateCustom from "../Pages/CreateOrder/CreateCustom.tsx"
 import RefNOption from "../Pages/CreateOrder/RefNOption.tsx"
 import CustomBudget from "../Pages/CreateOrder/CustomBudget.tsx"
+import SuggestArtist from "../Pages/CreateOrder/SuggestArtist.tsx"
 const Routing = () => {
 
     return (
@@ -25,6 +26,7 @@ const Routing = () => {
             <Route path="/GetCustomArt" element={<CreateCustom />} />
             <Route path="/GetRefNOption" element={<RefNOption />} />
             <Route path="/GetCustomBudget" element={<CustomBudget />} />
+            <Route path="/SuggestArtist" element={<SuggestArtist />} />
         </Routes>
     )
 }

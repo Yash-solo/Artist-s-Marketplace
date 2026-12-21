@@ -4,6 +4,7 @@ import CardsideBar from "./CardsideBar";
 interface propsData {
     DelivaryDays: number,
     PageSize: string,
+    category: string,
     currency: string,
     price: number,
     title: string,
@@ -28,6 +29,8 @@ const InnerRateCard = (props: propsData) => {
                         <span className="font-bold text-amber-700 text-lg">{props.price} {props.currency}</span>
                     </div>
                     <p className="text-xs text-stone-600 mt-1">{props.title}</p>
+                    <p className="text-xs text-stone-600 mt-1">{props.category}</p>
+
                 </div>
                 <div className="mt-4 pt-2 border-t border-stone-100 flex justify-between items-center">
                     <span className="text-xs text-stone-500">⏱️ {props.DelivaryDays} Days</span>

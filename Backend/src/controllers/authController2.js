@@ -1,6 +1,9 @@
 import { Artwork } from "../models/Artwork.model.js";
 import { Customcard } from "../models/CustomArtCard.model.js";
 import { User } from "../models/User.model.js";
+import jwt from "jsonwebtoken";
+
+const SECRET_KEY = "KeyisHaha";
 
 export const sendQueryResponse = async(req,res)=>{
     try {
@@ -144,4 +147,25 @@ export const ArtistDataByName = async(req,res)=>{
         res.status(500).json({message:"Server Side Error"});
     }
     
+}
+
+//handle Authentication of Filter Artists 
+export const SuggestArtists = async(req,res)=>{
+    //check login 
+    const token = req.cookies.User_Token;
+    if(!token){
+        return res.status(401).json({message:"Please Login First"});
+    };
+    const decoded = jwt.verify(token,SECRET_KEY);
+    if(!decoded){
+        return res.status(401).json({message:"Unauthorized token"});
+    }
+
+    //get params and start filter artists
+    const params = req.body;
+    console.log(params);
+
+    //get artists who prevfer making sketches 
+    const getSketchArtists = await Customcard.find({style:params.style})
+
 }

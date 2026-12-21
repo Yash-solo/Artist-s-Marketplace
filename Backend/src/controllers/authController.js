@@ -99,6 +99,7 @@ export const CardInfo = async(req,res)=>{
     const cardDetail = new Customcard({
         id:newDecoded.id,
         title: req.body[0].title,
+        category:req.body[0].category,
         PageSize: req.body[0].pageSize,
         currency: req.body[0].currency,
         DelivaryDays: req.body[0].delivaryDays,

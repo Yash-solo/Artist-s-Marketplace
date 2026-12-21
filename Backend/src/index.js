@@ -5,7 +5,7 @@ import { User } from "./models/User.model.js";
 import { app } from "./app.js";
 import "dotenv/config"
 import { DB_Name } from "./constant.js";
-import { sendQueryResponse ,ArtDataByName, ArtistDataByName} from "./controllers/authController2.js";
+import { sendQueryResponse ,ArtDataByName, ArtistDataByName, SuggestArtists} from "./controllers/authController2.js";
 
 connectDB()
 .then((res)=>{
@@ -74,6 +74,8 @@ connectDB()
         res.status(200).json({message:"Log out successfully"})
     })
 
+    //Suggest Different Artist based on filters 
+    app.post("/SuggestArtist",SuggestArtists);
     
     //listen to port
     app.listen(process.env.PORT,()=>{

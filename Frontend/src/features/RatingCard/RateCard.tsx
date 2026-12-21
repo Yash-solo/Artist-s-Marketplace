@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 
 interface rateCard {
     title: string,
+    category: string,
     pageSize: string,
     delivaryDays: number,
     face: string,
@@ -18,6 +19,7 @@ interface singleRateCard {
     currency: string,
     price: number,
     title: string,
+    category: string,
     __v?: number,
     _id?: string,
 }
@@ -26,6 +28,7 @@ const RateCard = () => {
     const [newcardData, setCardData] = useState<singleRateCard[]>([{
         DelivaryDays: 0,
         PageSize: "A4",
+        category: "",
         currency: "INR",
         price: 0,
         title: "",
@@ -35,6 +38,7 @@ const RateCard = () => {
         title: "",
         pageSize: "A4 (8.3 x 11.7 in)",
         delivaryDays: 0,
+        category: "",
         face: "single face",
         price: 0,
         currency: "INR",
@@ -95,7 +99,7 @@ const RateCard = () => {
     }, [card])
 
     const showCards = newcardData.map((card: singleRateCard) => {
-        return <InnerRateCard key={nanoid()} title={card.title} DelivaryDays={card.DelivaryDays} PageSize={card.PageSize} currency={card.currency} price={card.price} />
+        return <InnerRateCard key={nanoid()} title={card.title} category={card.category} DelivaryDays={card.DelivaryDays} PageSize={card.PageSize} currency={card.currency} price={card.price} />
     })
 
     return (

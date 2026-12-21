@@ -1,10 +1,18 @@
 import { Button } from "flowbite-react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 
 const CustomBudget = () => {
     const navigate = useNavigate();
+    const [budgetsearchParams] = useSearchParams();
+
+    //set budget params
+    const setParams = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        budgetsearchParams.set(e.target.name, e.target.value);
+    }
+
+    //handle next btn so user can go threw the next page
     const handleNextBtn = () => {
-        navigate("/");
+        navigate(`/SuggestArtist?${budgetsearchParams.toString()}`);
     }
     return (
         <div className="h-screen font-['Poppins',sans-serif] w-full flex md:py-3 py-25 flex-col gap-10 items-center px-3 justify-center">
@@ -16,7 +24,7 @@ const CustomBudget = () => {
                     <div className="p-1">
                         <label className="flex flex-col gap-2" htmlFor="getBudget">
                             <span>Budget</span>
-                            <select className="w-full p-2 border border-[#ddd] rounded-xl" name="getBudget" id="getBudget">
+                            <select name="Budget" onChange={setParams} className="w-full p-2 border border-[#ddd] rounded-xl" id="getBudget">
                                 <option value="Under2000">Under 2000</option>
                                 <option value="Under3000">Under 3000</option>
                                 <option value="Under5000">Under 5000</option>
