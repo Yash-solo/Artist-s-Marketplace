@@ -172,6 +172,7 @@ export const SuggestArtists = async(req,res)=>{
         const StyleArtists = await User.find({_id:{$in:StyleBasedArtist}});
         
         //get Artists who is Best in Budget
+
         const GetArtistInBudget = await Customcard.find({price:{$lt:Number(params.Budget)}}).select("id");
         const GetBudgetArtist = GetArtistInBudget.map((cardId)=>cardId.id);
         const BudgetArtists = await User.find({_id:{$in:GetBudgetArtist}});

@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 
 const SuggestArtist = () => {
     const [suggestAritstParams] = useSearchParams();
-    const params = Object.fromEntries(suggestAritstParams.entries());//convert string in list of key value pares & then convert it into object
     const [StateData, setStateData] = useState<object>({});
+
     useEffect(() => {
+        const params = Object.fromEntries(suggestAritstParams.entries());//convert string in list of key value pares & then convert it into object
         async function getSuggestion() {
             const response = await fetch("http://localhost:3000/SuggestArtist", {
                 method: "POST",
@@ -20,7 +21,7 @@ const SuggestArtist = () => {
             }
         }
         getSuggestion();
-    }, [])
+    }, [suggestAritstParams])
 
     return (
         <div>
