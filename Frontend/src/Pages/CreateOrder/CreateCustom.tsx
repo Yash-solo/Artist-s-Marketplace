@@ -23,7 +23,7 @@ const CreateCustom = () => {
                             <select onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
                                 setstyle(e.target.value);
                             }} required className="border rounded-xl border-[#ddd] p-2" name="style" id="style">
-                                <option value="Pencil sketch">Pencil Sketch</option>
+                                <option value="Pencil Sketch">Pencil Sketch</option>
                                 <option value="Water color">Water color</option>
                                 <option value="Digital Art">Digital Art</option>
                                 <option value="Charcoal">Charcoal</option>

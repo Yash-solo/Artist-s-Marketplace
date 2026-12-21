@@ -151,21 +151,86 @@ export const ArtistDataByName = async(req,res)=>{
 
 //handle Authentication of Filter Artists 
 export const SuggestArtists = async(req,res)=>{
-    //check login 
-    const token = req.cookies.User_Token;
-    if(!token){
-        return res.status(401).json({message:"Please Login First"});
-    };
-    const decoded = jwt.verify(token,SECRET_KEY);
-    if(!decoded){
-        return res.status(401).json({message:"Unauthorized token"});
+    try {
+        //check login 
+        const token = req.cookies.User_Token;
+        if(!token){
+            return res.status(401).json({message:"Please Login First"});
+        };
+        const decoded = jwt.verify(token,SECRET_KEY);
+        if(!decoded){
+            return res.status(401).json({message:"Unauthorized token"});
+        }
+
+        //get params and start filter artists
+        const params = req.body;
+
+        //get artists who prevfer making sketches 
+        const getSketchArtists = await Customcard.find({category:params.style});
+
+        const getPageSizeArtist = await Customcard.find({PageSize:params.pagesize});
+        
+        const getDaysArtist = await Customcard.find({DelivaryDays:{$lt:params.PreferDays}});
+
+        let price = 0;
+        
+        if(params.Budget==="Under1000"){
+            price = 1000;
+        }else if(params.Budget==="Under2000"){
+            price = 2000;
+        }else if(params.Budget==="Under3000"){
+            price = 3000;
+        }else if(params.Budget==="Under5000"){
+            price = 5000;
+        }else if(params.Budget==="Under10000"){
+            price = 10000;
+        }else if(params.Budget==="Under500"){
+            price = 500;
+        }else{
+            null
+        }
+        
+        let getBudgetArtists = [];
+        let AllConditionArtist = []; 
+        
+        if(price!==0){
+            getBudgetArtists = await Customcard.find({price:{$lt:price}});
+            AllConditionArtist = await Customcard.find({
+                $and:[
+                    {price:{$lt:price}},
+                    {PageSize:params.pagesize},
+                    {category:params.style},
+                    {DelivaryDays:{$lt:params.PreferDays}},
+                ]
+            })
+            
+
+        }else{
+            getBudgetArtists = await Customcard.find({});
+            AllConditionArtist = await Customcard.find({
+                $and:[
+                    {PageSize:params.pagesize},
+                    {category:params.style},
+                    {DelivaryDays:{$lt:params.PreferDays}},
+                ]
+            })
+        }
+        
+        //ready the response 
+        res.status(200).json({
+            success:true,
+            message:"Found Users",
+            ArtistAcPage:getPageSizeArtist,
+            ArtistAcPrice:getBudgetArtists,
+            ArtistAcStyle:getSketchArtists,
+            ArtistAcPreferDay:getDaysArtist,
+            ArtistAcAll:AllConditionArtist,
+        })
+
+    } catch (error) {
+        console.log(error.message);
+        res.status(500).json({message:"Server Side Error"});
     }
-
-    //get params and start filter artists
-    const params = req.body;
-    console.log(params);
-
-    //get artists who prevfer making sketches 
-    const getSketchArtists = await Customcard.find({style:params.style})
+    
 
 }
