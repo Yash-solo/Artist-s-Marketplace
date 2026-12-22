@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom"
 import { useEffect, useState } from "react";
+import SuggestCard from "../../features/SuggestArtistCard/SuggestCard.tsx";
 
 const SuggestArtist = () => {
     const [suggestAritstParams] = useSearchParams();
@@ -24,8 +25,8 @@ const SuggestArtist = () => {
     }, [suggestAritstParams])
 
     return (
-        <div>
-            Here we will suggest you all the artist
+        <div className="p-2 h-screen overflow-y-auto w-full">
+            <SuggestCard />
         </div>
     )
 }
