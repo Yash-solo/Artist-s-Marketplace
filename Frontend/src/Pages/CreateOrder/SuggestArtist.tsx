@@ -77,7 +77,7 @@ const SuggestArtist = () => {
         <>
             <div className="flex flex-col md:flex-row gap-2">
 
-                <div className="p-2 h-screen overflow-y-auto [&::-webkit-scrollbar]:hidden md:w-1/2 w-full ">
+                <div className={`p-2 h-screen overflow-y-auto [&::-webkit-scrollbar]:hidden transform transition-all duration-200 ease-in-out ${SeeProfile ? "md:w-155" : "md:w-full"} w-full `}>
                     <div className="p-2 w-full flex flex-col gap-2">
                         <div className="py-3 font-semibold text-[#4e4e4e] font-['poppins',serif] text-2xl h-auto  w-full rounded-4xl">
                             Choose any artist now and send him the offer to make custom Art.
@@ -123,11 +123,11 @@ const SuggestArtist = () => {
                         </div> : ""}
                     </div>
                 </div >
-                <div className="w-full md:w-1/2 p-5 h-screen flex items-center justify-center">
-                    <div className=" h-full relative w-full border-2 border-[rgb(221,221,221)] shadow-[0px_0px_10px_#ddd] overflow-hidden rounded-4xl">
-                        {SeeProfile ? <ShowProfile name={ShowProfileData.name} username={ShowProfileData.username} setProfileshow={setProfile} isSuggest={isSuggest} /> : ""}
+                {SeeProfile ? <div className="w-full fixed top-0 z-1000 md:w-full md:left-[0%] lg:static left-0 lg:w-1/2 p-5 h-screen flex items-center justify-center">
+                    <div className=" h-full relative w-full transform transition-all duration-150 ease-in-out border-2 border-[rgb(221,221,221)] shadow-[0px_0px_10px_#ddd] overflow-hidden rounded-4xl">
+                        <ShowProfile name={ShowProfileData.name} username={ShowProfileData.username} setProfileshow={setProfile} isSuggest={isSuggest} />
                     </div>
-                </div>
+                </div> : ""}
             </div>
         </>
     )
