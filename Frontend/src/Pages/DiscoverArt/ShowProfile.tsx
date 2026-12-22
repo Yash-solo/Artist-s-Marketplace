@@ -5,9 +5,10 @@ import ArtCard from "../../Componants/ArtCard";
 import { nanoid } from "nanoid";
 
 interface propsData {
-    name: string,
-    username: string,
-    setProfileshow: (val: boolean) => void
+    name: string | undefined,
+    username: string | undefined,
+    isSuggest?: boolean,
+    setProfileshow?: (val: boolean) => void
 }
 interface userData {
     avatar?: string,
@@ -30,6 +31,7 @@ interface singleRateCard {
     PageSize: string,
     currency: string,
     price: number,
+    category: string,
     title: string,
     __v?: number,
     _id?: string,
@@ -56,8 +58,8 @@ const ShowProfile = (props: propsData) => {
     const [artworks, setArtworks] = useState<artdata[]>([]);
 
     useEffect(() => {
-        userSearchParams.set("name", props.name);
-        userSearchParams.set("username", props.username);
+        userSearchParams.set("name", props.name ? props.name : "");
+        userSearchParams.set("username", props.username ? props.username : "");
 
         async function getArtProfileData() {
             try {
@@ -90,11 +92,11 @@ const ShowProfile = (props: propsData) => {
     }, [userSearchParams, props.name, props.username]);
 
     const RateCards = rateCard.map((card) => {
-        return <InnerRateCard key={nanoid()} DelivaryDays={card.DelivaryDays} title={card.title} price={card.price} currency={card.currency} PageSize={card.PageSize} />
+        return <InnerRateCard key={nanoid()} category={card.category} DelivaryDays={card.DelivaryDays} title={card.title} price={card.price} currency={card.currency} PageSize={card.PageSize} />
     })
 
     const handleClick = () => {
-        props.setProfileshow(false);
+        props.setProfileshow?.(false);
     }
 
     //for rendering artworks on profile
@@ -112,7 +114,7 @@ const ShowProfile = (props: propsData) => {
     })
 
     return (
-        <div className="w-full md:px-25 h-full p-3 font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 bg-white fixed z-1000 top-0 left-0">
+        <div className={`w-full md:px-25 h-full p-3 font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 bg-white ${props.isSuggest ? "" : "fixed top-0 left-0 "} z-1000 `}>
             <div className="flex gap-2 p-2 border-b border-b-[#ddd]">
                 <button onClick={handleClick} className="bg-white ">
                     <img className="h-7 cursor-pointer w-7 md:top-5 md:left-10" src="/src/assets/back.png" alt="Go back" />
@@ -149,7 +151,7 @@ const ShowProfile = (props: propsData) => {
                 </div>
 
                 {/* Render Art Cards */}
-                <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+                <div className={`grid grid-cols-1 ${props.isSuggest ? "md:grid-cols-1" : "md:grid-cols-3"} gap-2 `}>
                     {RateCards}
                 </div>
 
@@ -190,13 +192,13 @@ const ShowProfile = (props: propsData) => {
                     {activeTab === "reviews" ? <>reviews</> : ""}
 
                     {activeTab === "ready_to_ship" ?
-                        <div className="w-full h-auto grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
+                        <div className={`w-full h-auto grid grid-cols-3 ${props.isSuggest ? "md:grid-cols-3" : "md:grid-cols-5"}  gap-1`}>
                             {renderShipArtwork}
                         </div>
                         : ""}
 
                     {activeTab === "all" ? <>
-                        <div className="w-full h-auto grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
+                        <div className={`w-full h-auto grid grid-cols-3 ${props.isSuggest ? "md:grid-cols-3" : "md:grid-cols-5"}  gap-1`}>
                             {renderArtworks}
                         </div>
                     </> : ""}
