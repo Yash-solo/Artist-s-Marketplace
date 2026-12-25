@@ -3,8 +3,8 @@ import ChatDiv from "./ChatDiv"
 const Chat = () => {
     return (
         <>
-            <div className="w-full h-screen flex items-center gap-1">
-                <div className="h-screen w-full overflow-y-auto chatSection flex flex-col">
+            <div className="w-full   h-screen flex items-center gap-1">
+                <div className="h-screen border-r border-r-[#ddd] lg:w-120 w-full overflow-y-auto chatSection flex flex-col">
                     <div className="flex p-3 px-5">
                         <h1 className="text-3xl font-semibold text-amber-700">Chats</h1>
                     </div>
@@ -24,6 +24,9 @@ const Chat = () => {
                         <ChatDiv />
                         <ChatDiv />
                     </div>
+                </div>
+                <div className="w-full hidden lg:flex p-5">
+                    Here we will show chat
                 </div>
             </div>
         </>
