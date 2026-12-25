@@ -22,6 +22,7 @@ const Home = () => {
                         <span className="font-bold">Get Custom Artwork</span>
                     </Button>
                 </div>
+
                 <ChatHome />
             </div>
 
