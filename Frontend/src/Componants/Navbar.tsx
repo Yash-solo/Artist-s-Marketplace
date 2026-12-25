@@ -179,6 +179,13 @@ const Navbar = (props: propsData) => {
                                 <li onClick={() => {
                                     navigate("/ArtDiscover");
                                 }} className="cursor-pointer">Discover</li>
+                                <li onClick={() => {
+                                    navigate("/inbox/chat");
+                                }} className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
+                                    <RiCompassDiscoverFill className="h-5 w-5" />
+                                    Messages
+                                </li>
+
                             </ul></> : ""}
                         {props.islogin ? <>
                         </> : loginforMObile}
