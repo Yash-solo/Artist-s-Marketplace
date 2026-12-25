@@ -3,6 +3,7 @@ import { BiSolidPurchaseTag } from "react-icons/bi";
 import "./style.css"
 import mainBg from "/src/assets/aesthetic_curve-1797579376185.svg"
 import { useNavigate } from "react-router-dom";
+import ChatHome from "../../features/ChatButtonforHome/ChatHome";
 const Home = () => {
     const navigate = useNavigate();
 
@@ -21,6 +22,7 @@ const Home = () => {
                         <span className="font-bold">Get Custom Artwork</span>
                     </Button>
                 </div>
+                <ChatHome />
             </div>
 
         </>
