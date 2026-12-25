@@ -9,6 +9,7 @@ import { BsLayoutSidebarReverse } from "react-icons/bs";
 import { BsBoxSeam } from "react-icons/bs";
 import { RiCompassDiscoverFill } from "react-icons/ri";
 import { FaSquarePlus } from "react-icons/fa6";
+import { IoIosSearch } from "react-icons/io";
 
 interface propsData {
     islogin: boolean,
@@ -85,8 +86,14 @@ const Navbar = (props: propsData) => {
                 <li onClick={() => {
                     navigate("/ArtDiscover");
                 }} className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
+                    < IoIosSearch className="h-7 w-7" />
+                    {isLapMenuOpen ? <span>Search</span> : ""}
+                </li>
+                <li onClick={() => {
+                    navigate("/inbox/chat");
+                }} className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
                     <RiCompassDiscoverFill className="h-5 w-5" />
-                    {isLapMenuOpen ? <span>Discover</span> : ""}
+                    {isLapMenuOpen ? <span>Messages</span> : ""}
                 </li>
             </ul>
             <div onClick={() => {

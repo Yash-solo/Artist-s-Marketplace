@@ -11,6 +11,7 @@ import CreateCustom from "../Pages/CreateOrder/CreateCustom.tsx"
 import RefNOption from "../Pages/CreateOrder/RefNOption.tsx"
 import CustomBudget from "../Pages/CreateOrder/CustomBudget.tsx"
 import SuggestArtist from "../Pages/CreateOrder/SuggestArtist.tsx"
+import Chat from "../Pages/Chats/Chat.tsx"
 const Routing = () => {
 
     return (
@@ -27,6 +28,7 @@ const Routing = () => {
             <Route path="/GetRefNOption" element={<RefNOption />} />
             <Route path="/GetCustomBudget" element={<CustomBudget />} />
             <Route path="/SuggestArtist" element={<SuggestArtist />} />
+            <Route path="/inbox/chat" element={<Chat />} />
         </Routes>
     )
 }
