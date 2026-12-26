@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const ChatSection = () => {
     const [isConnected, setConnected] = useState(socket.connected);
 
+    //checks the connection
     useEffect(() => {
         function checkConnection() {
             socket.on("connect", () => {
@@ -15,6 +16,7 @@ const ChatSection = () => {
         checkConnection();
     }, [])
 
+    //check connection and send message & recieve it from the server. 
     useEffect(() => {
         function checkConnection() {
             if (isConnected) {

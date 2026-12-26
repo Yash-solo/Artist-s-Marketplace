@@ -1,8 +1,9 @@
 import { useState } from "react"
-import ShowProfile from "./ShowProfile.tsx"
+import ShowProfile from "../../layout/ShowProfile.tsx"
 
 interface propsData {
     name: string,
+    userId: string,
     username: string,
     avatar: string
 }
@@ -24,10 +25,10 @@ const ShowArtist = (props: propsData) => {
                     <h1>{props.name}</h1>
                     <h3 className="text-[12px] text-gray-700">{props.username}</h3>
                 </div>
-                
+
             </label>
 
-            {isProfileShow ? <ShowProfile setProfileshow={setProfileshow} name={props.name} username={props.username} /> : ""}
+            {isProfileShow ? <ShowProfile userId={props.userId} setProfileshow={setProfileshow} name={props.name} username={props.username} /> : ""}
         </>
     )
 }

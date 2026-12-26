@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom"
 import { useEffect, useState } from "react";
-import ShowProfile from "../DiscoverArt/ShowProfile.tsx";
+import ShowProfile from "../../layout/ShowProfile.tsx";
 import SuggestCard from "../../features/SuggestArtistCard/SuggestCard.tsx";
 interface userData {
     avatar?: string,

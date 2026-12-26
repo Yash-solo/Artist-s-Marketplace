@@ -41,7 +41,7 @@ export const sendQueryResponse = async(req,res)=>{
             //filter artist just send essancial info
             if(filtrdArtists.length!==0){
                 filtrdArtists.forEach((artist)=>{
-                    filteredArtist.push({name:artist.name,username:artist.username,avatar:artist.avatar});
+                    filteredArtist.push({Id:artist._id,name:artist.name,username:artist.username,avatar:artist.avatar});
                 })
             }
         }

@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom";
-import InnerRateCard from "../../features/RatingCard/InnerRateCard";
-import ArtCard from "../../Componants/ArtCard";
+import InnerRateCard from "../features/RatingCard/InnerRateCard";
+import ArtCard from "../Componants/ArtCard";
 import { nanoid } from "nanoid";
+import { Button } from "flowbite-react";
+import ChatUI from "./ChatUI";
 
 interface propsData {
     name: string | undefined,
+    userId: string,
     username: string | undefined,
     isSuggest?: boolean,
     setProfileshow?: (val: boolean) => void
@@ -52,10 +55,22 @@ interface artdata {
 const ShowProfile = (props: propsData) => {
     const [userSearchParams] = useSearchParams();
     const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
-
+    const [message, setisMessage] = useState<boolean>(false);
     const [user, setuser] = useState<userData>({});
     const [rateCard, setRateCard] = useState<singleRateCard[]>([]);
     const [artworks, setArtworks] = useState<artdata[]>([]);
+
+    const handleMessage = () => {
+        setisMessage(true);
+    }
+
+    const isChat = (
+        <>
+            <div className="absolute z-1000 top-0 md:h-150 md:w-100  md:top-[20%] md:left-[40%] lg:top-[20%] lg:left-[60%] h-full w-full left-0 p-3 shadow-[0px_0px_10px_#ddd] border border-[#ddd] rounded-3xl bg-white   lg:h-120 lg:w-90">
+                <ChatUI setSeeMessage={setisMessage} name={user.name ? user.name : ""} avatar={user.avatar ? user.avatar : ""} username={user.username ? user.username : ""} nextPerson={user._id ? user._id : "none"} />
+            </div>
+        </>
+    )
 
     useEffect(() => {
         userSearchParams.set("name", props.name ? props.name : "");
@@ -114,7 +129,9 @@ const ShowProfile = (props: propsData) => {
     })
 
     return (
-        <div className={`w-full md:px-25 h-full p-3 font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 bg-white ${props.isSuggest ? "" : "fixed top-0 left-0 "} z-1000 `}>
+        <div className={` w-full md:px-25 h-full p-3 font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 bg-white ${props.isSuggest ? "" : "fixed top-0 left-0 "} z-1000 `}>
+            {message ? isChat : ""}
+
             <div className="flex gap-2 p-2 border-b border-b-[#ddd]">
                 <button onClick={handleClick} className="bg-white ">
                     <img className="h-7 cursor-pointer w-7 md:top-5 md:left-10" src="/src/assets/back.png" alt="Go back" />
@@ -149,7 +166,9 @@ const ShowProfile = (props: propsData) => {
                     <h3 className="text-[17px]">{user.bio}</h3>
                     <h3 className="text-[17px]">Location - {user.city}</h3>
                 </div>
-
+                <div className="py-2 md:p-2 flex items-center justify-start gap-5">
+                    <Button onClick={handleMessage} className="cursor-pointer hover:scale-102 hover:-translate-y-0.5 px-7 transform transition-all duration-150 bg-linear-to-r border border-[#111111] text-md text-[#111111] from-amber-200 via-blue-200 to-pink-200 ease-in-out">Message</Button>
+                </div>
                 {/* Render Art Cards */}
                 <div className={`grid grid-cols-1 ${props.isSuggest ? "md:grid-cols-1" : "md:grid-cols-3"} gap-2 `}>
                     {RateCards}

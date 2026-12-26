@@ -6,6 +6,7 @@ import { nanoid } from "nanoid";
 import ShowArtist from "./ShowArtist";
 
 interface userDataType {
+    Id: string,
     name: string,
     username: string,
     avatar: string,
@@ -72,7 +73,7 @@ const DiscoverArt = () => {
 
     //for handling userAccount for render;
     const renderArtists = SearchUserList.map((user) => {
-        return <ShowArtist key={nanoid()} name={user.name} username={user.username} avatar={user.avatar} />
+        return <ShowArtist key={nanoid()} userId={user.Id} name={user.name} username={user.username} avatar={user.avatar} />
     })
 
     //show only if we have data
