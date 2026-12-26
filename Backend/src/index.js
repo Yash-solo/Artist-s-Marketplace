@@ -2,7 +2,7 @@ import { connectDB } from "./database/db.js";
 import mongoose from 'mongoose';
 import { signIn, getMyprofile,changeUserData,CardInfo,userVerify, ArtworkSave, getRateCards, DeleteCard} from "./controllers/authController.js";
 import { User } from "./models/User.model.js";
-import { app } from "./app.js";
+import { app,server } from "./app.js";
 import "dotenv/config"
 import { DB_Name } from "./constant.js";
 import { sendQueryResponse ,ArtDataByName, ArtistDataByName, SuggestArtists} from "./controllers/authController2.js";
@@ -78,7 +78,7 @@ connectDB()
     app.post("/SuggestArtist",SuggestArtists);
     
     //listen to port
-    app.listen(process.env.PORT,()=>{
+    server.listen(process.env.PORT,()=>{
         console.log("App is listening at localhost:",process.env.PORT);
     })
     

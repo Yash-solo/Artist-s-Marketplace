@@ -69,30 +69,30 @@ const Navbar = (props: propsData) => {
                 <li className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full" onClick={() => {
                     navigate("/")
                 }}>
-                    < FaHome />
+                    < FaHome title="Home" />
                     {isLapMenuOpen ? <span>Home</span> : ""}
                 </li>
                 {props.role === "buyer" ? <>
                     <li className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
-                        < BsBoxSeam />
+                        < BsBoxSeam title="Orders" />
                         {isLapMenuOpen ? <span>Orders</span> : ""}</li>
                 </> : <li onClick={() => {
                     setpost(!ispost);
                 }} className="cursor-pointer flex items-center justify-center gap-2 hover:bg-orange-100 p-2 rounded-sm w-full">
-                    <FaSquarePlus />
+                    <FaSquarePlus title="Post Art" />
                     {isLapMenuOpen ? <span>Post Art</span> : ""}
                 </li>}
 
                 <li onClick={() => {
                     navigate("/ArtDiscover");
                 }} className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
-                    < IoIosSearch className="h-7 w-7" />
+                    < IoIosSearch title="Search" className="h-7 w-7" />
                     {isLapMenuOpen ? <span>Search</span> : ""}
                 </li>
                 <li onClick={() => {
                     navigate("/inbox/chat");
                 }} className="cursor-pointer flex items-center gap-2 justify-center hover:bg-orange-100 p-2 rounded-sm w-full">
-                    <RiCompassDiscoverFill className="h-5 w-5" />
+                    <RiCompassDiscoverFill title="Messages" className="h-5 w-5" />
                     {isLapMenuOpen ? <span>Messages</span> : ""}
                 </li>
             </ul>
