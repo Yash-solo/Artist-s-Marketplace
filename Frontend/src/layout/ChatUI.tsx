@@ -1,4 +1,6 @@
 import { RiCompassDiscoverFill } from "react-icons/ri";
+import { useEffect, useState } from "react";
+import { socket } from "../Services/socket.ts";
 
 import { FaAngleLeft } from "react-icons/fa";
 interface propsData {
@@ -9,7 +11,32 @@ interface propsData {
     avatar: string,
 }
 const ChatUI = (props: propsData) => {
+    const [message, setmessage] = useState<string | null>();
+    const [gotMessage, setMessage] = useState<string | null>();
+    const handleMessageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const newMessage = e.target.value;
+        setmessage(newMessage);//set new message
+    }
 
+    const handleSendMessage = async () => {
+
+        socket.emit("/chatMessage", {
+            receiver: props.nextPerson,
+            message: message
+        })
+        socket.on("/chatMessage", (msg) => {
+            setMessage(msg);
+        })
+
+    }
+
+    useEffect(() => {
+        console.log("Start once");
+        socket.on("/chatMessage", (msg) => {
+            setMessage(msg);
+        })
+
+    }, [])
 
     return (
         <>
@@ -29,13 +56,13 @@ const ChatUI = (props: propsData) => {
                     </div>
                 </div>
                 <div className="lg:h-90 h-full overflow-y-auto max-h-screen w-full">
-
+                    {gotMessage ? <div className="p-2 bg-pink-200">{gotMessage}</div> : ""}
                 </div>
                 <div className="flex gap-1 p-2 border-t border-t-[#ddd] items-center">
                     <div className="w-full h-9 flex items-center ">
-                        <input type="text" className="h-7 focus:outline-0 px-2 w-auto rounded-2xl" placeholder="Send Message" />
+                        <input onChange={handleMessageInput} type="text" className="h-7 focus:outline-0 px-2 w-auto rounded-2xl" placeholder="Send Message" />
                     </div>
-                    <RiCompassDiscoverFill className="cursor-pointer h-9 w-9" />
+                    <RiCompassDiscoverFill onClick={handleSendMessage} title="Send" className="cursor-pointer h-9 w-9" />
                 </div>
             </div >
         </>
