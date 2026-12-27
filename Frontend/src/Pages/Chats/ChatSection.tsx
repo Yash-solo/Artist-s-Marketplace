@@ -1,36 +1,33 @@
+import { useEffect, useState } from "react"
 import ChatDiv from "./ChatDiv"
-import { socket } from "../../Services/socket.ts"
-import { useEffect, useState } from "react";
-
+import { nanoid } from "nanoid"
+interface chatUserData {
+    _id: string,
+    name: string,
+    username: string,
+    avatar: string,
+}
 const ChatSection = () => {
-    const [isConnected, setConnected] = useState(socket.connected);
-
-    //checks the connection
+    const [chatUsers, setChatUsers] = useState<chatUserData[] | null>();
     useEffect(() => {
-        function checkConnection() {
-            socket.on("connect", () => {
-                setConnected(true);
-                console.log("First connect the socket");
+        async function getChats() {
+            const response = await fetch("http://localhost:3000/GetChatDATA", {
+                method: "GET",
+                credentials: "include",
             })
-        }
-        checkConnection();
-    }, [])
-
-    //check connection and send message & recieve it from the server. 
-    useEffect(() => {
-        function checkConnection() {
-            if (isConnected) {
-                console.log("Socket is connected");
-                socket.emit("/GetMessage", "Hello we are on frontend");
-                socket.on("/SendMessage", (msg) => {
-                    console.log("Got message from socket server:- ", msg);
-                })
-            } else {
-                console.log("Socket is not connected");
+            if (response.ok) {
+                const data = await response.json();
+                const ChatUsers = data.ChatUsers;
+                console.log(ChatUsers);
+                setChatUsers(ChatUsers);
             }
         }
-        checkConnection();
-    }, [isConnected])
+        getChats();
+    }, []);
+
+    const renderChatUsers = chatUsers?.map((user) => {
+        return <ChatDiv key={nanoid()} id={user._id} username={user.username} name={user.name} avatar={user.avatar} />
+    })
 
     return (
         <>
@@ -41,7 +38,7 @@ const ChatSection = () => {
                 <input type="search" name="search" id="search" className="p-2 w-full rounded-2xl px-2 bg-gray-100" placeholder="Search any person" />
             </div>
             <div className="flex h-200 flex-col [&::-webkit-scrollbar]:hidden overflow-y-auto">
-                <ChatDiv />
+                {renderChatUsers}
             </div>
 
         </>

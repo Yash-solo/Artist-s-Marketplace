@@ -1,6 +1,8 @@
 import ChatSection from "./ChatSection"
 
 const Chat = () => {
+
+
     return (
         <>
             <div className="w-full   h-screen flex items-center gap-1">
