@@ -41,7 +41,10 @@ io.on("connection",async(socket)=>{
         //checks if the user is online if yes then send data to A to B
         const receiverId = OnlineUser.get(data[0].receiver);
         if(receiverId){
-            io.to(receiverId).emit("/chatMessage",savedMessage.message)
+            io.to(receiverId).emit("/chatMessage",{
+                senderId:data[0].sender,
+                message:savedMessage.message
+            })
         }
 
     })
