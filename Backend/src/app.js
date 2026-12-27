@@ -18,15 +18,9 @@ const io = new Server(server,{
 //see socket connection
 io.on("connection",(socket)=>{
     console.log("Client connected");
-    socket.on("/GetMessage",(msg)=>{
-        console.log("We got a message:- ",msg);
-        socket.emit("/SendMessage","We successfully got your message");
-    })
-
     socket.on("/chatMessage",(data)=>{
-        console.log("data me se id:- ",data.receiver);
-        console.log("Data message is :- ",data.message);
-        socket.emit("/chatMessage","query is - "+data.message);
+        console.log(data);
+        io.emit("/chatMessage",data[0].message)
     })
 })
 

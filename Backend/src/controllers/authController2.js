@@ -211,3 +211,25 @@ export const SuggestArtists = async(req,res)=>{
     
 
 }
+
+
+export const senderInfo = async(req,res)=>{
+    try {
+        const token = req.cookies.User_Token;
+        if(!token){
+            return res.status(401).json({message:"Please login first"});
+        }
+
+        const decode = jwt.verify(token,SECRET_KEY);
+        if(!decode){
+            return res.status(401).json({message:"Unauthorized token"})
+        }
+        res.status(200).json({
+            sender: decode.id,
+            success:true,
+        })
+    } catch (error) {
+        res.status(500).json({message:error.message})
+    }
+    
+}

@@ -17,25 +17,40 @@ const ChatUI = (props: propsData) => {
         const newMessage = e.target.value;
         setmessage(newMessage);//set new message
     }
+    const [sender, setSender] = useState<string | null>();
+
+    useEffect(() => {
+        async function getsenderId() {
+            const response = await fetch("http://localhost:3000/GetSender", {
+                method: "GET",
+                credentials: "include"
+            })
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    setSender(data.sender);
+                }
+            }
+        }
+        getsenderId();
+    })
 
     const handleSendMessage = async () => {
 
-        socket.emit("/chatMessage", {
+        socket.emit("/chatMessage", [{
             receiver: props.nextPerson,
+            sender: sender,
             message: message
-        })
-        socket.on("/chatMessage", (msg) => {
-            setMessage(msg);
-        })
+        }])
 
     }
 
     useEffect(() => {
         console.log("Start once");
         socket.on("/chatMessage", (msg) => {
+            console.log("The message is :- ", msg);
             setMessage(msg);
         })
-
     }, [])
 
     return (

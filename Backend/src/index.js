@@ -5,7 +5,7 @@ import { User } from "./models/User.model.js";
 import { app,server } from "./app.js";
 import "dotenv/config"
 import { DB_Name } from "./constant.js";
-import { sendQueryResponse ,ArtDataByName, ArtistDataByName, SuggestArtists} from "./controllers/authController2.js";
+import { sendQueryResponse ,ArtDataByName, ArtistDataByName, SuggestArtists,senderInfo} from "./controllers/authController2.js";
 
 connectDB()
 .then((res)=>{
@@ -47,6 +47,8 @@ connectDB()
 
     //verify the user
     app.post("/userVerify",userVerify);
+
+    app.get("/GetSender",senderInfo);
     
     //get ratecard information
     app.post("/RateCardDetails",getRateCards);
