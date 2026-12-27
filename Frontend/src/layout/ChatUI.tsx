@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { socket } from "../Services/socket.ts";
 
 import { FaAngleLeft } from "react-icons/fa";
+import ChatLine from "../Pages/Chats/ChatLine.tsx";
 interface propsData {
     nextPerson: string,
     name: string,
@@ -12,7 +13,8 @@ interface propsData {
 }
 const ChatUI = (props: propsData) => {
     const [message, setmessage] = useState<string | null>();
-    const [gotMessage, setMessage] = useState<string | null>();
+    const [gotMessage, setMessage] = useState<string[] | null>();
+
     const handleMessageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newMessage = e.target.value;
         setmessage(newMessage);//set new message
@@ -36,7 +38,7 @@ const ChatUI = (props: propsData) => {
     })
 
     const handleSendMessage = async () => {
-
+        console.log(message);
         socket.emit("/chatMessage", [{
             receiver: props.nextPerson,
             sender: sender,
@@ -46,12 +48,28 @@ const ChatUI = (props: propsData) => {
     }
 
     useEffect(() => {
-        console.log("Start once");
-        socket.on("/chatMessage", (msg) => {
-            console.log("The message is :- ", msg);
-            setMessage(msg);
-        })
-    }, [])
+        function setMesage() {
+            console.log("Start once");
+            //after get message set got message
+            socket.on("/chatMessage", (msg) => {
+                console.log("The message is :- ", msg);
+                if (gotMessage) {
+                    setMessage([...gotMessage, msg]);
+                } else {
+                    setMessage([msg])
+                }
+                console.log(gotMessage);
+            })
+            socket.emit("/register", sender);
+        }
+        setMesage();
+
+    }, [sender, gotMessage])
+
+
+    const renderMessage = gotMessage?.map((message) => {
+        return <ChatLine message={message} />
+    })
 
     return (
         <>
@@ -71,7 +89,7 @@ const ChatUI = (props: propsData) => {
                     </div>
                 </div>
                 <div className="lg:h-90 h-full overflow-y-auto max-h-screen w-full">
-                    {gotMessage ? <div className="p-2 bg-pink-200">{gotMessage}</div> : ""}
+                    {gotMessage ? <div className="p-2 flex flex-col gap-2">{renderMessage}</div> : ""}
                 </div>
                 <div className="flex gap-1 p-2 border-t border-t-[#ddd] items-center">
                     <div className="w-full h-9 flex items-center ">

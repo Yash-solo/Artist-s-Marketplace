@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import {Server} from "socket.io";
 import http from "http";
 import path from "path";
+import { ChatMessage } from "./models/ChatMessage.model.js";
 
 const app = express();//initializing express app
 const server = http.createServer(app);//to get raw HTTP server object reference
@@ -16,11 +17,33 @@ const io = new Server(server,{
 });//create new socket io server instance
 
 //see socket connection
-io.on("connection",(socket)=>{
+const OnlineUser = new Map();
+io.on("connection",async(socket)=>{
     console.log("Client connected");
-    socket.on("/chatMessage",(data)=>{
-        console.log(data);
-        io.emit("/chatMessage",data[0].message)
+
+    //to store user id with socket id of samer person
+    socket.on("/register",async(userId)=>{
+        OnlineUser.set(userId,socket.id)
+    })
+
+    //send or receive a chat.
+    socket.on("/chatMessage",async(data)=>{
+        const Message = new ChatMessage({
+            receiver:data[0].receiver,
+            Sender:data[0].sender,
+            message:data[0].message,
+        })
+
+        const savedMessage = await Message.save();
+
+        console.log("SavedMessage:- ",savedMessage);
+
+        //checks if the user is online if yes then send data to A to B
+        const receiverId = OnlineUser.get(data[0].receiver);
+        if(receiverId){
+            io.to(receiverId).emit("/chatMessage",savedMessage.message)
+        }
+
     })
 })
 

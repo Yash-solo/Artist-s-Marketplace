@@ -184,6 +184,7 @@ export const ArtworkSave = async(req,res)=>{
         const savedArtwork = await artwork.save();//save artwork's data in collections.
         //send successfull message after saving artwork
         console.log(savedArtwork);
+        
         res.status(200).json({
             success:true,
             message:"Posted Successfully!"
