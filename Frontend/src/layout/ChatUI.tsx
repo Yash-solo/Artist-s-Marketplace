@@ -20,6 +20,7 @@ interface MainMessagingData {
 interface propsData {
     nextPerson: string,
     name: string,
+    isForHome?: boolean,
     setSeeMessage?: (val: boolean) => void,
     username: string,
     avatar: string,
@@ -137,12 +138,12 @@ const ChatUI = (props: propsData) => {
     return (
         <>
             <div className="w-full h-full flex flex-col">
-                <div className="w-full border-b border-b-[#ddd] p-2 flex gap-2 items-center">
+                <div className={`w-full ${props.isForHome ? "border rounded-[20px_20px_0px_0px] border-[#ddd]" : "border-b border-b-[#ddd]"} p-2 flex gap-2 items-center`}>
                     <FaAngleLeft onClick={() => {
                         if (props.setSeeMessage) {
                             props.setSeeMessage(false);
                         }
-                    }} className="h-5 w-5" />
+                    }} className="h-5 cursor-pointer w-5" />
                     <div className="h-9 w-9 rounded-[50%]">
                         <img className="h-full w-full rounded-[50%]" src={props.avatar} alt="" />
                     </div>
@@ -151,13 +152,13 @@ const ChatUI = (props: propsData) => {
                         <h1 className="text-[12px]">{props.name}</h1>
                     </div>
                 </div>
-                <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden max-h-screen w-full">
+                <div className={`h-full overflow-y-auto [&::-webkit-scrollbar]:hidden max-h-screen w-full`}>
                     <div className="p-2 flex flex-col gap-4">
                         {renderPreviousChat}
                         {gotMessage ? renderMessage : ""}
                     </div>
                 </div>
-                <div className="flex gap-1 p-2 w-full border-t border-t-[#ddd] items-center">
+                <div className={`flex gap-1 p-2 w-full ${props.isForHome ? "rounded-[0px_0px_20px_20px] border border-[#ddd]" : "border-t border-t-[#ddd]"} items-center`}>
                     <div className=" h-9 w-full flex items-center ">
                         <input ref={inputRef} onKeyDown={(e) => {
                             if (e.key === "Enter") {

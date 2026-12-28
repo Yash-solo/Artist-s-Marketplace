@@ -1,9 +1,11 @@
 import { IoIosSend } from "react-icons/io";
 import { useState } from "react";
 import { IoChevronBack } from "react-icons/io5";
-import ChatSection from "../../Pages/Chats/ChatSection";
+import Chat from "../../Pages/Chats/Chat.tsx";
+
 const ChatHome = () => {
     const [isShowMessage, setShowMessages] = useState<boolean>(false);
+
     const showMessageDIv = (
         <>
             <div onClick={() => {
@@ -15,11 +17,11 @@ const ChatHome = () => {
     )
     const chatSection = (
         <>
-            <div className="p-3 hidden lg:flex h-143 md:hidden shadow-[0px_0px_5px_#ddd] rounded-3xl z-1000 bg-white fixed bottom-10 right-10 w-100 border border-[#ddd] flex-col ">
+            <div className="p-3 hidden lg:flex max-h-150 md:hidden shadow-[0px_0px_5px_#ddd] rounded-3xl z-1000 bg-white fixed bottom-10 right-10 w-100 border border-[#ddd] flex-col ">
                 <IoChevronBack onClick={() => {
                     setShowMessages(!isShowMessage);
-                }} className="h-10 w-10 cursor-pointer" />
-                <ChatSection />
+                }} className="h-5 w-5 cursor-pointer absolute" />
+                <Chat isForHome={true} />
             </div>
         </>
     )
