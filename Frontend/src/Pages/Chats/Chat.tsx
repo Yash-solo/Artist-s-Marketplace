@@ -42,7 +42,7 @@ const Chat = (props: propsData) => {
 
     const seeChat = (
         <>
-            <div className={`${props.isForHome ? "lg:absolute" : "lg:static"} fixed top-0 left-0 bg-white z-1000 h-full w-full `}>
+            <div className={`${props.isForHome ? "lg:absolute rounded-3xl" : "lg:static"} fixed top-0 left-0 bg-white z-1000 h-full w-full `}>
                 {whichChat ? <ChatUI isForHome={props.isForHome} key={nanoid()} setSeeMessage={setChatting} avatar={whichChat[0].avatar} username={whichChat[0].username} name={whichChat[0].name} nextPerson={whichChat[0]._id} /> : "No Chat"}
             </div>
         </>

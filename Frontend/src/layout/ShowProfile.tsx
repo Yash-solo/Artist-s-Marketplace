@@ -52,6 +52,10 @@ interface artdata {
     isSold: boolean,
 
 }
+interface positionType {
+    x: number,
+    y: number,
+}
 const ShowProfile = (props: propsData) => {
     const [userSearchParams] = useSearchParams();
     const [activeTab, setActiveTab] = useState("all"); // 'all' | 'ready_to_ship' | 'reviews'
@@ -60,13 +64,47 @@ const ShowProfile = (props: propsData) => {
     const [rateCard, setRateCard] = useState<singleRateCard[]>([]);
     const [artworks, setArtworks] = useState<artdata[]>([]);
 
+    //for grabbing div
+    const [isDragging, setDragging] = useState<boolean>(false);
+    const [offset, setOffset] = useState<positionType>({ x: 0, y: 0 });
+    const [pos, setpos] = useState<positionType>({ x: 0, y: 0 });
     const handleMessage = () => {
         setisMessage(true);
     }
 
+    const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+        setDragging(true);
+
+        e.currentTarget.setPointerCapture(e.pointerId);
+
+        setOffset({
+            x: e.clientX - pos.x,
+            y: e.clientY - pos.y
+        })
+    }
+    const handlePointerUp = () => {
+        setDragging(false);
+    }
+    const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (!isDragging) return
+
+        setpos({
+            x: e.clientX - offset.x,
+            y: e.clientY - offset.y
+        })
+    }
+
     const isChat = (
         <>
-            <div className="absolute z-1000 top-0 md:h-150 md:w-100  md:top-[20%] md:left-[40%] lg:top-[20%] lg:left-[60%] h-full w-full left-0 p-3 shadow-[0px_0px_10px_#ddd] border border-[#ddd] rounded-3xl bg-white   lg:h-120 lg:w-90">
+            <div style={{
+                transform: `translate(${pos.x}px,${pos.y}px)`,
+                touchAction: "none",
+            }} className="fixed  z-1000 top-0 md:h-150 md:w-100  md:top-[20%] md:left-[40%] lg:top-[20%] lg:left-[60%] h-full w-full left-0 p-3 shadow-[0px_0px_10px_#ddd] border border-[#ddd] rounded-3xl bg-white   lg:h-120 lg:w-90">
+                <div
+                    onPointerDown={handlePointerDown}
+                    onPointerUp={handlePointerUp}
+                    onPointerMove={handlePointerMove}
+                    className="w-full absolute cursor-grab hidden md:flex select-none active:cursor-grabbing rounded-[20px_20px_0px_0px] top-0 left-0 text-[#ddd] h-5 bg-[#ddd]">.</div>
                 <ChatUI setSeeMessage={setisMessage} name={user.name ? user.name : ""} avatar={user.avatar ? user.avatar : ""} username={user.username ? user.username : ""} nextPerson={user._id ? user._id : "none"} />
             </div>
         </>
