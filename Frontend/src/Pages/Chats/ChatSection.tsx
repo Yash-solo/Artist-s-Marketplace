@@ -1,32 +1,21 @@
-import { useEffect, useState } from "react"
 import ChatDiv from "./ChatDiv"
 import { nanoid } from "nanoid"
+interface propsData {
+    chatUsers: chatUserData[],
+    handleClickONChat: (id: string) => void,
+    setChatting: (val: boolean) => void
+}
 interface chatUserData {
     _id: string,
     name: string,
     username: string,
     avatar: string,
 }
-const ChatSection = () => {
-    const [chatUsers, setChatUsers] = useState<chatUserData[] | null>();
-    useEffect(() => {
-        async function getChats() {
-            const response = await fetch("http://localhost:3000/GetChatDATA", {
-                method: "GET",
-                credentials: "include",
-            })
-            if (response.ok) {
-                const data = await response.json();
-                const ChatUsers = data.ChatUsers;
-                console.log(ChatUsers);
-                setChatUsers(ChatUsers);
-            }
-        }
-        getChats();
-    }, []);
+const ChatSection = (props: propsData) => {
 
-    const renderChatUsers = chatUsers?.map((user) => {
-        return <ChatDiv key={nanoid()} id={user._id} username={user.username} name={user.name} avatar={user.avatar} />
+
+    const renderChatUsers = props.chatUsers?.map((user) => {
+        return <ChatDiv handleClickONChat={props.handleClickONChat} key={nanoid()} setChatting={props.setChatting} id={user._id} username={user.username} name={user.name} avatar={user.avatar} />
     })
 
     return (

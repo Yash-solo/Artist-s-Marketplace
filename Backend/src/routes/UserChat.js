@@ -11,7 +11,6 @@ export const GetChatData = async(req,res)=>{
             res.status(401).json({message:"Please login first"});
         }
         const decoded = jwt.verify(token,SECRET_KEY);
-        console.log(decoded.id);
         if(!decoded){
             res.status(401).json({message:"Unauthorized Token"});
         }
@@ -46,5 +45,36 @@ export const GetChatData = async(req,res)=>{
     } catch (error) {
         console.log(error);
         res.status(500).json({message:error.message})
+    }
+}
+
+export const GetPreviousChat = async(req,res)=>{
+    try{
+        const secondPerson = req.body[0];
+        const token = req.cookies.User_Token;
+        if(!token)return res.status(401).json({message:"Un authorized token"});
+
+        const decoded = jwt.verify(token,SECRET_KEY);
+        if(!decoded)return res.status(401).json({message:"Unauthorized token"});
+
+        const PreviousUserChat = await ChatMessage.find({
+            $or:[
+                {
+                    Sender:decoded.id,receiver:secondPerson
+                },
+                {
+                    receiver:decoded.id,Sender:secondPerson
+                },
+            ]
+        }).sort({createdAt:1}).select(["Sender","receiver","message","createdAt"]);
+
+        res.status(200).json({
+            success:true,
+            Previouschat:PreviousUserChat,
+        })
+
+    }catch(err){
+        console.log(err);
+        res.status(500).json({message:"Server side Error"});
     }
 }

@@ -4,7 +4,15 @@ import { socket } from "../Services/socket.ts";
 import { FaAngleLeft } from "react-icons/fa";
 import ChatSendLine from "../Pages/Chats/ChatSendLine.tsx"
 import ChatLine from "../Pages/Chats/ChatLine.tsx";
+import { nanoid } from "nanoid";
 
+interface PreviousChat {
+    _id: string,
+    receiver: string,
+    Sender: string,
+    cratedAt: string,
+    message: string,
+}
 interface MainMessagingData {
     who: "ME" | "Else",
     message: string,
@@ -19,8 +27,9 @@ interface propsData {
 const ChatUI = (props: propsData) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [message, setmessage] = useState<string | null>();
-    const [gotMessage, setMessage] = useState<MainMessagingData[] | null>();
 
+    const [gotMessage, setMessage] = useState<MainMessagingData[] | null>();
+    const [previousChat, setPreviousChat] = useState<PreviousChat[] | null>();
 
     const handleMessageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
         const newMessage = e.target.value;
@@ -28,6 +37,27 @@ const ChatUI = (props: propsData) => {
     }
     const [sender, setSender] = useState<string | null>();
 
+    //get previous chats 
+    useEffect(() => {
+        async function getPreviousChat() {
+            const response = await fetch("http://localhost:3000/GetPreviousChat", {
+                method: "POST",
+                credentials: "include",
+                headers: { "Content-type": "application/json" },
+                body: JSON.stringify([props.nextPerson]),
+            })
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    setPreviousChat(data.Previouschat)
+
+                }
+            }
+        }
+        getPreviousChat();
+    }, [props.nextPerson])
+
+    //get sender responses
     useEffect(() => {
         async function getsenderId() {
             const response = await fetch("http://localhost:3000/GetSender", {
@@ -42,10 +72,9 @@ const ChatUI = (props: propsData) => {
             }
         }
         getsenderId();
-    })
+    }, [])
 
     const handleSendMessage = async () => {
-        console.log(message);
 
         if (message) {
             if (gotMessage) {
@@ -68,21 +97,18 @@ const ChatUI = (props: propsData) => {
 
     useEffect(() => {
         function setMesage() {
-            console.log("Start once");
-            //after get message set got message
+            //after get message from socket set gotmessage 
             socket.on("/chatMessage", (msg) => {
-                console.log("The message is :- ", msg.message);
-
+                //only render if the message came from another person
                 if (msg.senderId === props.nextPerson) {
                     if (gotMessage) {
                         setMessage([...gotMessage, { who: "Else", message: msg.message }]);
                     } else {
                         setMessage([{ who: "Else", message: msg.message }])
                     }
-                } else {
-                    console.log(props.nextPerson);
                 }
             })
+            //first register the person so we can identify the person is online
             socket.emit("/register", sender);
         }
         setMesage();
@@ -92,13 +118,21 @@ const ChatUI = (props: propsData) => {
 
     const renderMessage = gotMessage?.map((messageData) => {
         if (messageData.who === "Else") {
-            return <ChatLine message={messageData.message} />
+            return <ChatLine key={nanoid()} message={messageData.message} />
         }
         if (messageData.who === "ME") {
-            return <ChatSendLine message={messageData.message} />
+            return <ChatSendLine key={nanoid()} message={messageData.message} />
         }
     })
 
+    const renderPreviousChat = previousChat?.map((messageData) => {
+        if (messageData.Sender === props.nextPerson && messageData.receiver === sender) {
+            return <ChatLine key={nanoid()} message={messageData.message} />
+        }
+        if (messageData.receiver === props.nextPerson && messageData.Sender === sender) {
+            return <ChatSendLine key={nanoid()} message={messageData.message} />
+        }
+    })
 
     return (
         <>
@@ -117,12 +151,19 @@ const ChatUI = (props: propsData) => {
                         <h1 className="text-[12px]">{props.name}</h1>
                     </div>
                 </div>
-                <div className="lg:h-90 h-full overflow-y-auto max-h-screen w-full">
-                    {gotMessage ? <div className="p-2 flex flex-col gap-4">{renderMessage}</div> : ""}
+                <div className="h-full overflow-y-auto [&::-webkit-scrollbar]:hidden max-h-screen w-full">
+                    <div className="p-2 flex flex-col gap-4">
+                        {renderPreviousChat}
+                        {gotMessage ? renderMessage : ""}
+                    </div>
                 </div>
-                <div className="flex gap-1 p-2 border-t border-t-[#ddd] items-center">
-                    <div className="w-full h-9 flex items-center ">
-                        <input ref={inputRef} onChange={handleMessageInput} type="text" className="h-7 focus:outline-0 px-2 w-auto rounded-2xl" placeholder="Send Message" />
+                <div className="flex gap-1 p-2 w-full border-t border-t-[#ddd] items-center">
+                    <div className=" h-9 w-full flex items-center ">
+                        <input ref={inputRef} onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                handleSendMessage();
+                            }
+                        }} onChange={handleMessageInput} type="text" className="h-7 focus:outline-0 px-2 w-full rounded-2xl" placeholder="Message..." />
                     </div>
                     <RiCompassDiscoverFill onClick={handleSendMessage} title="Send" className="cursor-pointer h-9 w-9" />
                 </div>

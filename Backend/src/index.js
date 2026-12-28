@@ -2,7 +2,7 @@ import { connectDB } from "./database/db.js";
 import mongoose from 'mongoose';
 import { signIn, getMyprofile,changeUserData,CardInfo,userVerify, ArtworkSave, getRateCards, DeleteCard} from "./controllers/authController.js";
 import { User } from "./models/User.model.js";
-import {GetChatData} from "./routes/UserChat.js"
+import {GetChatData,GetPreviousChat} from "./routes/UserChat.js"
 import { app,server } from "./app.js";
 import "dotenv/config"
 import { DB_Name } from "./constant.js";
@@ -50,8 +50,12 @@ connectDB()
     app.post("/userVerify",userVerify);
 
     app.get("/GetSender",senderInfo);
+
     //send data of chats
     app.get("/GetChatDATA",GetChatData);
+    
+    //get previous chats of anyone
+    app.post("/GetPreviousChat",GetPreviousChat)
     
     //get ratecard information
     app.post("/RateCardDetails",getRateCards);
