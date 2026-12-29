@@ -5,6 +5,8 @@ import { FaAngleLeft } from "react-icons/fa";
 import ChatSendLine from "../Pages/Chats/ChatSendLine.tsx"
 import ChatLine from "../Pages/Chats/ChatLine.tsx";
 import { nanoid } from "nanoid";
+import { BiImageAdd } from "react-icons/bi";
+import { RxCross2 } from "react-icons/rx";
 
 interface PreviousChat {
     _id: string,
@@ -30,6 +32,8 @@ interface propsData {
 const ChatUI = (props: propsData) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [message, setmessage] = useState<string | null>();
+    const ImageInputRef = useRef<HTMLInputElement>(null);
+    const [showImagePreview, setImagePreview] = useState<string[] | null>();
 
     const [gotMessage, setMessage] = useState<MainMessagingData[] | null>();
     const [previousChat, setPreviousChat] = useState<PreviousChat[] | null>();
@@ -40,6 +44,40 @@ const ChatUI = (props: propsData) => {
     }
     const [sender, setSender] = useState<string | null>();
 
+    const handleAddImageClick = () => {
+        if (ImageInputRef.current) {
+            ImageInputRef.current.click();
+        }
+    }
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const currentPreview = URL.createObjectURL(file);
+            setImagePreview((prev) => {
+                if (prev) {
+                    return [...prev, currentPreview]
+                } else {
+                    return [currentPreview]
+                }
+            });
+        }
+    }
+
+    const renderImagePreview = showImagePreview?.map((imageUrl: string) => {
+        return (
+            <>
+                <div className="relative shrink-0 h-30 w-30 rounded-2xl">
+                    <RxCross2 onClick={() => {
+                        const newPreview = showImagePreview.filter((ImageUrl) => {
+                            return ImageUrl !== imageUrl
+                        })
+                        setImagePreview(newPreview);
+                    }} title="Remove" className="absolute cursor-pointer rounded-[50%] text-white bg-[rgba(0,0,0,0.5)]  top-0 right-0" />
+                    <img className="h-full rounded-2xl w-full object-cover" src={imageUrl} />
+                </div>
+            </>
+        )
+    })
     //get previous chats 
     useEffect(() => {
         async function getPreviousChat() {
@@ -160,6 +198,10 @@ const ChatUI = (props: propsData) => {
                         {gotMessage ? renderMessage : ""}
                     </div>
                 </div>
+                <div className={`${showImagePreview?.length !== 0 ? "flex gap-5 overflow-x-auto items-center h-50 px-5 py-2" : "hidden"} bg-white [&::-webkit-scrollbar]:hidden border-t   border-t-[#ddd]`}>
+
+                    {renderImagePreview?.reverse()}
+                </div>
                 <div className={`flex gap-1 p-2 w-full ${props.isForHome ? "rounded-[0px_0px_20px_20px] border border-[#ddd]" : "border-t border-t-[#ddd]"} items-center`}>
                     <div className=" h-9 w-full flex items-center ">
                         <input ref={inputRef} onKeyDown={(e) => {
@@ -168,7 +210,15 @@ const ChatUI = (props: propsData) => {
                             }
                         }} onChange={handleMessageInput} type="text" className="h-7 focus:outline-0 px-2 w-full rounded-2xl" placeholder="Message..." />
                     </div>
-                    <RiCompassDiscoverFill onClick={handleSendMessage} title="Send" className="cursor-pointer h-9 w-9" />
+
+                    <div className="flex gap-1">
+                        <input ref={ImageInputRef} onChange={handleImageChange} className="hidden" type="file" accept="image/png, image/jpg, image/jpeg" name="image" id="Image" />
+                        <BiImageAdd onClick={handleAddImageClick} title="Send image" className="cursor-pointer text-[#363636] h-9 w-9" />
+                        <button className="bg-[#ffffff] flex rounded-2xl items-center p-1 px-2 lg:border lg:border-[#ddd]">
+                            <RiCompassDiscoverFill onClick={handleSendMessage} title="Send" className="cursor-pointer text-[#c86100] lg:h-7 h-9 w-9 lg:w-7" />
+                            <span className="text-[#222222] hidden lg:flex text-lg font-semibold ">Send</span>
+                        </button>
+                    </div>
                 </div>
             </div >
         </>
