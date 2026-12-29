@@ -1,14 +1,76 @@
+import { useState, useRef, useEffect } from "react";
+import { SlOptionsVertical } from "react-icons/sl";
+
 interface propsData {
     message: string,
+    receiverId?: string,
+    senderId?: string,
+    setSeeMessage?: (val: boolean) => void,
 }
 const ChatSendLine = (props: propsData) => {
+    const SeeMeRef = useRef<HTMLDivElement | null>(null);
+    const [OtherOptions, setOtherOption] = useState<boolean>(false);
+    const [showOption, setShowOption] = useState<boolean>(false);
+    const [deleted, setDeleted] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (SeeMeRef.current) {
+            SeeMeRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [])
+    const handlePointerOver = () => {
+        setOtherOption(true)
+    }
+    const handlePointerOut = () => {
+        setOtherOption(false);
+    }
+
+    //delete task from database .
+    const handleDelete = async () => {
+        const response = await fetch("http://localhost:3000/UnsendChat", {
+            method: "POST",
+            headers: { "Content-type": "application/json" },
+            body: JSON.stringify({
+                message: props.message,
+                senderId: props.senderId,
+                receiverId: props.receiverId
+            })
+        })
+        if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+                const isTrue = true;
+                setDeleted(isTrue);
+                setShowOption(false);
+                if (props.setSeeMessage) {
+                    props.setSeeMessage(false);
+                }
+            }
+        }
+    }
+    const showOptionsdifferent = () => {
+        setShowOption(!showOption);
+    }
+    const seeOptions = (
+        <>
+            <div className="absolute bg-white flex flex-col gap-1 rounded-2xl top-0 right-[10%] z-1000 p-3 border border-[#ddd]">
+                <button onClick={handleDelete} className="cursor-pointer p-1 rounded-[5px] hover:bg-[#ddd]">Delete Card</button>
+                <button className="cursor-pointer p-1 rounded-[5px] hover:bg-[#ddd]">Change Color</button>
+                <button className="cursor-pointer p-1 rounded-[5px] hover:bg-[#ddd]">Edit card</button>
+            </div>
+        </>
+    )
     return (
         <>
-            <div className="w-full flex justify-end gap-1">
-                <div className="p-1 px-2 max-w-90  rounded-[10px_0px_10px_10px] bg-blue-100 ">
+            <div onPointerOver={handlePointerOver}
+                onPointerOut={handlePointerOut} ref={SeeMeRef} className={`relative w-full ${deleted ? "hidden" : "flex"} justify-end gap-1`}>
+                {showOption ? seeOptions : ""}
+                <SlOptionsVertical onClick={showOptionsdifferent} className={`transform transition-all duration-100 flex ease-in-out ${OtherOptions ? "h-6 w-6  p-1" : "h-0 w-0 p-0"} text-[#414141] rounded-[50%] hover:bg-[#ddd] cursor-pointer  mt-2 `} />
+
+                <div
+                    className="p-1 px-2 flex max-w-90 rounded-[0px_10px_10px_10px] bg-blue-100">
                     <p className="text-lg">{props.message}</p>
                 </div>
-                <p className="text-sm"></p>
             </div>
 
         </>

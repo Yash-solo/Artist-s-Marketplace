@@ -78,3 +78,24 @@ export const GetPreviousChat = async(req,res)=>{
         res.status(500).json({message:"Server side Error"});
     }
 }
+
+export const UnsendChat = async(req,res)=>{
+    try {
+        console.log(req.body);
+        const deleteChat = await ChatMessage.deleteOne({
+            $and:[
+                {receiver:req.body.receiverId},
+                {Sender:req.body.senderId},
+                {message:req.body.message}
+            ]
+        })
+        console.log(deleteChat.acknowledged);
+        res.status(200).json({
+            success:true,
+            deleted:deleteChat.acknowledged,
+        })
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({message:"Server side error"})
+    }
+}

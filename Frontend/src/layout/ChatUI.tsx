@@ -16,6 +16,8 @@ interface PreviousChat {
 interface MainMessagingData {
     who: "ME" | "Else",
     message: string,
+    senderId?: string,
+    receiverId?: string,
 }
 interface propsData {
     nextPerson: string,
@@ -103,9 +105,9 @@ const ChatUI = (props: propsData) => {
                 //only render if the message came from another person
                 if (msg.senderId === props.nextPerson) {
                     if (gotMessage) {
-                        setMessage([...gotMessage, { who: "Else", message: msg.message }]);
+                        setMessage([...gotMessage, { who: "Else", senderId: msg.senderId, receiverId: msg.receiverId, message: msg.message }]);
                     } else {
-                        setMessage([{ who: "Else", message: msg.message }])
+                        setMessage([{ who: "Else", senderId: msg.senderId, receiverId: msg.receiverId, message: msg.message }])
                     }
                 }
             })
@@ -122,7 +124,7 @@ const ChatUI = (props: propsData) => {
             return <ChatLine key={nanoid()} message={messageData.message} />
         }
         if (messageData.who === "ME") {
-            return <ChatSendLine key={nanoid()} message={messageData.message} />
+            return <ChatSendLine setSeeMessage={props.setSeeMessage} key={nanoid()} receiverId={messageData.receiverId} senderId={messageData.senderId} message={messageData.message} />
         }
     })
 
@@ -131,7 +133,7 @@ const ChatUI = (props: propsData) => {
             return <ChatLine key={nanoid()} message={messageData.message} />
         }
         if (messageData.receiver === props.nextPerson && messageData.Sender === sender) {
-            return <ChatSendLine key={nanoid()} message={messageData.message} />
+            return <ChatSendLine setSeeMessage={props.setSeeMessage} key={nanoid()} receiverId={messageData.receiver} senderId={messageData.Sender} message={messageData.message} />
         }
     })
 

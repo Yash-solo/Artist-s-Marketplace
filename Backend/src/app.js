@@ -28,6 +28,7 @@ io.on("connection",async(socket)=>{
 
     //send or receive a chat.
     socket.on("/chatMessage",async(data)=>{
+
         const Message = new ChatMessage({
             receiver:data[0].receiver,
             Sender:data[0].sender,
@@ -43,6 +44,7 @@ io.on("connection",async(socket)=>{
         if(receiverId){
             io.to(receiverId).emit("/chatMessage",{
                 senderId:data[0].sender,
+                receiverId:data[0].receiver,
                 message:savedMessage.message
             })
         }
