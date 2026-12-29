@@ -14,7 +14,13 @@ const chatSchema = new mongoose.Schema({
     message:{
         type:String,
         required:true,
-    }
+    },
+    images:[
+        {
+            name:String,
+            URL:String,
+        }
+    ]
     
 },{timestamps:true})
 

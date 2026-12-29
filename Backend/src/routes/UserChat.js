@@ -66,7 +66,7 @@ export const GetPreviousChat = async(req,res)=>{
                     receiver:decoded.id,Sender:secondPerson
                 },
             ]
-        }).sort({createdAt:1}).select(["Sender","receiver","message","createdAt"]);
+        }).sort({createdAt:1}).select(["Sender","receiver","message","createdAt","images"]);
 
         res.status(200).json({
             success:true,

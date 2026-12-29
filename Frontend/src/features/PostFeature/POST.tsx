@@ -71,7 +71,7 @@ const POST = (props: propsdata) => {
                 credentials: "include",
                 body: JSON.stringify([{ message: "checkUser" }])
             })
-            if (response) {
+            if (response.ok) {
                 const data = await response.json();
 
                 const uploadFile = async () => {

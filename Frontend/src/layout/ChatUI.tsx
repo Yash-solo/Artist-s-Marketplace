@@ -13,6 +13,7 @@ interface PreviousChat {
     receiver: string,
     Sender: string,
     cratedAt: string,
+    images?: filePreviewAndSend[],
     message: string,
 }
 interface MainMessagingData {
@@ -20,6 +21,7 @@ interface MainMessagingData {
     message: string,
     senderId?: string,
     receiverId?: string,
+    images?: filePreviewAndSend[],
 }
 interface propsData {
     nextPerson: string,
@@ -29,11 +31,22 @@ interface propsData {
     username: string,
     avatar: string,
 }
+interface takeFileData {
+    FileName: string,
+    preview: string,
+}
+
+interface filePreviewAndSend {
+    name: string,
+    URL: string,
+}
+
 const ChatUI = (props: propsData) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [message, setmessage] = useState<string | null>();
     const ImageInputRef = useRef<HTMLInputElement>(null);
-    const [showImagePreview, setImagePreview] = useState<string[] | null>();
+    const [showImagePreview, setImagePreview] = useState<takeFileData[] | null>([]);
+    const [allImages, setAllImages] = useState<filePreviewAndSend[] | null>();
 
     const [gotMessage, setMessage] = useState<MainMessagingData[] | null>();
     const [previousChat, setPreviousChat] = useState<PreviousChat[] | null>();
@@ -49,35 +62,78 @@ const ChatUI = (props: propsData) => {
             ImageInputRef.current.click();
         }
     }
-    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
             const currentPreview = URL.createObjectURL(file);
+
+            try {
+                const response = await fetch("http://localhost:3000/userVerify", {
+                    method: "POST",
+                    headers: { "Content-type": "application/json" },
+                    credentials: "include",
+                    body: JSON.stringify([{ message: "checkUser" }])
+                })
+                if (response.ok) {
+                    const data = await response.json();
+                    const formdata = new FormData();
+                    formdata.append("file", file);
+                    formdata.append("upload_preset", "Artwork_Preset");
+
+                    fetch(`https://api.cloudinary.com/v1_1/${data.data.cloudinary_name}/image/upload`, {
+                        method: "POST",
+                        body: formdata,
+                    }).then((response) => {
+                        return response.json();
+                    }).then((data) => {
+                        setAllImages((prev) => {
+                            if (prev) {
+                                return [...prev, { name: file.name, URL: data.url }];
+                            } else {
+                                return [{ name: file.name, URL: data.url }];
+                            }
+                        })
+                    })
+                }
+
+            } catch (error) {
+                console.log(error);
+            }
+
             setImagePreview((prev) => {
                 if (prev) {
-                    return [...prev, currentPreview]
+                    return [...prev, { FileName: file.name, preview: currentPreview }]
                 } else {
-                    return [currentPreview]
+                    return [{ FileName: file.name, preview: currentPreview }]
                 }
             });
+
+
         }
     }
 
-    const renderImagePreview = showImagePreview?.map((imageUrl: string) => {
+    const renderImagePreview = showImagePreview?.map((imageUrl: takeFileData) => {
         return (
-            <>
-                <div className="relative shrink-0 h-30 w-30 rounded-2xl">
-                    <RxCross2 onClick={() => {
-                        const newPreview = showImagePreview.filter((ImageUrl) => {
-                            return ImageUrl !== imageUrl
-                        })
-                        setImagePreview(newPreview);
-                    }} title="Remove" className="absolute cursor-pointer rounded-[50%] text-white bg-[rgba(0,0,0,0.5)]  top-0 right-0" />
-                    <img className="h-full rounded-2xl w-full object-cover" src={imageUrl} />
-                </div>
-            </>
+
+            <div key={nanoid()} className="relative shrink-0 h-30 w-30 rounded-2xl">
+                <RxCross2 onClick={() => {
+                    const newPreview = showImagePreview.filter((ImageUrl: takeFileData) => {
+                        return ImageUrl.preview !== imageUrl.preview
+                    })
+                    setImagePreview(newPreview);
+
+                    const newAllImage = allImages?.filter((ImageFile) => {
+                        return ImageFile.name !== imageUrl.FileName
+                    })
+                    setAllImages(newAllImage);
+
+                }} title="Remove" className="absolute cursor-pointer rounded-[50%] text-white bg-[rgba(0,0,0,0.5)]  top-0 right-0" />
+                <img className="h-full rounded-2xl w-full object-cover" src={imageUrl.preview} />
+            </div>
+
         )
     })
+
     //get previous chats 
     useEffect(() => {
         async function getPreviousChat() {
@@ -119,17 +175,42 @@ const ChatUI = (props: propsData) => {
 
         if (message) {
             if (gotMessage) {
-                setMessage([...gotMessage, { who: "ME", message: message }]);
+                if (allImages) {
+                    setMessage([...gotMessage, { who: "ME", images: allImages, message: message }]);
+                } else {
+                    setMessage([...gotMessage, { who: "ME", message: message }]);
+                }
             } else {
-                setMessage([{ who: "ME", message: message }])
+                if (allImages) {
+
+                    setMessage([{ who: "ME", images: allImages, message: message }])
+                } else {
+                    setMessage([{ who: "ME", message: message }])
+                }
             }
         }
 
-        socket.emit("/chatMessage", [{
-            receiver: props.nextPerson,
-            sender: sender,
-            message: message
-        }])
+        if (allImages?.length !== 0) {
+            console.log(allImages);
+        }
+
+        if (allImages?.length === 0) {
+            socket.emit("/chatMessage", [{
+                receiver: props.nextPerson,
+                sender: sender,
+                message: message
+            }])
+        } else {
+            socket.emit("/PicturewithMessage", [{
+                receiver: props.nextPerson,
+                sender: sender,
+                message: message,
+                images: allImages,
+            }])
+            setImagePreview([]);
+            setAllImages([]);
+        }
+
 
         if (inputRef.current) {
             inputRef.current.value = ""
@@ -151,27 +232,38 @@ const ChatUI = (props: propsData) => {
             })
             //first register the person so we can identify the person is online
             socket.emit("/register", sender);
+
+            socket.on("/PicturewithMessage", (msg) => {
+                if (msg.senderId === props.nextPerson) {
+                    if (gotMessage) {
+                        setMessage([...gotMessage, { who: "Else", images: msg.sendedImages, senderId: msg.senderId, receiverId: msg.receiverId, message: msg.message }]);
+                    } else {
+                        setMessage([{ who: "Else", images: msg.sendedImages, senderId: msg.senderId, receiverId: msg.receiverId, message: msg.message }])
+                    }
+                }
+            })
         }
         setMesage();
+
 
     }, [sender, gotMessage, props.nextPerson])
 
 
     const renderMessage = gotMessage?.map((messageData) => {
         if (messageData.who === "Else") {
-            return <ChatLine key={nanoid()} message={messageData.message} />
+            return <ChatLine key={nanoid()} images={messageData?.images} message={messageData.message} />
         }
         if (messageData.who === "ME") {
-            return <ChatSendLine setSeeMessage={props.setSeeMessage} key={nanoid()} receiverId={messageData.receiverId} senderId={messageData.senderId} message={messageData.message} />
+            return <ChatSendLine setSeeMessage={props.setSeeMessage} images={messageData?.images} key={nanoid()} receiverId={messageData.receiverId} senderId={messageData.senderId} message={messageData.message} />
         }
     })
 
     const renderPreviousChat = previousChat?.map((messageData) => {
         if (messageData.Sender === props.nextPerson && messageData.receiver === sender) {
-            return <ChatLine key={nanoid()} message={messageData.message} />
+            return <ChatLine key={nanoid()} images={messageData.images} message={messageData.message} />
         }
         if (messageData.receiver === props.nextPerson && messageData.Sender === sender) {
-            return <ChatSendLine setSeeMessage={props.setSeeMessage} key={nanoid()} receiverId={messageData.receiver} senderId={messageData.Sender} message={messageData.message} />
+            return <ChatSendLine setSeeMessage={props.setSeeMessage} images={messageData.images} key={nanoid()} receiverId={messageData.receiver} senderId={messageData.Sender} message={messageData.message} />
         }
     })
 
@@ -198,7 +290,7 @@ const ChatUI = (props: propsData) => {
                         {gotMessage ? renderMessage : ""}
                     </div>
                 </div>
-                <div className={`${showImagePreview?.length !== 0 ? "flex gap-5 overflow-x-auto items-center h-50 px-5 py-2" : "hidden"} bg-white [&::-webkit-scrollbar]:hidden border-t   border-t-[#ddd]`}>
+                <div className={`${showImagePreview?.length !== 0 ? "flex gap-5 overflow-x-auto items-center h-50 px-5 py-2" : " hidden"} bg-white [&::-webkit-scrollbar]:hidden border-t   border-t-[#ddd]`}>
 
                     {renderImagePreview?.reverse()}
                 </div>

@@ -48,7 +48,27 @@ io.on("connection",async(socket)=>{
                 message:savedMessage.message
             })
         }
+    })
 
+    //if user send image with chat
+    socket.on("/PicturewithMessage",async(data)=>{
+        const Message = new ChatMessage({
+            receiver:data[0].receiver,
+            Sender:data[0].sender,
+            message:data[0].message,
+            images:data[0].images,
+        })
+        const savedMessage = await Message.save();
+        const targetedUser = OnlineUser.get(data[0].receiver);
+        
+        if(targetedUser){
+            io.to(targetedUser).emit("/PicturewithMessage",{
+                senderId:data[0].sender,
+                receiverId:data[0].receiver,
+                message:savedMessage.message,
+                sendedImages:savedMessage.images,
+            })
+        }
     })
 })
 
