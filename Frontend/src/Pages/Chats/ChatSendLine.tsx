@@ -23,6 +23,7 @@ const ChatSendLine = (props: propsData) => {
             SeeMeRef.current.scrollIntoView({ behavior: "smooth" });
         }
     }, [])
+
     const handlePointerOver = () => {
         setOtherOption(true)
     }
