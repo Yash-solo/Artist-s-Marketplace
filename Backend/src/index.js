@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { signIn, getMyprofile,changeUserData,CardInfo,userVerify, ArtworkSave, getRateCards, DeleteCard} from "./controllers/authController.js";
 import { User } from "./models/User.model.js";
 import {GetChatData,GetPreviousChat,UnsendChat} from "./routes/UserChat.js"
+import {sendOfferLogic} from "./controllers/SendOfferLogic.js"
 import { app,server } from "./app.js";
 import "dotenv/config"
 import { DB_Name } from "./constant.js";
@@ -75,6 +76,8 @@ connectDB()
     //send artist data by name;
     app.get("/ArtistDataByName",ArtistDataByName);
 
+    //send offer to any artist
+    app.post("/sendOffer",sendOfferLogic);
 
     //log out from the account 
     app.get("/Logout",(req,res)=>{

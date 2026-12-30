@@ -1,8 +1,11 @@
 import { Button } from "flowbite-react"
-import { useNavigate, useSearchParams } from "react-router-dom"
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 
 const CustomBudget = () => {
     const navigate = useNavigate();
+    const location = useLocation();
+
+
     const [budgetsearchParams] = useSearchParams();
 
     //set budget params
@@ -12,7 +15,7 @@ const CustomBudget = () => {
 
     //handle next btn so user can go threw the next page
     const handleNextBtn = () => {
-        navigate(`/SuggestArtist?${budgetsearchParams.toString()}`);
+        navigate(`/SuggestArtist?${budgetsearchParams.toString()}`, { state: { refFile: location.state?.refFile } });
     }
     return (
         <div className="h-screen font-['Poppins',sans-serif] w-full flex md:py-3 py-25 flex-col gap-10 items-center px-3 justify-center">

@@ -6,7 +6,7 @@ import { useState } from "react";
 const RefNOption = () => {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
-    const [LocalLink, setLink] = useState<string>("");
+    const [LocalLink, setLink] = useState<File | null>();
     const [preferDays, setPreferDays] = useState<string>("");
 
     //handle file input
@@ -15,16 +15,15 @@ const RefNOption = () => {
         if (file) {
             const NewURL = URL.createObjectURL(file);
             console.log(NewURL);
-            setLink(NewURL);
+            setLink(file);
         }
     }
 
     //handle next input button
     const handleNextBtn = () => {
-        searchParams.set("ReferencePic", LocalLink);//set local link
         searchParams.set("PreferDays", preferDays);//set prefer days
 
-        navigate(`/GetCustomBudget?${searchParams.toString()}`);//navigate with params
+        navigate(`/GetCustomBudget?${searchParams.toString()}`, { state: { refFile: LocalLink } });//navigate with params
     }
     return (
         <>

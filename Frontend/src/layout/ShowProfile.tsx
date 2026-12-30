@@ -8,7 +8,7 @@ import ChatUI from "./ChatUI";
 
 interface propsData {
     name: string | undefined,
-    userId: string,
+    userId?: string,
     username: string | undefined,
     isSuggest?: boolean,
     setProfileshow?: (val: boolean) => void

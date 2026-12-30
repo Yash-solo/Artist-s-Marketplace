@@ -1,5 +1,6 @@
-import { useSearchParams } from "react-router-dom"
+import { useLocation, useSearchParams } from "react-router-dom"
 import { useEffect, useState } from "react";
+import { nanoid } from "nanoid";
 import ShowProfile from "../../layout/ShowProfile.tsx";
 import SuggestCard from "../../features/SuggestArtistCard/SuggestCard.tsx";
 interface userData {
@@ -31,6 +32,9 @@ interface showProfileData {
 }
 const SuggestArtist = () => {
     const [suggestAritstParams] = useSearchParams();
+
+    const location = useLocation();
+
     const [StateData, setStateData] = useState<RequestData>();
     const [SeeProfile, setProfile] = useState<boolean>(false);
     const [ShowProfileData, setProfileData] = useState<showProfileData>({
@@ -59,19 +63,19 @@ const SuggestArtist = () => {
     }, [suggestAritstParams])
 
     const AllConditionArt = StateData?.ArtistAcAll?.map((artist) => {
-        return <SuggestCard username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
+        return <SuggestCard key={nanoid()} refFile={location.state?.refFile} username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
     })
 
     const ArtistinBudget = StateData?.BudgetArtist?.map((artist) => {
-        return <SuggestCard username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
+        return <SuggestCard key={nanoid()} refFile={location.state?.refFile} username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
     })
 
     const ArtistInStyle = StateData?.StyleArtists?.map((artist) => {
-        return <SuggestCard username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
+        return <SuggestCard key={nanoid()} refFile={location.state?.refFile} username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
     })
 
     const ArtistAcPageSize = StateData?.ArtistAcPage?.map((artist) => {
-        return <SuggestCard username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
+        return <SuggestCard key={nanoid()} refFile={location.state?.refFile} username={artist.username ? artist.username : ""} setProfileData={setProfileData} setShowProfile={setProfile} Name={artist.name} avatar={artist.avatar} />
     })
     return (
         <>

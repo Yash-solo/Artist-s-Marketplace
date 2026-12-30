@@ -79,12 +79,12 @@ const ChatSendLine = (props: propsData) => {
                 onPointerOut={handlePointerOut} ref={SeeMeRef} className={`relative w-full ${deleted ? "hidden" : "flex"} justify-end gap-1`}>
                 {showOption ? seeOptions : ""}
                 <SlOptionsVertical onClick={showOptionsdifferent} className={`transform transition-all duration-100 flex ease-in-out ${OtherOptions ? "h-6 w-6  p-1" : "h-0 w-0 p-0"} text-[#414141] rounded-[50%] hover:bg-[#ddd] cursor-pointer  mt-2 `} />
-                <div className="p-1 bg-blue-100 rounded-[20px_0px_20px_20px]">
-                    <div className={`${props.images?.length === 0 ? "hidden" : "grid"} grid-cols-2 gap-2 lg:grid-cols-4`}>
+                <div className="p-1 bg-amber-700 rounded-[20px_0px_20px_20px]">
+                    <div className={`${props.images?.length === 0 ? "hidden" : "grid"} grid-cols-2 gap-2 p-1 lg:grid-cols-4`}>
                         {renderSendedImages}
                     </div>
                     <div
-                        className="p-1 px-2 flex max-w-90 rounded-[0px_10px_10px_10px] bg-blue-100">
+                        className="p-1 px-2 flex text-white max-w-90 rounded-[0px_10px_10px_10px]">
                         <p className="text-lg">{props.message}</p>
                     </div>
                 </div>
