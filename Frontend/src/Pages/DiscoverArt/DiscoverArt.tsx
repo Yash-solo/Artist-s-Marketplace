@@ -13,7 +13,7 @@ interface userDataType {
 }
 const DiscoverArt = () => {
     const [searchparams] = useSearchParams();
-    const [SearchArtName, setArtNameList] = useState<string[]>([""]);
+    const [SearchArtName, setArtNameList] = useState<string[] | null>();
     const [SearchUserList, setUserList] = useState<userDataType[]>([]);
 
     const debounce = <Args extends unknown[], Return>(fn: (...args: Args) => Return, delay: number) => {
@@ -40,7 +40,8 @@ const DiscoverArt = () => {
                 const ArtworksData = data.Artworks;
                 const artistData = data.Artists;
                 //set values 
-                setArtNameList(ArtworksData);
+
+                setArtNameList([...new Set(ArtworksData)] as string[]);
                 setUserList(artistData);
 
             }
@@ -67,7 +68,7 @@ const DiscoverArt = () => {
 
     //for handling art name so user can search
 
-    const renderArtOptions = SearchArtName.map((title: string) => {
+    const renderArtOptions = SearchArtName?.map((title: string) => {
         return <ShowOption key={nanoid()} SearchArtName={title} />
     })
 
@@ -157,7 +158,7 @@ const DiscoverArt = () => {
 
                 {/* Show Search */}
                 <div className="  px-2 flex items-center justify-around">
-                    {SearchUserList.length !== 0 || SearchArtName.length !== 0 ? showSearch : ""}
+                    {SearchUserList.length !== 0 || SearchArtName?.length !== 0 ? showSearch : ""}
                 </div>
             </div>
 

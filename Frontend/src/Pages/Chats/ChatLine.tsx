@@ -29,7 +29,7 @@ const ChatLine = (props: propsData) => {
     })
     return (
         <>
-            <div ref={SeeMeRef} className={`relative w-full flex gap-1`}>
+            <div ref={SeeMeRef} className={`relative w-full ${props.isOffer ? "flex-col" : "flex-row"} flex gap-1`}>
                 <div className={`p-1 ${props.isOffer ? "bg-[linear-gradient(45deg,#bb1900,#fd6f01,#ffb000)]" : "bg-[#ddd]"} rounded-[0px_20px_20px_20px] `}>
                     {props.isOffer ? <h1 className="text-lg text-white font-semibold p-1 font-[cursive]">Offer</h1> : ""}
                     <div className={`${props.images?.length === 0 ? "hidden" : "grid"} ${props.isOffer ? "lg:grid-cols-1 w-36" : "lg:grid-cols-3"} ${(props.images?.length !== undefined && props.images?.length <= 3 && props.isOffer !== true) ? "lg:grid-cols-3" : ""}  p-3  rounded-2xl bg-[rgba(0,0,0,0.4)] `}>
@@ -39,7 +39,15 @@ const ChatLine = (props: propsData) => {
                         <p className={`${props.isOffer ? "text-white font-[cursive]" : "text-black"} text-lg`}>{props.message}</p>
                     </div>
                 </div>
-            </div>
+                {props.isOffer ? < div className="flex gap-2">
+                    <button onClick={() => {
+                        alert("Offer Rejected");
+                    }} className="p-2 text-red-700 rounded-2xl font-semibold cursor-pointer px-4 text-lg bg-[#cdcdcd]">Reject</button>
+                    <button onClick={() => {
+                        alert("Offer accepted");
+                    }} className="p-2 text-white rounded-2xl font-semibold cursor-pointer px-4 text-lg bg-[#ba5d00]">Accept</button>
+                </div> : ""}
+            </div >
 
 
 
