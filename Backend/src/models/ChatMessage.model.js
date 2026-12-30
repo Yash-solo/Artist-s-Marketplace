@@ -11,6 +11,10 @@ const chatSchema = new mongoose.Schema({
         ref:"User",
         required:true,
     },
+    isOffer:{
+        type:Boolean,
+        required:false,
+    },
     message:{
         type:String,
         required:true,

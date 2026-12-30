@@ -9,6 +9,7 @@ interface propsData {
     images?: filePreviewAndSend[],
     message: string,
     receiverId?: string,
+    isOffer?: boolean,
     senderId?: string,
     setSeeMessage?: (val: boolean) => void,
 }

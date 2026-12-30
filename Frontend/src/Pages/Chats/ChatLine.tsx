@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react"
 interface propsData {
     images?: filePreviewAndSend[],
     message: string,
+    isOffer?: boolean,
 }
 interface filePreviewAndSend {
     name: string,
@@ -29,15 +30,21 @@ const ChatLine = (props: propsData) => {
     return (
         <>
             <div ref={SeeMeRef} className={`relative w-full flex gap-1`}>
-                <div className="p-1 bg-[#ddd] rounded-[0px_20px_20px_20px]">
-                    <div className={`${props.images?.length === 0 ? "hidden" : "grid"} grid-cols-3 lg:grid-cols-5`}>
+                <div className={`p-1 ${props.isOffer ? "bg-[linear-gradient(45deg,#bb1900,#fd6f01,#ffb000)]" : "bg-[#ddd]"} rounded-[0px_20px_20px_20px] `}>
+                    {props.isOffer ? <h1 className="text-lg text-white font-semibold p-1 font-[cursive]">Offer</h1> : ""}
+                    <div className={`${props.images?.length === 0 ? "hidden" : "grid"} ${props.isOffer ? "lg:grid-cols-1 w-36" : "lg:grid-cols-3"} ${(props.images?.length !== undefined && props.images?.length <= 3 && props.isOffer !== true) ? "lg:grid-cols-3" : ""}  p-3  rounded-2xl bg-[rgba(0,0,0,0.4)] `}>
                         {renderSendedImages}
                     </div>
-                    <div className="p-1 px-2 max-w-90 rounded-[0px_10px_10px_10px] bg-[#ddd] ">
-                        <p className="text-lg">{props.message}</p>
+                    <div className="p-1 px-2 max-w-90 lg:max-w-120 rounded-[0px_10px_10px_10px] ">
+                        <p className={`${props.isOffer ? "text-white font-[cursive]" : "text-black"} text-lg`}>{props.message}</p>
                     </div>
                 </div>
             </div>
+
+
+
+
+
 
         </>
     )

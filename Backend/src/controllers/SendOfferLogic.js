@@ -2,7 +2,10 @@ import { ChatMessage } from "../models/ChatMessage.model.js";
 import jwt from 'jsonwebtoken';
 import { User } from "../models/User.model.js";
 
+
+
 export const sendOfferLogic = async(req,res)=>{
+    const message = `Hey ${req.body.nextPersonName}! Your Art style is amazing.Are you currently taking custom orders? I'd love to get a custom [type of sketch, e.g., pencil portrait] made. Let me know your rates and availability so I have shared the reference picture!`;
     console.log("here is data:- ",req.body);
 
     const token = req.cookies.User_Token;
@@ -16,7 +19,8 @@ export const sendOfferLogic = async(req,res)=>{
         const newChat = new ChatMessage({
             receiver:SecondPersonID,
             Sender:userId,
-            message:req.body.message,
+            isOffer:true,
+            message:message,
             images:[{name:"Reference photo",URL:req.body.refImage}]
         })
 

@@ -12,6 +12,7 @@ interface PreviousChat {
     _id: string,
     receiver: string,
     Sender: string,
+    isOffer?: boolean,
     cratedAt: string,
     images?: filePreviewAndSend[],
     message: string,
@@ -260,10 +261,10 @@ const ChatUI = (props: propsData) => {
 
     const renderPreviousChat = previousChat?.map((messageData) => {
         if (messageData.Sender === props.nextPerson && messageData.receiver === sender) {
-            return <ChatLine key={nanoid()} images={messageData.images} message={messageData.message} />
+            return <ChatLine key={nanoid()} isOffer={messageData.isOffer} images={messageData.images} message={messageData.message} />
         }
         if (messageData.receiver === props.nextPerson && messageData.Sender === sender) {
-            return <ChatSendLine setSeeMessage={props.setSeeMessage} images={messageData.images} key={nanoid()} receiverId={messageData.receiver} senderId={messageData.Sender} message={messageData.message} />
+            return <ChatSendLine isOffer={messageData.isOffer} setSeeMessage={props.setSeeMessage} images={messageData.images} key={nanoid()} receiverId={messageData.receiver} senderId={messageData.Sender} message={messageData.message} />
         }
     })
 
