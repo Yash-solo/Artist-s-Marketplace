@@ -32,10 +32,10 @@ const ChatLine = (props: propsData) => {
     return (
         <>
             <div ref={SeeMeRef} className={`relative w-full  items-end flex gap-2`}>
-                <div className="h-5 w-5 lg:h-6 lg:w-6 overflow-hidden rounded-[50%]">
-                    <img className="h-full w-full object-fit" src={props.nextuserAvatar} />
+                <div className="h-5 shink-0 w-5 lg:h-6 lg:w-6 overflow-hidden rounded-[50%]">
+                    <img className="h-full shrink-0 w-full object-fit" src={props.nextuserAvatar} />
                 </div>
-                <div className={`relative max-w-80 lg:max-w-110 flex p-2 rounded-3xl shadow-[3px_3px_3px_rgba(0,0,0,0.5)] ${props.isOffer ? "bg-[linear-gradient(45deg,#bb1900,#fd6f01,#ffb000)]" : "bg-[#cccccc]"}  flex-col`}>
+                <div className={`relative min-w-70 max-w-80 lg:max-w-110 flex p-2 rounded-3xl shadow-[3px_3px_3px_rgba(0,0,0,0.5)] ${props.isOffer ? "bg-[linear-gradient(45deg,#bb1900,#fd6f01,#ffb000)]" : "bg-[#cccccc]"}  flex-col`}>
                     {props.isOffer ? <h1 className="text-lg text-white font-semibold p-1 font-[cursive]">Offer</h1> : ""}
                     <h1 className={`${props.isOffer ? "text-white" : "text-black"} text-sm w-full`}>{props.senderName}</h1>
                     <div className={` grid-cols-1 m-2 bg-[rgba(0,0,0,0.3)] overflow-hidden gap-1 rounded-2xl md:grid-cols-2 lg:grid-cols-2 ${props.images?.length === 0 ? "hidden" : "grid"}`}>
