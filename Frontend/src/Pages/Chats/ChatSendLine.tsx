@@ -5,11 +5,19 @@ interface filePreviewAndSend {
     name: string,
     URL: string,
 }
+interface DeleteChat {
+    senderId: string,
+    _id?: string,
+    receiver: string,
+    message: string,
+}
 interface propsData {
+    setDeleteChat: (val: DeleteChat) => void,
     images?: filePreviewAndSend[],
     message: string,
     receiverId?: string,
     senderName?: string,
+    id?: string,
     isOffer?: boolean,
     senderAvatar?: string,
     createdAt?: string,
@@ -23,9 +31,12 @@ const ChatSendLine = (props: propsData) => {
     const [deleted, setDeleted] = useState<boolean>(false);
 
     useEffect(() => {
-        if (SeeMeRef.current) {
-            SeeMeRef.current.scrollIntoView({ behavior: "smooth" });
+        const scrollFn = () => {
+            if (SeeMeRef.current) {
+                SeeMeRef.current.scrollIntoView({ behavior: "smooth" });
+            }
         }
+        scrollFn();
     }, [])
 
     const handlePointerOver = () => {
@@ -56,13 +67,23 @@ const ChatSendLine = (props: propsData) => {
         })
         if (response.ok) {
             const data = await response.json();
-            if (data.success) {
+            if (data.success && props.senderId && props.receiverId) {
                 const isTrue = true;
-                setDeleted(isTrue);
-                setShowOption(false);
-                if (props.setSeeMessage) {
-                    props.setSeeMessage(false);
+                if (props.id) {
+                    props.setDeleteChat({
+                        senderId: props.senderId,
+                        _id: props.id,
+                        receiver: props.receiverId,
+                        message: props.message,
+                    });
+                } else {
+                    props.setDeleteChat({
+                        senderId: props.senderId,
+                        receiver: props.receiverId,
+                        message: props.message,
+                    });
                 }
+                setDeleted(isTrue);
             }
         }
     }

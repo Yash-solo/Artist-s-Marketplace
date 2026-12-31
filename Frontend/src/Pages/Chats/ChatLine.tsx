@@ -16,10 +16,12 @@ const ChatLine = (props: propsData) => {
     const SeeMeRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
-
-        if (SeeMeRef.current) {
-            SeeMeRef.current.scrollIntoView({ behavior: "smooth" });
+        const scrollFn = () => {
+            if (SeeMeRef.current) {
+                SeeMeRef.current.scrollIntoView({ behavior: "smooth" });
+            }
         }
+        scrollFn();
     }, [])
 
     const renderSendedImages = props.images?.map((imageData) => {
