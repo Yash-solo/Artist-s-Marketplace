@@ -196,10 +196,6 @@ const ChatUI = (props: propsData) => {
             }
         }
 
-        if (allImages?.length !== 0) {
-            console.log(allImages);
-        }
-
         if (allImages?.length === 0) {
             socket.emit("/chatMessage", [{
                 receiver: props.nextPerson,
@@ -258,7 +254,6 @@ const ChatUI = (props: propsData) => {
 
 
     const renderMessage = gotMessage?.map((messageData) => {
-        console.log(messageData);
         if (messageData.who === "Else") {
             return <ChatLine key={nanoid()} images={messageData?.images} senderName={props.name} nextuserAvatar={props.avatar} message={messageData.message} />
         }

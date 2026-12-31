@@ -13,8 +13,6 @@ const RefNOption = () => {
     const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
-            const NewURL = URL.createObjectURL(file);
-            console.log(NewURL);
             setLink(file);
         }
     }

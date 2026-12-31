@@ -15,7 +15,6 @@ interface setProfileData {
     username: string,
 }
 const SuggestCard = (props: propsData) => {
-    const [isURL, setURL] = useState<string | null>();
     const [isLoad, setLoad] = useState<boolean>(false);
     const offerRef = useRef<HTMLButtonElement>(null);
 
@@ -58,7 +57,7 @@ const SuggestCard = (props: propsData) => {
                 body: formdata
             }).then(async (response) => await response.json()).then(async (data) => {
                 const newURL = data.url;
-                setURL(newURL);
+
                 if (newURL) {
                     const response = await fetch("http://localhost:3000/sendOffer", {
                         method: "POST",
@@ -67,7 +66,7 @@ const SuggestCard = (props: propsData) => {
                         body: JSON.stringify({
                             nextPersonName: props.Name,
                             nextPersonUsername: props.username,
-                            refImage: isURL,
+                            refImage: data.url,
                         })
                     })
                     if (response.ok) {
@@ -84,7 +83,7 @@ const SuggestCard = (props: propsData) => {
                         setLoad(false);
                     }
                 } else {
-                    alert("isURL is null sorry");
+                    alert("not getting URL");
                     setLoad(false);
                 }
             })

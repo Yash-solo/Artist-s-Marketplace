@@ -37,7 +37,6 @@ const ChatSendLine = (props: propsData) => {
 
 
     const renderSendedImages = props.images?.map((imageData) => {
-        console.log(props.senderAvatar);
         return (
             <div key={nanoid()} className="h-30 w-30 rounded-2xl">
                 <img className="h-full object-cover w-full rounded-2xl" src={imageData.URL} alt="" />
@@ -92,7 +91,7 @@ const ChatSendLine = (props: propsData) => {
                     </div>
                     <p className={`${props.isOffer ? " font-[cursive]" : ""} p-1 text-white text-md`}>{props.message}</p>
                     <p className="w-full text-end text-[9px] text-white py-1 px-1">{props.createdAt}</p>
-                    <div className="w-9 h-3 bg-[#b74f09] absolute bottom-0 -right-2 [clip-path:polygon(50%_0%,0%_100%,100%_100%)] -z-5"></div>
+                    <div className={`w-9 h-3 ${props.isOffer ? "bg-[#fd6f01]" : "bg-[#b74f09]"} absolute bottom-0 -right-2 [clip-path:polygon(50%_0%,0%_100%,100%_100%)] -z-5`}></div>
                 </div>
                 <div className="h-5 w-5 lg:h-6 lg:w-6 overflow-hidden rounded-[50%]">
                     <img className="h-full w-full object-fit" src={props.senderAvatar} />
