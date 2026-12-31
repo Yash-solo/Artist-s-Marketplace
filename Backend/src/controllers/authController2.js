@@ -216,6 +216,7 @@ export const SuggestArtists = async(req,res)=>{
 export const senderInfo = async(req,res)=>{
     try {
         const token = req.cookies.User_Token;
+
         if(!token){
             return res.status(401).json({message:"Please login first"});
         }
@@ -224,7 +225,9 @@ export const senderInfo = async(req,res)=>{
         if(!decode){
             return res.status(401).json({message:"Unauthorized token"})
         }
+        const senderData = await User.findOne({_id:decode.id}).select(["avatar","name"])
         res.status(200).json({
+            otherData:senderData,
             sender: decode.id,
             success:true,
         })

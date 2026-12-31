@@ -4,6 +4,9 @@ interface propsData {
     images?: filePreviewAndSend[],
     message: string,
     isOffer?: boolean,
+    senderName?: string,
+    createdAt?: string,
+    nextuserAvatar?: string,
 }
 interface filePreviewAndSend {
     name: string,
@@ -13,6 +16,7 @@ const ChatLine = (props: propsData) => {
     const SeeMeRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
+
         if (SeeMeRef.current) {
             SeeMeRef.current.scrollIntoView({ behavior: "smooth" });
         }
@@ -20,24 +24,26 @@ const ChatLine = (props: propsData) => {
 
     const renderSendedImages = props.images?.map((imageData) => {
         return (
-
-            <div key={nanoid()} className="h-30 w-30 rounded-2xl">
-                <img className="h-full object-cover w-full rounded-2xl" src={imageData.URL} alt="" />
+            <div key={nanoid()} className="w-45 md:w-50 lg:w-50 overflow-hidden max-h-45">
+                <img className="Object-contain h-50 w-full" src={imageData.URL} alt={imageData.name} />
             </div>
-
         )
     })
     return (
         <>
-            <div ref={SeeMeRef} className={`relative w-full ${props.isOffer ? "flex-col" : "flex-row"} flex gap-1`}>
-                <div className={`p-1 ${props.isOffer ? "bg-[linear-gradient(45deg,#bb1900,#fd6f01,#ffb000)]" : "bg-[#ddd]"} rounded-[0px_20px_20px_20px] `}>
+            <div ref={SeeMeRef} className={`relative w-full ${props.isOffer ? "flex-col" : "flex-row"} items-end flex gap-2`}>
+                <div className="h-5 w-5 lg:h-6 lg:w-6 overflow-hidden rounded-[50%]">
+                    <img className="h-full w-full object-fit" src={props.nextuserAvatar} />
+                </div>
+                <div className={`relative max-w-80 lg:max-w-110 flex p-2 rounded-3xl shadow-[3px_3px_3px_rgba(0,0,0,0.5)] ${props.isOffer ? "bg-[linear-gradient(45deg,#bb1900,#fd6f01,#ffb000)]" : "bg-[#cccccc]"}  flex-col`}>
                     {props.isOffer ? <h1 className="text-lg text-white font-semibold p-1 font-[cursive]">Offer</h1> : ""}
-                    <div className={`${props.images?.length === 0 ? "hidden" : "grid"} ${props.isOffer ? "lg:grid-cols-1 w-36" : "lg:grid-cols-3"} ${(props.images?.length !== undefined && props.images?.length <= 3 && props.isOffer !== true) ? "lg:grid-cols-3" : ""}  p-3  rounded-2xl bg-[rgba(0,0,0,0.4)] `}>
+                    <h1 className="text-sm w-full">{props.senderName}</h1>
+                    <div className={` grid-cols-1 bg-[rgba(0,0,0,0.3)] overflow-hidden gap-1 rounded-2xl md:grid-cols-2 lg:grid-cols-2 ${props.images?.length === 0 ? "hidden" : "grid"}`}>
                         {renderSendedImages}
                     </div>
-                    <div className="p-1 px-2 max-w-90 lg:max-w-120 rounded-[0px_10px_10px_10px] ">
-                        <p className={`${props.isOffer ? "text-white font-[cursive]" : "text-black"} text-lg`}>{props.message}</p>
-                    </div>
+                    <p className={`${props.isOffer ? "text-white font-[cursive]" : "text-black"} p-1 text-md`}>{props.message}</p>
+                    <p className="w-full text-end text-[9px] py-1 px-1">{props.createdAt}</p>
+                    <div className="w-9 h-3 bg-[#cccccc]  absolute bottom-0 -left-2 [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"></div>
                 </div>
                 {props.isOffer ? < div className="flex gap-2">
                     <button onClick={() => {
@@ -48,8 +54,6 @@ const ChatLine = (props: propsData) => {
                     }} className="p-2 text-white rounded-2xl font-semibold cursor-pointer px-4 text-lg bg-[#ba5d00]">Accept</button>
                 </div> : ""}
             </div >
-
-
 
 
 

@@ -13,7 +13,7 @@ interface PreviousChat {
     receiver: string,
     Sender: string,
     isOffer?: boolean,
-    cratedAt: string,
+    createdAt: string,
     images?: filePreviewAndSend[],
     message: string,
 }
@@ -41,14 +41,17 @@ interface filePreviewAndSend {
     name: string,
     URL: string,
 }
-
+interface senderData {
+    name: string,
+    avatar: string
+}
 const ChatUI = (props: propsData) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [message, setmessage] = useState<string | null>();
     const ImageInputRef = useRef<HTMLInputElement>(null);
     const [showImagePreview, setImagePreview] = useState<takeFileData[] | null>([]);
     const [allImages, setAllImages] = useState<filePreviewAndSend[] | null>();
-
+    const [senderData, setSenderData] = useState<senderData | null>();
     const [gotMessage, setMessage] = useState<MainMessagingData[] | null>();
     const [previousChat, setPreviousChat] = useState<PreviousChat[] | null>();
 
@@ -165,6 +168,8 @@ const ChatUI = (props: propsData) => {
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
+                    const senderdata = data.otherData;
+                    setSenderData(senderdata);
                     setSender(data.sender);
                 }
             }
@@ -250,21 +255,24 @@ const ChatUI = (props: propsData) => {
     }, [sender, gotMessage, props.nextPerson])
 
 
+
+
     const renderMessage = gotMessage?.map((messageData) => {
+        console.log(messageData);
         if (messageData.who === "Else") {
-            return <ChatLine key={nanoid()} images={messageData?.images} message={messageData.message} />
+            return <ChatLine key={nanoid()} images={messageData?.images} senderName={props.name} nextuserAvatar={props.avatar} message={messageData.message} />
         }
         if (messageData.who === "ME") {
-            return <ChatSendLine setSeeMessage={props.setSeeMessage} images={messageData?.images} key={nanoid()} receiverId={messageData.receiverId} senderId={messageData.senderId} message={messageData.message} />
+            return <ChatSendLine setSeeMessage={props.setSeeMessage} senderAvatar={senderData?.avatar} senderName={senderData?.name} images={messageData?.images} key={nanoid()} receiverId={messageData.receiverId} senderId={messageData.senderId} message={messageData.message} />
         }
     })
 
     const renderPreviousChat = previousChat?.map((messageData) => {
         if (messageData.Sender === props.nextPerson && messageData.receiver === sender) {
-            return <ChatLine key={nanoid()} isOffer={messageData.isOffer} images={messageData.images} message={messageData.message} />
+            return <ChatLine key={nanoid()} createdAt={messageData.createdAt} senderName={props.name} nextuserAvatar={props.avatar} isOffer={messageData.isOffer} images={messageData.images} message={messageData.message} />
         }
         if (messageData.receiver === props.nextPerson && messageData.Sender === sender) {
-            return <ChatSendLine isOffer={messageData.isOffer} setSeeMessage={props.setSeeMessage} images={messageData.images} key={nanoid()} receiverId={messageData.receiver} senderId={messageData.Sender} message={messageData.message} />
+            return <ChatSendLine isOffer={messageData.isOffer} createdAt={messageData.createdAt} senderAvatar={senderData?.avatar} senderName={senderData?.name} setSeeMessage={props.setSeeMessage} images={messageData.images} key={nanoid()} receiverId={messageData.receiver} senderId={messageData.Sender} message={messageData.message} />
         }
     })
 
@@ -314,6 +322,7 @@ const ChatUI = (props: propsData) => {
                     </div>
                 </div>
             </div >
+
         </>
     )
 }
