@@ -110,8 +110,8 @@ export const DeleteALLChats = async(req,res)=>{
 
         const deleteAllChats = await ChatMessage.deleteMany({
             $or:[
-                {Sender:req.body,receiver:decodedtoken.id},
-                {receiver:decodedtoken.id , Sender:req.body}
+                {Sender:req.body , receiver:decodedtoken.id},
+                {Sender:decodedtoken.id , receiver:req.body}
             ]
         })
         

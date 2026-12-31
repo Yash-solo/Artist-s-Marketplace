@@ -218,6 +218,16 @@ const ChatUI = (props: propsData) => {
             }
         }
 
+        //send only photos if we get only photos
+        if (allImages?.length !== 0 && message?.length === 0) {
+            socket.emit("/PicturewithMessage", [{
+                receiver: props.nextPerson,
+                sender: sender,
+                images: allImages,
+            }])
+        }
+
+
         if (allImages?.length === 0) {
             socket.emit("/chatMessage", [{
                 receiver: props.nextPerson,
