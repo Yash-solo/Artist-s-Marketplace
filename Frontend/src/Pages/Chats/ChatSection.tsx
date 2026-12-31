@@ -1,7 +1,9 @@
+
 import ChatDiv from "./ChatDiv"
 import { nanoid } from "nanoid"
 interface propsData {
     chatUsers: chatUserData[],
+    setDeletedDiv: (val: string) => void,
     handleClickONChat: (id: string) => void,
     setChatting: (val: boolean) => void
 }
@@ -13,9 +15,8 @@ interface chatUserData {
 }
 const ChatSection = (props: propsData) => {
 
-
     const renderChatUsers = props.chatUsers?.map((user) => {
-        return <ChatDiv handleClickONChat={props.handleClickONChat} key={nanoid()} setChatting={props.setChatting} id={user._id} username={user.username} name={user.name} avatar={user.avatar} />
+        return <ChatDiv setDeletedDiv={props.setDeletedDiv} handleClickONChat={props.handleClickONChat} key={nanoid()} setChatting={props.setChatting} id={user._id} username={user.username} name={user.name} avatar={user.avatar} />
     })
 
     return (

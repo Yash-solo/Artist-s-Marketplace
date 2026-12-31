@@ -12,10 +12,27 @@ interface chatUserData {
     name: string,
     avatar: string
 }
+
 const Chat = (props: propsData) => {
+    const [deletedDiv, setDeletedDiv] = useState<string | null>();
     const [isChatting, setChatting] = useState<boolean>(false);
     const [chatUsers, setChatUsers] = useState<chatUserData[] | null>();
     const [whichChat, setWhichChat] = useState<chatUserData[]>()
+
+    //delete chat div from render 
+    useEffect(() => {
+        const deleteDiv = () => {
+            if (!deleteDiv) return
+
+            setChatUsers((prevChatUsers) => {
+                return prevChatUsers?.filter((chatUser) => {
+                    return chatUser._id !== deletedDiv;
+                })
+            });
+        }
+        deleteDiv();
+    }, [deletedDiv]);
+
     useEffect(() => {
         async function getChats() {
             const response = await fetch("http://localhost:3000/GetChatDATA", {
@@ -52,7 +69,7 @@ const Chat = (props: propsData) => {
         <>
             <div className={`w-full ${props.isForHome ? "h-auto" : "h-screen"} flex items-center gap-1`}>
                 <div className={`h-screen  ${props.isForHome ? "" : "border-r-[#ddd] border-r"} lg:w-120 w-full overflow-y-auto chatSection flex flex-col`}>
-                    {chatUsers ? <ChatSection key={nanoid()} handleClickONChat={handleClickOnChat} chatUsers={chatUsers} setChatting={setChatting} /> : ""}
+                    {chatUsers ? <ChatSection setDeletedDiv={setDeletedDiv} key={nanoid()} handleClickONChat={handleClickOnChat} chatUsers={chatUsers} setChatting={setChatting} /> : ""}
                 </div>
                 <div className={` ${props.isForHome ? "" : "lg:w-full lg:h-full lg:flex lg:p-5"}`}>
                     {isChatting ? seeChat : <>

@@ -99,3 +99,31 @@ export const UnsendChat = async(req,res)=>{
         res.status(500).json({message:"Server side error"})
     }
 }
+
+export const DeleteALLChats = async(req,res)=>{
+    try {
+        const token = req.cookies.User_Token;
+        if(!token)return res.status(401).json({message:"Unauthorized token"});
+
+        const decodedtoken = jwt.verify(token,process.env.SECRET_KEY);
+        if(!decodedtoken) return res.status(401).json({message:"Unauthorized token"});
+
+        const deleteAllChats = await ChatMessage.deleteMany({
+            $or:[
+                {Sender:req.body,receiver:decodedtoken.id},
+                {receiver:decodedtoken.id , Sender:req.body}
+            ]
+        })
+        
+        if(deleteAllChats.acknowledged){
+            res.status(200).json({
+                success:true,
+                message:"All chats deleted successfully !"
+            })
+        }
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({message:"Server side error"});
+    }
+}

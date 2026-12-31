@@ -2,7 +2,7 @@ import { connectDB } from "./database/db.js";
 import mongoose from 'mongoose';
 import { signIn, getMyprofile,changeUserData,CardInfo,userVerify, ArtworkSave, getRateCards, DeleteCard} from "./controllers/authController.js";
 import { User } from "./models/User.model.js";
-import {GetChatData,GetPreviousChat,UnsendChat} from "./routes/UserChat.js"
+import {GetChatData,GetPreviousChat,UnsendChat,DeleteALLChats} from "./routes/UserChat.js"
 import {sendOfferLogic} from "./controllers/SendOfferLogic.js"
 import { app,server } from "./app.js";
 import "dotenv/config"
@@ -78,6 +78,9 @@ connectDB()
 
     //send offer to any artist
     app.post("/sendOffer",sendOfferLogic);
+
+    //for deleting chats for all/everyone
+    app.post("/DeleteChatALL",DeleteALLChats);
 
     //log out from the account 
     app.get("/Logout",(req,res)=>{

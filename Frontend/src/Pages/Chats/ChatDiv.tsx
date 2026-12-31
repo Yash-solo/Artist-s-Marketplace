@@ -4,6 +4,7 @@ interface propsData {
     username: string,
     handleClickONChat: (id: string) => void,
     name: string,
+    setDeletedDiv: (val: string) => void,
     id: string,
     avatar: string,
     setChatting: (val: boolean) => void,
@@ -15,8 +16,24 @@ const ChatDiv = (props: propsData) => {
         props.handleClickONChat(props.id)
     }
 
-    const handleDelete = () => {
-        setShowOption(!showOption);
+    const handleDelete = async () => {
+        try {
+            const response = await fetch("http://localhost:3000/DeleteChatALL", {
+                method: "POST",
+                credentials: "include",
+                headers: { "Content-type": "application/json" },
+                body: JSON.stringify([props.id])
+            })
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    alert(data.message);
+                    props.setDeletedDiv(props.id);
+                }
+            }
+        } catch (error) {
+            console.log(error);
+        }
     }
     const seeOptions = (
         <>
