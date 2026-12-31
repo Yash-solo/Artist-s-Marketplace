@@ -19,7 +19,7 @@ interface PreviousChat {
 }
 interface MainMessagingData {
     who: "ME" | "Else",
-    message: string,
+    message?: string,
     senderId?: string,
     receiverId?: string,
     images?: filePreviewAndSend[],
@@ -49,7 +49,7 @@ interface deleteChat {
     senderId: string,
     _id?: string,
     receiver: string,
-    message: string,
+    message?: string,
 }
 const ChatUI = (props: propsData) => {
     const inputRef = useRef<HTMLInputElement>(null);
@@ -214,6 +214,12 @@ const ChatUI = (props: propsData) => {
                     setMessage([{ who: "ME", images: allImages, message: message }])
                 } else {
                     setMessage([{ who: "ME", message: message }])
+                }
+            }
+        } else {
+            if (gotMessage) {
+                if (allImages) {
+                    setMessage([...gotMessage, { who: "ME", images: allImages }]);
                 }
             }
         }

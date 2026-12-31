@@ -2,7 +2,7 @@ import { nanoid } from "nanoid";
 import { useEffect, useRef } from "react"
 interface propsData {
     images?: filePreviewAndSend[],
-    message: string,
+    message?: string,
     isOffer?: boolean,
     senderName?: string,
     createdAt?: string,

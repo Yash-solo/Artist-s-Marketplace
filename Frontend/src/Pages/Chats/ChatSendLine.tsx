@@ -9,12 +9,12 @@ interface DeleteChat {
     senderId: string,
     _id?: string,
     receiver: string,
-    message: string,
+    message?: string,
 }
 interface propsData {
     setDeleteChat: (val: DeleteChat) => void,
     images?: filePreviewAndSend[],
-    message: string,
+    message?: string,
     receiverId?: string,
     senderName?: string,
     id?: string,
@@ -69,6 +69,7 @@ const ChatSendLine = (props: propsData) => {
             const data = await response.json();
             if (data.success && props.senderId && props.receiverId) {
                 const isTrue = true;
+
                 if (props.id) {
                     props.setDeleteChat({
                         senderId: props.senderId,
