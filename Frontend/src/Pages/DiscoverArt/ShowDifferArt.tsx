@@ -18,7 +18,6 @@ interface artdata {
 }
 
 interface propsData {
-    setShowArt: (val: boolean) => void,
     artname: string,
 }
 const ShowDifferArt = (props: propsData) => {
@@ -26,9 +25,6 @@ const ShowDifferArt = (props: propsData) => {
     const [artworks, setArtworks] = useState<artdata[]>([]);
 
 
-    const handleClick = () => {
-        props.setShowArt(false);
-    }
 
     useEffect(() => {
         async function FindArtByName() {
@@ -52,12 +48,7 @@ const ShowDifferArt = (props: propsData) => {
 
     return (
         <>
-            <div className="w-full overflow-y-auto [&::-webkit-scrollbar]:hidden h-full fixed z-1000 top-0 left-0 bg-white  px-1 md:px-25">
-                <button onClick={handleClick} className="bg-white p-3 flex items-center gap-2">
-                    <img className="h-5 w-5 cursor-pointer" src="/src/assets/back.png" alt="Go back" />
-                    <h1 className="text-xl">Available Result</h1>
-                </button>
-                {/* show artworks right now */}
+            <div className="w-full h-full  z-1000  bg-white  px-1 md:px-25">
 
                 <div className="w-full  h-auto columns-2 sm:columns-2 md:columns-3 lg:columns-5 gap-2">
                     {RenderArt}

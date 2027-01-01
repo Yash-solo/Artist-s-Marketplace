@@ -28,8 +28,16 @@ const ArtCard = (props: propsData) => {
 
     return (
         <>
-            <div onClick={handleArtClick} className="mb-3 break-inside-avoid cursor-pointer transform transition-all duration-150 ease-in-out hover:shadow-[0px_2px_5px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 w-full bg-amber-300">
+            <div onClick={handleArtClick} className="mb-3 overflow-hidden break-inside-avoid cursor-pointer transform transition-all duration-150 ease-in-out hover:shadow-[0px_2px_5px_rgba(0,0,0,0.5)] rounded-[5px] hover:-translate-y-0.5 w-full">
                 <img className="object-cover h-full w-full" src={props.art.imageUrl} alt={props.art.title} />
+                <div className="p-1">
+                    <h1 className="text-md text-xl">{props.art.title}</h1>
+                    <h1>{props.art.category}</h1>
+                    <div className="flex items-center text-lg font-semibold justify-between">
+                        {props.art.price !== 0 ? <><h1>Price</h1>
+                            <h1>{props.art.price}{props.art.Currency === "USD" ? "$" : "₹"}</h1></> : ""}
+                    </div>
+                </div>
             </div>
             {isArtOpen ? <ArtShowcase setShowProof={setShowProof} showproof={showproof} setShowArt={setArtOpen} art={props.art} /> : ""}
         </>
