@@ -1,5 +1,6 @@
 import { nanoid } from "nanoid";
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import PreviewChatImage from "./PreviewChatImage";
 interface propsData {
     images?: filePreviewAndSend[],
     message?: string,
@@ -14,6 +15,7 @@ interface filePreviewAndSend {
 }
 const ChatLine = (props: propsData) => {
     const SeeMeRef = useRef<HTMLDivElement | null>(null);
+    const [ispreview, setpreview] = useState<boolean>(false);
 
     useEffect(() => {
         const scrollFn = () => {
@@ -24,11 +26,19 @@ const ChatLine = (props: propsData) => {
         scrollFn();
     }, [])
 
+    //function to show image
+    const handleImagePreview = () => {
+        setpreview(true);
+    }
+
     const renderSendedImages = props.images?.map((imageData) => {
         return (
-            <div key={nanoid()} className=" overflow-hidden ">
-                <img className="Object-fit h-60 w-full" src={imageData.URL} alt={imageData.name} />
-            </div>
+            <>
+                {ispreview ? <PreviewChatImage setPreview={setpreview} imageName={imageData.name} imageURL={imageData.URL} /> : ""}
+                <div key={nanoid()} className=" overflow-hidden ">
+                    <img onClick={handleImagePreview} className="Object-fit h-60 w-full" src={imageData.URL} alt={imageData.name} />
+                </div>
+            </>
         )
     })
     return (
@@ -56,9 +66,6 @@ const ChatLine = (props: propsData) => {
                     alert("Offer accepted");
                 }} className="p-2 text-white rounded-2xl font-semibold cursor-pointer px-4 text-lg bg-[#ba5d00]">Accept</button>
             </div> : ""}
-
-
-
 
         </>
     )

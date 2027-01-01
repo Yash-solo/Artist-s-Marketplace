@@ -1,6 +1,7 @@
 import { nanoid } from "nanoid";
 import { useState, useRef, useEffect } from "react";
 import { SlOptionsVertical } from "react-icons/sl";
+import PreviewChatImage from "./PreviewChatImage";
 interface filePreviewAndSend {
     name: string,
     URL: string,
@@ -29,6 +30,7 @@ const ChatSendLine = (props: propsData) => {
     const [OtherOptions, setOtherOption] = useState<boolean>(false);
     const [showOption, setShowOption] = useState<boolean>(false);
     const [deleted, setDeleted] = useState<boolean>(false);
+    const [ispreview, setpreview] = useState<boolean>(false);
 
     useEffect(() => {
         const scrollFn = () => {
@@ -46,12 +48,19 @@ const ChatSendLine = (props: propsData) => {
         setOtherOption(false);
     }
 
+    //function to show image
+    const handleImagePreview = () => {
+        setpreview(true);
+    }
 
     const renderSendedImages = props.images?.map((imageData) => {
         return (
-            <div key={nanoid()} className="h-30 w-30 rounded-2xl">
-                <img className="h-full object-cover w-full rounded-2xl" src={imageData.URL} alt="" />
-            </div>
+            <>
+                {ispreview ? <PreviewChatImage setPreview={setpreview} imageName={imageData.name} imageURL={imageData.URL} /> : ""}
+                <div key={nanoid()} className="h-30 w-30 rounded-2xl">
+                    <img onClick={handleImagePreview} className="h-full object-cover w-full rounded-2xl" src={imageData.URL} alt="" />
+                </div>
+            </>
         )
     })
     //delete task from database .
