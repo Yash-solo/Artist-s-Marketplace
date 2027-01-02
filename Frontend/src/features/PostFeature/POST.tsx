@@ -1,6 +1,7 @@
 //this componant is basically for posting a artwork 
 import { useState, useRef } from "react";
 import ArtDetails from "./ArtDetails";
+import { GiPostStamp } from "react-icons/gi";
 import Evidence from "./Evidence";
 interface propsdata {
     setpost: (val: boolean) => void,
@@ -51,7 +52,10 @@ const POST = (props: propsdata) => {
     const forPOST = (
         <>
             <div className="animationSize p-5 px-5 md:px-20 md:p-5 flex flex-col gap-2 md:gap-9 items-center justify-center">
-                <img className=" rounded-2xl max-h-50 md:max-h-70 w-auto" src={preview1 !== null ? preview1 : "/src/assets/picture.png"} alt="post image" />
+                <h1 className="text-xl text-[#f4f4f4] mb-5">Select your Artwork</h1>
+                {preview1 ? <>
+                    <img src={preview1} />
+                </> : <GiPostStamp className=" rounded-2xl text-[#929292] mb-5 h-50 md:max-h-70 w-auto" />}
                 <input ref={ref} multiple onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleFileChanges(e, setpreview1)} type="file" id="fileInput" style={{ display: "none" }} />
                 <button onClick={() => handleBtnClick(ref)} className="p-2 transition-all duration-100 transform bg-amber-700 cursor-pointer text-white md:text-lg text-sm hover:-translate-y-0.5 rounded-lg">Get from Computer</button>
             </div>
@@ -121,7 +125,7 @@ const POST = (props: propsdata) => {
     return (
         <>
             <div className="w-full  flex items-center p-3 justify-center fixed top-0 left-0 h-full bg-[rgba(0,0,0,0.7)] backdrop-blur-[10px]">
-                <div className="relative md:max-w-120 w-full rounded-2xl flex items-center justify-center p-2 h-full border border-[#7a7a7a] bg-[rgba(0,0,0,0.5)]">
+                <div className="relative md:max-w-[80%] md:min-w-[70%] lg:max-w-[55%] w-full rounded-2xl flex items-center justify-center p-2 h-full md:h-150 max-h-auto border border-[#7a7a7a] bg-[rgba(34,34,34,0.5)]">
                     <span className="font-bold absolute top-5 left-5 text-[#ddd]">POST</span>
                     <span onClick={() => {
                         props.setpost(!props.ispost);
@@ -132,26 +136,12 @@ const POST = (props: propsdata) => {
                         setCurrent(current - 1);
                     }} className={`p-2  px-3 bg-amber-700  font-semibold absolute bottom-5 left-5 hover:-translate-y-0.5  transform transition-all duration-150 cursor-pointer rounded-lg text-white ${current !== 0 ? "flex" : "hidden"}`}>Previous</button>
                     <button onClick={async () => {
-                        await uploadImage();
                         setCurrent((prev) => prev + 1);
                     }} className={`p-2  px-3 bg-amber-700 font-semibold absolute bottom-5 right-5 hover:-translate-y-0.5  transform transition-all duration-150 cursor-pointer rounded-lg text-white ${current !== 2 ? "flex" : "hidden"}`}>Next</button>
 
                     {newList[current]}
                 </div>
-                {/* <div className="overflow-hidden animationSize relative z-1000 bg-white rounded-2xl">
-                    <div className="text-center px-2 flex justify-between text-lg p-1 w-full bg-[rgba(0,0,0,0.3)]">
-                        <span className="cursor-pointer" >{current !== 0 ? "previous" : ""}</span>
-                        <h1>Post</h1>
-                        <span onClick={async () => {
-                            uploadImage();
-                            setCurrent(current + 1);
-                            console.log("there is current image link:- ", ImgList);
-                        }} className="cursor-pointer">
-                            {current !== 2 ? "Next" : ""}
-                        </span>
-                    </div>
-                    {newList[current]}
-                </div> */}
+
             </div>
         </>
     )
