@@ -30,7 +30,7 @@ const ArtShowcase = (props: ARTprops) => {
                 <div className="w-full p-3 flex md:border-b-0 border-b border-b-[#ddd] items-start">
                     <FaArrowLeftLong onClick={handleClick} className="h-5 w-5 cursor-pointer" />
                 </div>
-                <div className="columns-1 md:px-12 lg:px-25 md:columns-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 md:px-15 lg:px-25">
                     <div className="md:flex md:flex-row-reverse">
                         <div className="relative w-full max-h-100 min-h-90  border-b border-b-[#ddd] p-1 flex items-center overflow-hidden justify-center">
                             <img className="h-full object-fit" src={props.art.proofUrl} alt="" />
@@ -93,12 +93,52 @@ const ArtShowcase = (props: ARTprops) => {
                                 </div>
                             </div>
                             <div className="p-2">
-                                <div className="p-1.5 border rounded-2xl border-[#989898]">
-                                    <p className="p-0.5">Lorem ipsum dolor, sit amet consectetur adipisicing elit. In inventore, natus veniam similique doloremque nostrum saepe alias eligendi expedita. Nisi quia excepturi a, deserunt inventore quaerat rem provident suscipit enim.</p>
+                                <div className="p-1.5 flex flex-col text-[#141414] gap-1 border rounded-2xl border-[#a2a2a2]">
+                                    <h1 className="font-semibold ">Information about Art</h1>
+                                    <p>Name - {props.art.title}</p>
+                                    <p>Size - {props.art.size}</p>
+                                    <p>Listing Type - {props.art.listingType}</p>
+                                    <p>Currency - {props.art.Currency}</p>
+                                    <p>Category - {props.art.category}</p>
+                                    <p>Made by - Yashraj_02</p>
                                 </div>
+                            </div>
+                            <div className="p-2 border rounded-2xl border-[#ddd]">
+                                <h1 className="text-lg mb-2 font-semibold">Reviews</h1>
+                                <div className="flex flex-col mask-[linear-gradient(to_bottom,white,white,white,transparent_99%)] gap-2">
+                                    <div className="flex flex-col border-b border-b-[#ddd] gap-0.5">
+                                        <div className="flex gap-2">
+                                            <h1>Yashraj_01</h1>
+                                            <p>⭐⭐⭐⭐⭐</p>
+                                        </div>
+                                        <div className="flex gap-1">
+                                            <div className="h-10 w-10 overflow-hidden rounded-[10px]"   >
+                                                <img className="object-fit" src={props.art.imageUrl} alt="" />
+                                            </div>
+                                        </div>
+                                        <p>The product is so cool and great</p>
+                                    </div>
+                                    <div className="flex flex-col mb-5 gap-0.5">
+                                        <div className="flex gap-2">
+                                            <h1>Spidy</h1>
+                                            <p>⭐⭐⭐</p>
+                                        </div>
+                                        <div className="flex gap-1">
+                                            <div className="h-10 w-10 overflow-hidden rounded-[10px]"   >
+                                                <img className="object-fit" src={props.art.proofUrl} alt="" />
+                                            </div>
+                                        </div>
+                                        <p>The product is so wonderfull I am so happy to buy this I recommend you to buy this at least once </p>
+                                    </div>
+                                </div>
+                                <button className="text-center cursor-pointer font-semibold text-[#4e4e4e]">View More Reviews</button>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div className="w-full p-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+
                 </div>
             </div>
         </>
