@@ -1,5 +1,6 @@
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { Badge } from "flowbite-react";
+import { useState } from "react";
 interface artdata {
     title: string,
     description: string,
@@ -20,6 +21,7 @@ interface ARTprops {
     art: artdata,
 }
 const ArtShowcase = (props: ARTprops) => {
+    const [showArt, setShowArt] = useState<string>();
     const handleClick = () => {
         props.setShowArt(false);
     }
@@ -32,32 +34,21 @@ const ArtShowcase = (props: ARTprops) => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 md:px-15 lg:px-25">
                     <div className="md:flex md:flex-row-reverse">
-                        <div className="relative w-full max-h-100 min-h-90  border-b border-b-[#ddd] p-1 flex items-center overflow-hidden justify-center">
-                            <img className="h-full object-fit" src={props.art.proofUrl} alt="" />
+                        <div className="relative w-full md:max-h-120 md:min-h-100 border-b border-b-[#ddd] p-1 flex items-center overflow-hidden justify-center">
+                            <img className="h-full object-cover" src={showArt || props.art.imageUrl} alt="" />
                             <Badge style={{ color: "white", backgroundColor: "rgba(0,0,0,0.5)" }} className="absolute top-1.5 left-1.5 ">{props.art.size}</Badge>
                         </div>
-                        <div className="flex md:max-h-100 md:min-h-90 overflow-y-auto md:border-r md:pr-2 md:border-r-[#b8b8b8] md:flex-col border-b border-b-[#dddddd] items-center p-2 gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
-                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
-                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
-                            </div>
-                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#2f2f2f]">
-                                <img className="h-full w-full object-cover" src={props.art.proofUrl} alt="" />
-                            </div>
-                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
-                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
-                            </div>
-                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
-                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
-                            </div>
-                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
-                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
-                            </div>
+                        <div className="flex md:max-h-120 md:min-h-100 overflow-y-auto md:border-r md:pr-2 md:border-r-[#b8b8b8] md:flex-col border-b border-b-[#dddddd] items-center p-2 gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
 
-                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
+                            <div onClick={() => {
+                                setShowArt(props.art.imageUrl);
+                            }} className="h-15 shrink-0 cursor-pointer p-1 w-15 rounded-[10px] border-2 border-[#999999]">
                                 <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
                             </div>
-                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
-                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
+                            <div onClick={() => {
+                                setShowArt(props.art.proofUrl);
+                            }} className="h-15 shrink-0 p-1 cursor-pointer w-15 rounded-[10px] border-2 border-[#999999]">
+                                <img className="h-full w-full object-cover" src={props.art.proofUrl} alt="" />
                             </div>
                         </div>
                     </div>
