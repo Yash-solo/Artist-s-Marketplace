@@ -107,7 +107,7 @@ const DiscoverArt = () => {
                             </label>
                         </div>
 
-                        <div className="w-95  px-5 md:w-full gap-3 flex flex-row overflow-x-auto  rounded-2xl text-[#5a0010]  list-none">
+                        <div className="w-95 mb-1 px-5 md:w-full gap-3 flex flex-row overflow-x-auto [&::-webkit-scrollbar]:hidden  rounded-2xl text-[#5a0010]  list-none">
                             <label className="flex shrink-0 flex-col gap-1" htmlFor="Currency">
                                 <span className="font-semibold">Currency</span>
                                 <select name="Currency" onChange={handleRequest} className="border rounded-lg p-1 border-[#959595]" id="Currency">

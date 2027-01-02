@@ -1,3 +1,5 @@
+import { FaArrowLeftLong } from "react-icons/fa6";
+import { Badge } from "flowbite-react";
 interface artdata {
     title: string,
     description: string,
@@ -21,50 +23,85 @@ const ArtShowcase = (props: ARTprops) => {
     const handleClick = () => {
         props.setShowArt(false);
     }
-    const handleBuy = () => {
-        alert("handleBuy");
-    }
+
     return (
-        <div className="p-3 h-full lg:px-25 fixed top-0 z-1000 right-0 w-full bg-white">
-            <button onClick={handleClick} className="bg-white">
-                <img className="h-5 cursor-pointer w-5 absolute top-5 left-5 md:top-5 md:left-10" src="/src/assets/back.png" alt="Go back" />
-            </button>
-            <div className="mt-2 overflow-y-auto font-['Mozilla_Headline',sans-serif] flex flex-col gap-2 w-full p-2">
-                <h1 className="text-3xl font-bold">{props.art.title}</h1>
-                <div className="grid mb-5 grid-cols-2 gap-3 md:grid-cols-3">
-                    <h3 className="p-1 px-2 rounded-2xl bg-[rgba(255,231,49,0.5)]">Size :- {props.art.size}</h3>
-                    <h3 className="p-1 px-2 rounded-2xl bg-[rgba(176,199,0,0.5)]">Category :- {props.art.Currency}</h3>
-                    <h3 className="p-1 px-2 rounded-2xl bg-[rgba(192,112,0,0.5)]">{props.art.listingType}</h3>
+        <>
+            <div className="w-full  h-screen bg-white overflow-y-auto [&::-webkit-scrollbar]:hidden  fixed top-0 left-0 z-1000">
+                <div className="w-full p-3 flex md:border-b-0 border-b border-b-[#ddd] items-start">
+                    <FaArrowLeftLong onClick={handleClick} className="h-5 w-5 cursor-pointer" />
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2">
+                <div className="columns-1 md:px-12 lg:px-25 md:columns-2">
+                    <div className="md:flex md:flex-row-reverse">
+                        <div className="relative w-full max-h-100 min-h-90  border-b border-b-[#ddd] p-1 flex items-center overflow-hidden justify-center">
+                            <img className="h-full object-fit" src={props.art.proofUrl} alt="" />
+                            <Badge style={{ color: "white", backgroundColor: "rgba(0,0,0,0.5)" }} className="absolute top-1.5 left-1.5 ">{props.art.size}</Badge>
+                        </div>
+                        <div className="flex md:max-h-100 md:min-h-90 overflow-y-auto md:border-r md:pr-2 md:border-r-[#b8b8b8] md:flex-col border-b border-b-[#dddddd] items-center p-2 gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
+                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
+                            </div>
+                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#2f2f2f]">
+                                <img className="h-full w-full object-cover" src={props.art.proofUrl} alt="" />
+                            </div>
+                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
+                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
+                            </div>
+                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
+                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
+                            </div>
+                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
+                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
+                            </div>
 
-                    <div className="relative h-auto  rounded-2xl border border-[#000000] md:max-h-auto md:w-70 bg-stone-600">
-                        <img
-                            src={props.showproof ? props.art.proofUrl : props.art.imageUrl}
-                            alt={props.art.title}
-                            className="w-full h-full  rounded-2xl"
-                        />
-                        <span className="absolute top-2.5 left-2.5 bg-black/70 text-white text-xs px-2 py-0.5 rounded">
-                            {props.art.size} • {props.art.category}
-                        </span>
-                        <button
-                            onClick={() => props.setShowProof(!props.showproof)}
-                            className="absolute cursor-pointer bottom-2.5 right-2.5 bg-white/95 text-stone-900 text-xs font-semibold px-2.5 py-1 rounded-full shadow"
-                        >
-                            {props.showproof ? "🎨 Final Art" : "✏️ Real Proof"}
-                        </button>
-
+                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
+                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
+                            </div>
+                            <div className="h-15 shrink-0 p-1 w-15 rounded-[10px] border-2 border-[#999999]">
+                                <img className="h-full w-full object-cover" src={props.art.imageUrl} alt="" />
+                            </div>
+                        </div>
                     </div>
-                    <div className="flex flex-col gap-2">
-                        <h1 className="mt-5 text-2xl font-semibold">Price :- {props.art.price}</h1>
-                        <h1>{props.art.description}</h1>
-                        {props.art.isSold ? <>
-                            <button onClick={handleBuy} className="cursor-pointer hover:-translate-y-0.5 transform transition-all duration-200 ease-in-out mt-5 p-2 md:w-1/2 rounded-2xl text-white text-2xl bg-[#973a00]">Buy Now</button>
-                        </> : ""}
+
+                    <div>
+                        <div className="flex p-2 flex-col gap-1">
+                            <h1 className="text-2xl font-semibold">{props.art.title}</h1>
+                            <p className="text-md">{props.art.description}</p>
+                            <div className="w-full flex gap-1.5 ">
+                                <Badge className="px-2 md:px-5 p-1" color="green">{props.art.category}</Badge>
+                                <Badge className="px-2 md:px-5 p-1" color="green">{props.art.listingType}</Badge>
+                            </div>
+                            {props.art.price !== 0 ? <div className="flex mt-1 items-center gap-10">
+                                <h1 className="text-2xl font-semibold">Price</h1>
+                                <h1 className="text-2xl font-semibold">{props.art.price}{props.art.Currency === "USD" ? " $" : " ₹"}</h1>
+                            </div> : ""}
+                            <div className="flex md:flex-row flex-col mt-2 gap-2">
+                                <button className="p-2 cursor-pointer px-3 w-full text-md border border-[#2f2f2f] rounded-[9px]">Talk to Artist</button>
+                                {props.art.isSold ? <button className="p-2 cursor-pointer px-3 w-full text-md bg-amber-300 rounded-[9px]">Buy Now</button> : ""}
+                            </div>
+                            <div className="about artists p-2">
+                                <div className="w-full flex items-center gap-2 rounded-lg p-1.5 border border-[#989898]">
+                                    <div className="h-10 w-10 ">
+                                        <img className="object-cover h-full w-full rounded-[50%]" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy8iidV1d5ZZgnTDQYbtxjqoAFBhEUAjxgLLkk45LIZtAWui7bSwJ02ufH&s=10" alt="" />
+                                    </div>
+                                    <div className="flex flex-col gap-0.5">
+                                        <h1 className="text-xl">Yashraj Bhati</h1>
+                                        <p className="text-sm">Yashraj_02</p>
+                                    </div>
+                                    <div className="flex">
+                                        <Badge color={"success"} className="px-2">Verified</Badge>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="p-2">
+                                <div className="p-1.5 border rounded-2xl border-[#989898]">
+                                    <p className="p-0.5">Lorem ipsum dolor, sit amet consectetur adipisicing elit. In inventore, natus veniam similique doloremque nostrum saepe alias eligendi expedita. Nisi quia excepturi a, deserunt inventore quaerat rem provident suscipit enim.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </>
     )
 }
 
