@@ -173,7 +173,9 @@ const DiscoverArt = () => {
                 <div className="px-2 flex items-center justify-center">
                     {SearchUserList?.length !== 0 || SearchArtName?.length !== 0 ? showSearch : ""}
                 </div>
-                {renderArtOptions}
+                <div className="columns-2 sm:columns-2 md:columns-3 md:px-15 p-2 lg:columns-5 gap-2">
+                    {renderArtOptions}
+                </div>
             </div>
 
         </>

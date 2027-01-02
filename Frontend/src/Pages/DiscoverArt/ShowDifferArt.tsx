@@ -48,9 +48,8 @@ const ShowDifferArt = (props: propsData) => {
 
     return (
         <>
-            <div className="w-full h-full  z-1000  bg-white  px-1 md:px-25">
-
-                <div className="w-full  h-auto columns-2 sm:columns-2 md:columns-3 lg:columns-5 gap-2">
+            <div className="w-full h-full  z-1000  bg-white ">
+                <div className="w-full  h-auto">
                     {RenderArt}
                 </div>
             </div>
